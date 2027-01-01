@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get started with Doom: install, build and run</title>
+<meta name="description" content="Install Doom on Windows, macOS or Linux, make a program with doom new, see what the compiler refuses, and choose between a page, accounts, an API and a tool.">
+<link rel="canonical" href="https://doom-lang.com/docs/getting-started">
+<meta property="og:url" content="https://doom-lang.com/docs/getting-started">
+<meta property="og:site_name" content="Doom">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Get started with Doom: install, build and run">
+<meta property="og:description" content="Install Doom on Windows, macOS or Linux, make a program with doom new, see what the compiler refuses, and choose between a page, accounts, an API and a tool.">
+<meta property="og:image" content="https://doom-lang.com/assets/social-preview.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Insecure code is doomed. Doom, the programming language with built-in security">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#b4ff00">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script type="module" src="../guide.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Get started with Doom: install, build and run","description":"Install Doom on Windows, macOS or Linux, make a program with doom new, see what the compiler refuses, and choose between a page, accounts, an API and a tool.","url":"https://doom-lang.com/docs/getting-started","mainEntityOfPage":"https://doom-lang.com/docs/getting-started","image":"https://doom-lang.com/assets/social-preview.jpg","inLanguage":"en","author":{"@type":"Person","name":"Anahat Mudgal","url":"https://github.com/AnahatM"},"isPartOf":{"@type":"WebSite","@id":"https://doom-lang.com/#site","name":"Doom","url":"https://doom-lang.com/"},"dateModified":"2027-01-01"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Doom","item":"https://doom-lang.com/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://doom-lang.com/docs/"},{"@type":"ListItem","position":3,"name":"Getting started","item":"https://doom-lang.com/docs/getting-started"}]}]}</script>
+</head>
+<body class="guide">
+<a class="skip" href="#text">Skip to the text</a>
+<header class="bar">
+  <a class="brand" href="../" aria-label="Doom"><svg viewBox="0 0 476 100" width="476" height="100" aria-hidden="true"><g transform="translate(0 0) scale(1.0)"><path d="M4 0L24 14V86L4 100z" fill="#b4ff00"/><path d="M29 17L58 0L100 50L58 100L29 83V62L52 72L72 50L52 28L29 38z" fill="#b4ff00"/><path d="M58 0L100 50H81z" fill="#e6ff94"/><path d="M58 100L100 50H81z" fill="#6fce0e"/></g><g transform="translate(118 30.00) scale(1.0000)" fill="#f4ffe0" fill-rule="evenodd"><path transform="translate(0 0)" d="M50-30L69-17V70H20L0 35L20 0H50zM50 17H31L21 35L31 53H50z"/><path transform="translate(79 0)" d="M0 35L20 0H58L78 35L58 70H20zM21 35L31 53H47L57 35L47 17H31z"/><path transform="translate(166 0)" d="M0 35L20 0H58L78 35L58 70H20zM21 35L31 53H47L57 35L47 17H31z"/><path transform="translate(254 0)" d="M0 0H40L52 13L64 0H88L104 19V70H85V26L78 17H71L61.500 28V70H42.500V28L33 17H19V70H0z"/></g></svg></a>
+  <button type="button" class="seek scripted" id="seek" aria-keyshortcuts="/ Control+K" aria-label="Search the documentation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 3.500a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM15.700 15.700L21 21"/></svg><span>Search</span><kbd>/</kbd></button>
+  <nav aria-label="Main"><i aria-hidden="true"></i><a href="../docs/" aria-current="true">Docs</a><a class="aside" href="../docs/cookbook">Cookbook</a><a class="aside" href="../docs/functions">Functions</a><a class="aside" href="../docs/errors">Error codes</a><a class="button" href="https://github.com/doom-lang/doom" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.530 15.590c.4.070.55-.170.55-.380l-.010-1.490c-2.010.370-2.530-.490-2.690-.940-.090-.230-.480-.940-.820-1.130-.280-.150-.680-.520-.010-.530.630-.010 1.080.580 1.230.820.720 1.210 1.870.870 2.330.660.070-.520.280-.870.510-1.070-1.780-.2-3.640-.890-3.640-3.950 0-.870.310-1.590.820-2.150-.080-.2-.360-1.020.080-2.120 0 0 .670-.210 2.200.820a7.420 7.420 0 0 1 4 0c1.530-1.040 2.200-.820 2.200-.820.440 1.100.160 1.920.080 2.120.510.560.820 1.270.820 2.150 0 3.070-1.870 3.750-3.650 3.950.290.250.540.730.540 1.480l-.010 2.200c0 .210.150.460.550.380A8 8 0 0 0 8 0"/></svg><span>GitHub</span></a></nav>
+  <span class="read" aria-hidden="true"></span>
+</header>
+
+<div class="shelf">
+  <nav class="contents" aria-label="Documentation"><details class="fold"><summary>All pages</summary><p id="menu-start">Start</p><ul aria-labelledby="menu-start"><li><a href="beginners-guide">Beginner's guide</a></li><li><a href="getting-started" aria-current=page>Getting started</a></li></ul><p id="menu-learn">Learn</p><ul aria-labelledby="menu-learn"><li><a href="short">On one page</a></li><li><a href="language">The language</a></li><li><a href="contracts">Contracts</a></li><li><a href="cookbook">Cookbook</a></li></ul><p id="menu-make">Make</p><ul aria-labelledby="menu-make"><li><a href="web">Web programs</a></li><li><a href="ui">Pages with ui</a></li><li><a href="database">Databases</a></li><li><a href="accounts">Accounts and e-mail</a></li><li><a href="api">APIs and agents</a></li><li><a href="ai">Asking AI models</a></li></ul><p id="menu-work">Work</p><ul aria-labelledby="menu-work"><li><a href="tools">Tools</a></li><li><a href="editors">Editors</a></li><li><a href="agents">Coding agents</a></li><li><a href="packages">Packages and deployment</a></li><li><a href="running">Running a program for others</a></li></ul><p id="menu-look-up">Look up</p><ul aria-labelledby="menu-look-up"><li><a href="functions">Built-in functions</a></li><li><a href="errors">Error codes</a></li><li><a href="spec">Specification</a></li><li><a href="lexicon">Lexicon</a></li></ul><p id="menu-understand">Understand</p><ul aria-labelledby="menu-understand"><li><a href="questions">Questions</a></li><li><a href="security">Security model</a></li><li><a href="architecture">Architecture</a></li><li><a href="performance">Performance</a></li><li><a href="compare">Comparison</a></li><li><a href="paper">The paper</a></li></ul><p id="menu-project">Project</p><ul aria-labelledby="menu-project"><li><a href="contributing">Contributing</a></li><li><a href="roadmap">Roadmap</a></li><li><a href="changelog">Changelog</a></li></ul></details></nav>
+  <nav class="here" aria-label="On this page"><details class="fold"><summary>On this page</summary><ul><li><a href="#install-it">Install it</a></li><li><a href="#write-a-program">Write a program</a></li><li><a href="#run-it">Run it</a></li><li><a href="#choose-what-you-want-to-make">Choose what you want to make</a></li><li><a href="#examples">Examples</a></li><li><a href="#build-it-from-source">Build it from source</a></li></ul></details></nav>
+  <main id="text">
+<header class="title"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Docs</a></li><li><a href="./#start">Start</a></li><li aria-current="page">Getting started</li></ol></nav><h1>Getting started</h1><div class="frieze" data-runes="Install it, write a first program with a test, choose what to make" aria-hidden="true"></div></header>
+<div class="prose">
+<p>After this page you have Doom on your computer, a program of your own with a test, and an idea of what happens when you write something that
+is not allowed.</p>
+<h2 id="install-it"><a class="anchor" href="#install-it">Install it</a></h2>
+<p>On macOS and Linux:</p>
+<div class="code"><pre tabindex="0"><code>curl -fsSL https://raw.githubusercontent.com/doom-lang/doom/main/install.sh | sh
+</code></pre></div>
+<p>On Windows, in PowerShell:</p>
+<div class="code"><pre tabindex="0"><code>irm https://raw.githubusercontent.com/doom-lang/doom/main/install.ps1 | iex
+</code></pre></div>
+<p><code>doom --version</code> says whether it worked. Where there is no download for your kind of computer, the installer builds Doom from its source, which
+needs what is said <a href="#build-it-from-source">below</a>. Colours and errors while you type come with <a href="editors">an extension for your editor</a>.</p>
+<h2 id="write-a-program"><a class="anchor" href="#write-a-program">Write a program</a></h2>
+<div class="code"><pre tabindex="0"><code>doom new hello
+cd hello
+doom dev --input name=Ann
+</code></pre></div>
+<p><code>doom new</code> makes a package that works: a program in <code>src/main.doom</code>, its tests, and a <code>Doomfile</code> that says what the program may do. <code>doom dev</code> checks,
+tests and runs it, and does it again whenever you save a file. Leave it running, and change <code>return "Hello, {name}!"</code> into something else.</p>
+<p>Now add a line to <code>main</code>:</p>
+<div class="code"><pre tabindex="0"><code>    print(fs.read(&quot;notes.txt&quot;))
+</code></pre></div>
+<p>The program does not run any more, and the last good one stays:</p>
+<div class="code"><pre tabindex="0"><code>src/main.doom:12: error[B010]: 'fs.read' needs capability 'fs.read', which this module does not declare
+</code></pre></div>
+<p>It would read a file, and nobody said that it may. <code>doom explain B010</code> tells you why there is such a rule, and what to write.</p>
+<h2 id="run-it"><a class="anchor" href="#run-it">Run it</a></h2>
+<div class="code"><pre tabindex="0"><code>$ doom build
+built hello.doomed  signed=no  capabilities: none
+
+$ doom run hello.doomed --input name=Ann
+Hello, Ann!
+</code></pre></div>
+<p>Source never runs. <code>doom build</code> makes a sealed artifact, and <code>doom run</code> judges it again before the first instruction.</p>
+<h2 id="choose-what-you-want-to-make"><a class="anchor" href="#choose-what-you-want-to-make">Choose what you want to make</a></h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>For</th>
+<th>Begin with</th>
+<th>Then read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a page with a form and a database</td>
+<td><code>doom new board --web</code></td>
+<td><a href="web">Web programs</a>, <a href="ui">Pages with <code>ui</code></a></td>
+</tr>
+<tr>
+<td>a site with accounts</td>
+<td><code>doom new notes --login</code></td>
+<td><a href="accounts">Accounts and e-mail</a></td>
+</tr>
+<tr>
+<td>JSON for other programs, and tools for AI agents</td>
+<td><code>doom new tasks --api</code></td>
+<td><a href="api">JSON, OpenAPI and tools for agents</a></td>
+</tr>
+<tr>
+<td>a command that reads files and writes a report</td>
+<td><code>doom new sales --tool</code></td>
+<td><a href="language">The language</a>, <a href="cookbook">Cookbook</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Each of them has a README that says how to start it. If you have never programmed, take the <a href="beginners-guide">beginner's guide</a> first. If a coding
+agent writes for you, <a href="agents">set it up</a>.</p>
+<h2 id="examples"><a class="anchor" href="#examples">Examples</a></h2>
+<p>They are in the repository, in <a href="https://github.com/doom-lang/doom/blob/main/examples"><code>examples/</code></a>. <code>doom build examples/hello.doom</code> writes <code>examples/hello.doomed</code>.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 2"><table>
+<thead>
+<tr>
+<th>Example</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/doom-lang/doom/blob/main/examples/hello.doom"><code>hello.doom</code></a></td>
+<td>functions, lists, a loop</td>
+</tr>
+<tr>
+<td><a href="https://github.com/doom-lang/doom/blob/main/examples/userlookup.doom"><code>userlookup.doom</code></a></td>
+<td>careless code that is safe anyway: string-built SQL, raw output, a printed secret</td>
+</tr>
+<tr>
+<td><a href="https://github.com/doom-lang/doom/blob/main/examples/exfiltrate.doom"><code>exfiltrate.doom</code></a></td>
+<td>hostile code. It does not compile</td>
+</tr>
+<tr>
+<td><a href="https://github.com/doom-lang/doom/blob/main/examples/report.doom"><code>report.doom</code></a></td>
+<td>JSON and maps, and files in two folders and nowhere else</td>
+</tr>
+<tr>
+<td><a href="https://github.com/doom-lang/doom/blob/main/examples/access_log.doom"><code>access_log.doom</code></a></td>
+<td>text functions, counting and sorting: a report from the log of a web server</td>
+</tr>
+<tr>
+<td><a href="https://github.com/doom-lang/doom/blob/main/examples/members.doom"><code>members.doom</code></a></td>
+<td>a list from a spreadsheet, with a message for each line that cannot be used</td>
+</tr>
+<tr>
+<td><a href="https://github.com/doom-lang/doom/blob/main/examples/bank.doom"><code>bank.doom</code></a></td>
+<td>contracts on accounts, all of them proved</td>
+</tr>
+<tr>
+<td><a href="https://github.com/doom-lang/doom/blob/main/examples/poll.doom"><code>poll.doom</code></a></td>
+<td>a poll with buttons and bars</td>
+</tr>
+<tr>
+<td><a href="https://github.com/doom-lang/doom/blob/main/examples/guestbook.doom"><code>guestbook.doom</code></a></td>
+<td>a public page that shows what strangers write</td>
+</tr>
+<tr>
+<td><a href="https://github.com/doom-lang/doom/blob/main/examples/notes.doom"><code>notes.doom</code></a></td>
+<td>private records, and a log-in with a table of the program itself; <a href="https://github.com/doom-lang/doom/blob/main/examples/notes_test.doom"><code>notes_test.doom</code></a> tests it</td>
+</tr>
+<tr>
+<td><a href="https://github.com/doom-lang/doom/blob/main/examples/webhook.doom"><code>webhook.doom</code></a></td>
+<td>signed messages from another service</td>
+</tr>
+<tr>
+<td><a href="https://github.com/doom-lang/doom/blob/main/examples/package"><code>package/</code></a></td>
+<td>two modules with different permissions</td>
+</tr>
+<tr>
+<td><a href="https://github.com/doom-lang/doom/blob/main/examples/dependency"><code>dependency/</code></a></td>
+<td>a module that somebody else wrote, pinned and without permissions</td>
+</tr>
+<tr>
+<td><a href="https://github.com/doom-lang/doom/blob/main/examples/server"><code>server/</code></a></td>
+<td>the rules of a server that builds and signs what it runs</td>
+</tr>
+<tr>
+<td><a href="https://github.com/doom-lang/doom/blob/main/examples/running"><code>running/</code></a></td>
+<td>a unit for systemd, a container and a proxy for such a server</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>python3 examples/attack.py</code> attacks all of them and says what happened.</p>
+<h2 id="build-it-from-source"><a class="anchor" href="#build-it-from-source">Build it from source</a></h2>
+<p>You need stable Rust 1.94 or later and a C compiler, which builds the SQLite that is part of Doom.</p>
+<div class="code"><pre tabindex="0"><code>git clone https://github.com/doom-lang/doom
+cd doom
+cargo build --release
+</code></pre></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 3"><table>
+<thead>
+<tr>
+<th>System</th>
+<th>C compiler</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linux</td>
+<td><code>gcc</code> or <code>clang</code>, for example from <code>build-essential</code></td>
+</tr>
+<tr>
+<td>macOS</td>
+<td><code>xcode-select --install</code></td>
+</tr>
+<tr>
+<td>Windows</td>
+<td>Visual Studio Build Tools, or the <code>x86_64-pc-windows-gnu</code> toolchain with WinLibs GCC</td>
+</tr>
+</tbody>
+</table></div>
+<p>The command is <code>./target/release/doom</code>, on Windows <code>doom.exe</code>. Put its folder on your path. <code>doom icons</code> shows the files of Doom with
+<a href="editors#icons">their icons</a> in your file manager; the installer does that by itself.</p>
+<p>Next: <a href="language">the language</a>.</p>
+</div>
+<aside class="after" aria-label="About this page"><div><p>Goes with this</p><ul><li><a href="beginners-guide">Beginner's guide</a></li><li><a href="language">The language</a></li><li><a href="editors">Editors</a></li></ul></div><a class="edit" href="https://github.com/doom-lang/doom/edit/main/docs/getting-started.md"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16 4.500 19.500 8 8.500 19zM13.500 7l3.500 3.500"/></svg>Edit this page</a></aside><nav class="way" aria-label="Before and after this page"><a class="back" href="beginners-guide"><span>Before this</span><b>Beginner's guide</b></a><a class="on" href="short"><span>Read on</span><b>On one page</b></a></nav>
+  </main>
+</div>
+<footer class="end">
+  <nav class="follow" aria-label="Follow Doom"><a href="https://github.com/doom-lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21v-3.500c-4 1-5-2-6-2.500M15 21v-4c0-1-.3-1.800-1-2.300 3.500-.4 6-1.800 6-6.200 0-1.300-.5-2.500-1.300-3.400.2-.6.2-1.700-.2-2.600-1.200 0-2.600.8-3.400 1.400a11 11 0 0 0-6.200 0C8 3.300 6.700 2.500 5.500 2.500c-.4.9-.4 2-.2 2.600A5 5 0 0 0 4 8.500c0 4.400 2.500 5.800 6 6.200-.7.500-1 1.300-1 2.300"/></svg><b>GitHub</b> <span>doom-lang</span></a><a href="https://www.youtube.com/@Doom-lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 5h19v14h-19zM10 9l5.500 3-5.500 3z"/></svg><b>YouTube</b> <span>@Doom-lang</span></a><a href="https://x.com/doom_lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 3.500h4l13 17h-4zM20 3.500l-7 7.500M4 20.500l7-7.500"/></svg><b>X</b> <span>@doom_lang</span></a><a href="https://www.instagram.com/doom.lang/" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 3.500h17v17h-17zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM17 7h.01"/></svg><b>Instagram</b> <span>@doom.lang</span></a></nav>
+  <p>Doom 0.2 is an early preview and has not been audited. Open source under the <a href="https://github.com/doom-lang/doom/blob/main/LICENSE">Apache License 2.0</a>. Made by <a href="https://github.com/AnahatM">Anahat Mudgal</a>. Found a hole? <a href="https://github.com/doom-lang/doom/security/advisories/new">Report it in private</a>.</p>
+  <p>The name is the old word for a judgment. This project is not affiliated with, sponsored by or endorsed by id Software, ZeniMax Media or Microsoft. DOOM is a registered trademark of its owner for video games.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Doom language: types, capabilities, templates</title>
+<meta name="description" content="The Doom language for people who know another one: types, enums, what may be missing, lists, capabilities, templates that keep data and code apart, and secrets.">
+<link rel="canonical" href="https://doom-lang.com/docs/language">
+<meta property="og:url" content="https://doom-lang.com/docs/language">
+<meta property="og:site_name" content="Doom">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Doom language: types, capabilities, templates">
+<meta property="og:description" content="The Doom language for people who know another one: types, enums, what may be missing, lists, capabilities, templates that keep data and code apart, and secrets.">
+<meta property="og:image" content="https://doom-lang.com/assets/social-preview.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Insecure code is doomed. Doom, the programming language with built-in security">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#b4ff00">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script type="module" src="../guide.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"The Doom language: types, capabilities, templates","description":"The Doom language for people who know another one: types, enums, what may be missing, lists, capabilities, templates that keep data and code apart, and secrets.","url":"https://doom-lang.com/docs/language","mainEntityOfPage":"https://doom-lang.com/docs/language","image":"https://doom-lang.com/assets/social-preview.jpg","inLanguage":"en","author":{"@type":"Person","name":"Anahat Mudgal","url":"https://github.com/AnahatM"},"isPartOf":{"@type":"WebSite","@id":"https://doom-lang.com/#site","name":"Doom","url":"https://doom-lang.com/"},"dateModified":"2027-01-01"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Doom","item":"https://doom-lang.com/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://doom-lang.com/docs/"},{"@type":"ListItem","position":3,"name":"The language","item":"https://doom-lang.com/docs/language"}]}]}</script>
+</head>
+<body class="guide">
+<a class="skip" href="#text">Skip to the text</a>
+<header class="bar">
+  <a class="brand" href="../" aria-label="Doom"><svg viewBox="0 0 476 100" width="476" height="100" aria-hidden="true"><g transform="translate(0 0) scale(1.0)"><path d="M4 0L24 14V86L4 100z" fill="#b4ff00"/><path d="M29 17L58 0L100 50L58 100L29 83V62L52 72L72 50L52 28L29 38z" fill="#b4ff00"/><path d="M58 0L100 50H81z" fill="#e6ff94"/><path d="M58 100L100 50H81z" fill="#6fce0e"/></g><g transform="translate(118 30.00) scale(1.0000)" fill="#f4ffe0" fill-rule="evenodd"><path transform="translate(0 0)" d="M50-30L69-17V70H20L0 35L20 0H50zM50 17H31L21 35L31 53H50z"/><path transform="translate(79 0)" d="M0 35L20 0H58L78 35L58 70H20zM21 35L31 53H47L57 35L47 17H31z"/><path transform="translate(166 0)" d="M0 35L20 0H58L78 35L58 70H20zM21 35L31 53H47L57 35L47 17H31z"/><path transform="translate(254 0)" d="M0 0H40L52 13L64 0H88L104 19V70H85V26L78 17H71L61.500 28V70H42.500V28L33 17H19V70H0z"/></g></svg></a>
+  <button type="button" class="seek scripted" id="seek" aria-keyshortcuts="/ Control+K" aria-label="Search the documentation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 3.500a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM15.700 15.700L21 21"/></svg><span>Search</span><kbd>/</kbd></button>
+  <nav aria-label="Main"><i aria-hidden="true"></i><a href="../docs/" aria-current="true">Docs</a><a class="aside" href="../docs/cookbook">Cookbook</a><a class="aside" href="../docs/functions">Functions</a><a class="aside" href="../docs/errors">Error codes</a><a class="button" href="https://github.com/doom-lang/doom" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.530 15.590c.4.070.55-.170.55-.380l-.010-1.490c-2.010.370-2.530-.490-2.690-.940-.090-.230-.480-.940-.820-1.130-.280-.150-.680-.520-.010-.530.630-.010 1.080.580 1.230.820.720 1.210 1.870.870 2.330.660.070-.520.280-.870.510-1.070-1.780-.2-3.640-.890-3.640-3.950 0-.870.310-1.590.820-2.150-.080-.2-.360-1.020.080-2.120 0 0 .670-.210 2.200.820a7.420 7.420 0 0 1 4 0c1.530-1.040 2.200-.820 2.200-.820.440 1.100.160 1.920.080 2.120.510.560.820 1.270.820 2.150 0 3.070-1.870 3.750-3.650 3.950.290.250.540.730.540 1.480l-.010 2.200c0 .210.150.460.550.380A8 8 0 0 0 8 0"/></svg><span>GitHub</span></a></nav>
+  <span class="read" aria-hidden="true"></span>
+</header>
+
+<div class="shelf">
+  <nav class="contents" aria-label="Documentation"><details class="fold"><summary>All pages</summary><p id="menu-start">Start</p><ul aria-labelledby="menu-start"><li><a href="beginners-guide">Beginner's guide</a></li><li><a href="getting-started">Getting started</a></li></ul><p id="menu-learn">Learn</p><ul aria-labelledby="menu-learn"><li><a href="short">On one page</a></li><li><a href="language" aria-current=page>The language</a></li><li><a href="contracts">Contracts</a></li><li><a href="cookbook">Cookbook</a></li></ul><p id="menu-make">Make</p><ul aria-labelledby="menu-make"><li><a href="web">Web programs</a></li><li><a href="ui">Pages with ui</a></li><li><a href="database">Databases</a></li><li><a href="accounts">Accounts and e-mail</a></li><li><a href="api">APIs and agents</a></li><li><a href="ai">Asking AI models</a></li></ul><p id="menu-work">Work</p><ul aria-labelledby="menu-work"><li><a href="tools">Tools</a></li><li><a href="editors">Editors</a></li><li><a href="agents">Coding agents</a></li><li><a href="packages">Packages and deployment</a></li><li><a href="running">Running a program for others</a></li></ul><p id="menu-look-up">Look up</p><ul aria-labelledby="menu-look-up"><li><a href="functions">Built-in functions</a></li><li><a href="errors">Error codes</a></li><li><a href="spec">Specification</a></li><li><a href="lexicon">Lexicon</a></li></ul><p id="menu-understand">Understand</p><ul aria-labelledby="menu-understand"><li><a href="questions">Questions</a></li><li><a href="security">Security model</a></li><li><a href="architecture">Architecture</a></li><li><a href="performance">Performance</a></li><li><a href="compare">Comparison</a></li><li><a href="paper">The paper</a></li></ul><p id="menu-project">Project</p><ul aria-labelledby="menu-project"><li><a href="contributing">Contributing</a></li><li><a href="roadmap">Roadmap</a></li><li><a href="changelog">Changelog</a></li></ul></details></nav>
+  <nav class="here" aria-label="On this page"><details class="fold"><summary>On this page</summary><ul><li><a href="#a-program">A program</a></li><li><a href="#types">Types</a></li><li><a href="#what-may-be-missing">What may be missing</a></li><li><a href="#choosing-and-repeating">Choosing and repeating</a></li><li><a href="#enums">Enums</a></li><li><a href="#constants">Constants</a></li><li><a href="#texts-and-lists">Texts and lists</a></li><li><a href="#days-and-times">Days and times</a></li><li><a href="#contracts">Contracts</a></li><li><a href="#capabilities">Capabilities</a></li><li><a href="#templates">Templates</a></li></ul></details></nav>
+  <main id="text">
+<header class="title"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Docs</a></li><li><a href="./#learn">Learn</a></li><li aria-current="page">The language</li></ol></nav><h1>The language</h1><div class="frieze" data-runes="Types, capabilities, templates and secrets" aria-hidden="true"></div></header>
+<div class="prose">
+<p>After this page you can read and write every kind of statement in Doom. It is for people who know another language; the <a href="beginners-guide">beginner's guide</a> is
+for everybody else, and <a href="short">one page</a> has the same in short. The syntax follows Rust where both have the construct. There are no pointers, lifetimes,
+macros, null, exceptions or <code>unsafe</code>.</p>
+<h2 id="a-program"><a class="anchor" href="#a-program">A program</a></h2>
+<div class="code"><pre tabindex="0"><code>module userlookup
+needs db
+
+struct User { id: Id, name: Str, bio: Option[Str] }
+
+fn find(name: Str) -&gt; List[User] {
+    return db.query[User](&quot;SELECT id, name, bio FROM users WHERE name = '{name}'&quot;)
+}
+
+fn main() {
+    let name = input(&quot;name&quot;)
+    let found = [card(user) for user in find(name)]
+    respond(html(&quot;&quot;&quot;
+        &lt;h1&gt;Results for {name}&lt;/h1&gt;
+        &lt;ul&gt;{found}&lt;/ul&gt;
+        &quot;&quot;&quot;))
+}
+
+fn card(user: User) -&gt; Html {
+    let bio = user.bio ?? &quot;no bio&quot;
+    return html(&quot;&lt;li&gt;{user.name}: {bio}&lt;/li&gt;&quot;)
+}
+</code></pre></div>
+<p>Functions state their types and everything inside them is inferred. If the compiler needs the type of an
+empty list or <code>none</code> before the program has fixed it, get the value from a function with a result type:
+<code>fn no_users() -&gt; List[User] { return [] }</code>.</p>
+<p>Text from outside, such as <code>input("city")</code>, is untrusted: it may go into a query or a page, but it cannot choose a server.
+<code>expect</code> checks its form, and the program stops if the text is different:</p>
+<div class="code"><pre tabindex="0"><code>let city = expect(input(&quot;city&quot;), &quot;[a-zA-Z -]+&quot;)
+</code></pre></div>
+<p>The pattern has to say which characters it allows, so <code>.*</code> and <code>[^&lt;]+</code> do not compile. The checked text may choose among the
+servers in <code>needs</code>. It still never goes to a program that runs text as code, such as <code>python</code>, and never becomes an option
+of another program.</p>
+<p>A secret may be used, but it may not decide anything: <code>if token == secret("TOKEN")</code> does not compile, because a program that
+asks one question about a secret after the other tells it to whoever watches. To compare a token as a whole, write</p>
+<div class="code"><pre tabindex="0"><code>if secret.equals(input(&quot;token&quot;), secret(&quot;TOKEN&quot;)) { print(&quot;welcome&quot;) }
+</code></pre></div>
+<p>The record of checks in an artifact lists every <code>expect</code> of the program with its line and pattern, so that a reviewer finds
+them all in one place.</p>
+<h2 id="types"><a class="anchor" href="#types">Types</a></h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Int</code>, <code>Bool</code>, <code>Str</code></td>
+<td>64-bit integers that never wrap, booleans, text</td>
+</tr>
+<tr>
+<td><code>Id</code></td>
+<td>a random reference to a record, from <code>id.new()</code> or <code>id.parse(text)</code></td>
+</tr>
+<tr>
+<td><code>Html</code>, <code>Json</code></td>
+<td>finished pages and data. Only <code>html(...)</code> and <code>json(...)</code> make them</td>
+</tr>
+<tr>
+<td><code>List[T]</code>, <code>Map[T]</code></td>
+<td>lists, and maps with text keys: <code>push</code>, <code>put</code>, <code>keys</code>, <code>len</code>, <code>x[i]</code>, <code>for x in list</code>, <code>for key, value in map</code></td>
+</tr>
+<tr>
+<td><code>Option[T]</code></td>
+<td><code>some(x)</code> or <code>none</code>. A look-up in a map gives one</td>
+</tr>
+<tr>
+<td><code>struct</code></td>
+<td>named fields. Rows of a query and JSON are read into them</td>
+</tr>
+<tr>
+<td><code>Upload</code>, <code>Time</code></td>
+<td>a file that a visitor sent (<a href="web#uploads">uploads</a>), and the parts of a <a href="#days-and-times">date</a></td>
+</tr>
+<tr>
+<td><code>enum</code></td>
+<td>one of several kinds of values, each with values of its own</td>
+</tr>
+</tbody>
+</table></div>
+<p>Values do not change; <code>push</code> and <code>put</code> give a new list or map, and <code>user with { name: "Ann" }</code> a new struct.</p>
+<h2 id="what-may-be-missing"><a class="anchor" href="#what-may-be-missing">What may be missing</a></h2>
+<p>There is no null. What may be missing is an <code>Option</code>, and there are three ways to open it. Take the first one that fits:</p>
+<div class="code"><pre tabindex="0"><code>fn greeting(form: Map[Str], users: Map[Int]) -&gt; Str {
+    // Another value instead.
+    let name = form[&quot;name&quot;] ?? &quot;nobody&quot;
+    // Or leave: the block ends with return, break or continue.
+    let age = users[name] else { return &quot;Who is {name}?&quot; }
+    return &quot;{name} is {age}&quot;
+}
+</code></pre></div>
+<p><code>match</code> does something in both cases:</p>
+<div class="code"><pre tabindex="0"><code>match users[name] {
+    some(age) =&gt; print(&quot;{name} is {age}&quot;),
+    none =&gt; {
+        log(&quot;nobody has this name&quot;)
+        print(&quot;Who is {name}?&quot;)
+    }
+}
+</code></pre></div>
+<p><code>??</code> reaches as far as it can, so a comparison needs brackets: <code>(sums[region] ?? 0) &gt; 100</code>.</p>
+<h2 id="choosing-and-repeating"><a class="anchor" href="#choosing-and-repeating">Choosing and repeating</a></h2>
+<div class="code"><pre tabindex="0"><code>let size = if count &gt; 10 { &quot;large&quot; } else { &quot;small&quot; }
+
+for line in text.split(input(&quot;lines&quot;), &quot;;&quot;) {
+    if line == &quot;&quot; { continue }
+    if line == &quot;end&quot; { break }
+    print(line)
+}
+</code></pre></div>
+<p>An <code>if</code> that gives a value has one value in each case and always an <code>else</code>. <code>while</code> repeats as long as its condition holds, and
+<code>break</code> and <code>continue</code> work in both loops.</p>
+<p>A list from another list has a short form, with a condition at the end if you need one:</p>
+<div class="code"><pre tabindex="0"><code>let names = [user.name for user in users if user.age &gt;= 18]
+let lines = [&quot;{key} = {value}&quot; for key, value in settings]
+</code></pre></div>
+<h2 id="enums"><a class="anchor" href="#enums">Enums</a></h2>
+<p>An <code>enum</code> is for what is one of a few things. Each variant can hold values:</p>
+<div class="code"><pre tabindex="0"><code>module orders
+
+enum State { Open, Paid(Int), Closed(Str, Int) }
+
+fn shown(state: State) -&gt; Str {
+    return match state {
+        Open =&gt; &quot;open&quot;,
+        Paid(day) =&gt; &quot;paid on day {day}&quot;,
+        Closed(who, _) =&gt; &quot;closed by {who}&quot;
+    }
+}
+
+fn main() {
+    for state in [State.Open, State.Paid(5), State.Closed(&quot;Ann&quot;, 9)] { print(shown(state)) }
+}
+</code></pre></div>
+<p>A <code>match</code> names every variant, and there is no arm for the rest. So when you add a variant, the compiler shows every place that has
+to know it.</p>
+<p>If no variant holds a value, <code>State.name(state)</code> gives its name as text, and <code>State.parse(text)</code> finds the variant again or gives
+<code>none</code>. That is how it goes into a database and comes out of a form:</p>
+<div class="code"><pre tabindex="0"><code>enum Mood { Happy, Tired }
+
+let mood = Mood.parse(input(&quot;mood&quot;)) ?? Mood.Happy
+let name = Mood.name(mood)
+db.exec(&quot;INSERT INTO days (mood) VALUES ({name})&quot;)
+</code></pre></div>
+<p><code>Mood.all()</code> is the list of all variants in their order. A choice in a form that is made from it never forgets one:
+<code>[option(mood) for mood in Mood.all()]</code>.</p>
+<h2 id="constants"><a class="anchor" href="#constants">Constants</a></h2>
+<div class="code"><pre tabindex="0"><code>module queue
+
+const LIMIT = 100
+pub const GREETING = &quot;Welcome&quot;
+
+fn main() {
+    if len(input(&quot;name&quot;)) &gt; LIMIT { return }
+    print(&quot;{GREETING}! There are {LIMIT} places.&quot;)
+}
+</code></pre></div>
+<p>A constant is a number, <code>true</code>, <code>false</code>, a text, or a list of these such as <code>const DAYS = ["Mon", "Tue"]</code>, and stands outside of the functions. With <code>pub</code> other modules read it as
+<code>queue.LIMIT</code>. For the checks it is the text that it stands for: a password in a constant is refused like one in the code. Only a
+template cannot be a constant. <code>html(PAGE)</code> does not compile, so that everybody who reads the call sees what is markup and what is a
+value.</p>
+<h2 id="texts-and-lists"><a class="anchor" href="#texts-and-lists">Texts and lists</a></h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 2"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>text.split(s, by)</code>, <code>text.join(list, between)</code></td>
+<td>a list of parts, and one text from them</td>
+</tr>
+<tr>
+<td><code>text.url("/orders/{x}")</code></td>
+<td>the <a href="web#fields-links-and-previews">address of a page</a> of your server, with each value as one piece of it</td>
+</tr>
+<tr>
+<td><code>text.trim(s)</code></td>
+<td>the text without spaces, tabs and line ends around it</td>
+</tr>
+<tr>
+<td><code>text.lower(s)</code>, <code>text.upper(s)</code></td>
+<td>the letters a to z changed; all others stay</td>
+</tr>
+<tr>
+<td><code>text.contains(s, part)</code>, <code>text.starts_with(s, part)</code>, <code>text.ends_with(s, part)</code></td>
+<td><code>true</code> or <code>false</code></td>
+</tr>
+<tr>
+<td><code>text.find(s, part)</code></td>
+<td><code>Option[Int]</code>, the position of the first one</td>
+</tr>
+<tr>
+<td><code>text.decimal(s, places)</code></td>
+<td><code>Option[Int]</code>, a decimal number in its smallest units: <code>"12.50"</code> with 2 places is 1250. It rounds</td>
+</tr>
+<tr>
+<td><code>text.replace(s, old, new)</code></td>
+<td>the text with every <code>old</code> replaced</td>
+</tr>
+<tr>
+<td><code>text.slice(s, from, to)</code>, <code>list.slice(l, from, to)</code></td>
+<td>the part from <code>from</code> up to but without <code>to</code></td>
+</tr>
+<tr>
+<td><code>list.range(from, to)</code></td>
+<td>the numbers from <code>from</code> up to but without <code>to</code></td>
+</tr>
+<tr>
+<td><code>list.sort(l)</code>, <code>list.reverse(l)</code></td>
+<td>a new list. Numbers and texts can be sorted</td>
+</tr>
+<tr>
+<td><code>list.join(a, b)</code></td>
+<td>one list with the items of both. For one item more there is <code>push</code></td>
+</tr>
+<tr>
+<td><code>list.contains(l, x)</code>, <code>list.index(l, x)</code></td>
+<td>whether an Int, Bool, Str, Id or a variant that holds nothing is in the list, and its position as <code>Option[Int]</code></td>
+</tr>
+<tr>
+<td><code>list.sum(l)</code>, <code>list.min(l)</code>, <code>list.max(l)</code></td>
+<td>all numbers together, and the smallest or largest as <code>Option[Int]</code></td>
+</tr>
+<tr>
+<td><code>list.unique(l)</code></td>
+<td>each item once, where it first stands</td>
+</tr>
+<tr>
+<td><code>text.lines(s)</code></td>
+<td>a list of the lines, whether they end as on Windows or not</td>
+</tr>
+<tr>
+<td><code>text.line(s)</code></td>
+<td>the text on one line, with a line break in it as <code>\n</code>. For a line of a file with something from outside in it</td>
+</tr>
+<tr>
+<td><code>text.count(s, part)</code></td>
+<td>how often <code>part</code> is in the text</td>
+</tr>
+<tr>
+<td><code>text.repeat(s, n)</code>, <code>text.pad(s, width, with)</code></td>
+<td>the text n times, and the text with a character on its left until it is so wide: <code>text.pad("7", 2, "0")</code> is <code>07</code>. <code>text.pad_end</code> puts it on the right, for columns</td>
+</tr>
+</tbody>
+</table></div>
+<div class="code"><pre tabindex="0"><code>for cell in text.split(line, &quot;;&quot;) { print(text.trim(cell)) }
+for i in list.range(0, len(items)) { print(items[i]) }
+</code></pre></div>
+<p>A CSV file from Excel can begin with an invisible character that belongs to its first line, and <code>text.trim</code> leaves it there. Give the file a line with
+headings, and leave that line out.</p>
+<p>Positions count characters and begin at 0. A position outside stops the program (<a class="rule" href="errors#r002">R002</a>), as with <code>items[i]</code>.</p>
+<p>What is made from untrusted text is untrusted too. A secret goes into none of these functions, because the parts would tell what it
+is. A name that was changed no longer says who is signed in: a query needs <code>{user}</code> as the server passed it, not
+<code>text.trim(user)</code>. The same goes for <code>int(user) + 1</code>, for what <code>json.parse</code> reads, and for a variable that is the name only on one
+side of an <code>if</code>. A text with the name in it, such as <code>"{user}:{id}"</code>, says it if a literal stands between the name and everything else, and if
+the name has no <code>:</code> in it. <code>"{user}{id}"</code> and <code>user + ":" + id</code> do not.</p>
+<p>There are no floats. Count cents, or tenths of a degree, and let <code>text.decimal</code> read them. With 0 places it reads a whole number
+like <code>int</code>, and gives <code>none</code> where <code>int</code> stops the program.</p>
+<p><code>text</code>, <code>list</code> and the names of the other groups can still be the names of variables, but not of modules.</p>
+<h2 id="days-and-times"><a class="anchor" href="#days-and-times">Days and times</a></h2>
+<p>A moment is an <code>Int</code>: the milliseconds since 1970, as <code>time.now()</code> gives them. Everything is in UTC.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 3"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>time.text(ms)</code>, <code>time.day(ms)</code></td>
+<td><code>2026-12-30T14:05:09Z</code>, and <code>2026-12-30</code></td>
+</tr>
+<tr>
+<td><code>time.format(ms, "DD.MM.YYYY hh:mm")</code></td>
+<td>the moment in your form, from <code>YYYY</code>, <code>MM</code>, <code>DD</code>, <code>hh</code>, <code>mm</code>, <code>ss</code>, the names <code>MMM</code> and <code>ddd</code>, and punctuation. <code>d.M.YYYY</code> has no zeros in front, as in <code>3.2.2026</code></td>
+</tr>
+<tr>
+<td><code>time.parse(s)</code></td>
+<td><code>Option[Int]</code>, from a day, or from a moment with <code>Z</code> or an offset such as <code>+01:00</code></td>
+</tr>
+<tr>
+<td><code>time.parts(ms)</code></td>
+<td>a <code>Time</code> with <code>year</code>, <code>month</code>, <code>day</code>, <code>hour</code>, <code>minute</code>, <code>second</code> and <code>weekday</code>, where 1 is Monday</td>
+</tr>
+<tr>
+<td><code>time.of(year, month, day)</code></td>
+<td><code>Option[Int]</code>, the beginning of that day</td>
+</tr>
+<tr>
+<td><code>time.add_months(ms, n)</code></td>
+<td>the same day n months later. One month after January 31 is the last day of February</td>
+</tr>
+</tbody>
+</table></div>
+<p>A day has 86,400,000 milliseconds, so two weeks later is <code>ms + 14 * 86400000</code>. <code>time.parse</code> reads what the date field of a form
+sends, and gives <code>none</code> for a day that does not exist. The years are 1 to 9999; another moment stops the program (<a class="rule" href="errors#r040">R040</a>).</p>
+<h2 id="contracts"><a class="anchor" href="#contracts">Contracts</a></h2>
+<p>A function can say how it may be called and what it promises. The machine checks both for every call:</p>
+<div class="code"><pre tabindex="0"><code>fn withdraw(balance: Int, amount: Int) -&gt; Int
+    requires amount &gt; 0 &amp;&amp; amount &lt;= balance
+    ensures result &gt;= 0
+{
+    return balance - amount
+}
+</code></pre></div>
+<p>A struct can promise something about its fields, a loop can say what holds in every round, and <code>check</code> says what holds at one place:</p>
+<div class="code"><pre tabindex="0"><code>module trips
+
+struct Stay { from: Int, to: Int }
+    keeps from &lt;= to
+
+fn nights(stays: List[Stay]) -&gt; Int {
+    let sum = 0
+    for s in stays
+        invariant sum &gt;= 0
+    {
+        sum = sum + (s.to - s.from)
+    }
+    return sum
+}
+
+fn main() {
+    let stays = [Stay { from: 1, to: 4 }, Stay { from: 9, to: 10 }]
+    check all s in stays: s.to &lt; 366
+    print(nights(stays))
+}
+</code></pre></div>
+<p><code>all x in list: ...</code> and <code>any x in list: ...</code> work in ordinary code too, such as <code>if any u in users: u.admin { ... }</code>.</p>
+<p>A call that breaks <code>requires</code> stops with <a class="rule" href="errors#r042">R042</a>, and everything else that does not hold with <a class="rule" href="errors#r043">R043</a>. JSON that breaks what a struct <code>keeps</code> is
+<code>none</code> for <code>json.read</code>. <code>doom prove</code> tells you which contracts cannot fail at all, and what is missing for the others.
+<a href="contracts">Contracts</a> has the rest.</p>
+<h2 id="capabilities"><a class="anchor" href="#capabilities">Capabilities</a></h2>
+<p>A module says what it needs, and it gets nothing else:</p>
+<div class="code"><pre tabindex="0"><code>module backup
+needs db, fs.write(&quot;out/&quot;), net(&quot;https://api.example.com&quot;), secrets(&quot;API_KEY&quot;)
+</code></pre></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 4"><table>
+<thead>
+<tr>
+<th>Capability</th>
+<th>Allows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>db</code></td>
+<td>one SQLite database</td>
+</tr>
+<tr>
+<td><code>fs.read("dir/")</code>, <code>fs.write("dir/")</code></td>
+<td>files below these folders. Links and <code>..</code> do not lead out</td>
+</tr>
+<tr>
+<td><code>net("https://host")</code></td>
+<td>requests to this server</td>
+</tr>
+<tr>
+<td><code>net.key("https://host Header: Bearer &lt;NAME&gt;")</code></td>
+<td>a key that the runtime adds to requests to this server, and that the program never sees</td>
+</tr>
+<tr>
+<td><code>net.header("https://host Header: value")</code></td>
+<td>a header with a fixed value that the runtime adds to requests to this server</td>
+</tr>
+<tr>
+<td><code>secrets("NAME")</code></td>
+<td>the environment variable <code>DOOM_SECRET_NAME</code></td>
+</tr>
+<tr>
+<td><code>exec("program")</code></td>
+<td>starting this program, without a shell</td>
+</tr>
+<tr>
+<td><code>http.serve("8080")</code></td>
+<td>a <a href="web">web server</a></td>
+</tr>
+<tr>
+<td><code>log</code></td>
+<td>records for the operator</td>
+</tr>
+<tr>
+<td><code>mail("smtp.example.com")</code></td>
+<td><a href="accounts#mail">mail</a> through this server</td>
+</tr>
+</tbody>
+</table></div>
+<p>With <code>fs.read</code> a module reads a whole file with <code>fs.read(path)</code>, asks with <code>fs.exists(path)</code> whether there is one, gets the names in a folder
+with <code>fs.list(folder)</code>, and reads a large file in pieces of at most 10,000 lines with
+<a href="cookbook#read-a-large-log"><code>fs.lines(path, from)</code></a>. With <code>fs.write</code> it replaces a file with <code>fs.write(path, x)</code>, adds to its end with
+<code>fs.append(path, x)</code>, and stores what visitors send with <a href="web#uploads"><code>upload.save</code></a>. Nothing deletes a file, and nothing makes a folder: <code>out/</code> has to be
+there before the program writes into it (<a class="rule" href="errors#r050">R050</a>).</p>
+<p>Something that is declared and never used does not compile either, so the list says what a program really does.</p>
+<h2 id="templates"><a class="anchor" href="#templates">Templates</a></h2>
+<p><code>{name}</code> in a string stands for a value, and <code>{user.name}</code> for a field of one. What happens to it depends on where the string
+goes:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 5"><table>
+<thead>
+<tr>
+<th>Written</th>
+<th>What the toolchain makes of it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>db.query("... WHERE name = '{name}'")</code></td>
+<td>a statement with a bound parameter</td>
+</tr>
+<tr>
+<td><code>html("&lt;a title=\"{t}\" href=\"{url}\"&gt;{t}&lt;/a&gt;")</code></td>
+<td>each value escaped for its place. An unsafe link becomes <code>about:invalid</code>. <code>Html</code> stays as it is, and a <code>List[Html]</code> stands for all its pieces</td>
+</tr>
+<tr>
+<td><code>html("&lt;input required=\"{must}\" title=\"{hint}\"&gt;")</code></td>
+<td>with a Bool, <code>required</code> is there or not. With an <code>Option</code>, <code>none</code> leaves out any other attribute</td>
+</tr>
+<tr>
+<td><code>http.get("https://api.example.com/users/{id}")</code></td>
+<td>one encoded piece of a URL. The server is always literal text</td>
+</tr>
+<tr>
+<td><code>print("key: {key}")</code></td>
+<td><code>[REDACTED]</code> if the value is secret</td>
+</tr>
+<tr>
+<td><code>print("user: {name}")</code></td>
+<td>a line break in a name from outside is written as <code>\n</code>, so nobody can add a line that looks like yours</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last one holds however the line was joined. A value that has its lines to itself keeps its line breaks: <code>print(letter)</code> and <code>print("Letter:\n{letter}")</code> write all of it.
+For what is found later in many lines, take <code>log(...)</code>. For a line of a file, write <code>text.line(name)</code>.</p>
+<p>Anything that is not a variable or a field gets a name first: <code>let total = a + b</code>, then <code>{total}</code>. Write <code>{{</code> and <code>}}</code> for braces.</p>
+<p>A text of several lines begins with <code>"""</code> at the end of a line and ends with <code>"""</code> at the beginning of one. The indentation of the last
+line is taken off all of them, and quotes need no backslash:</p>
+<div class="code"><pre tabindex="0"><code>fn sheet(title: Str, items: List[Str]) -&gt; Html {
+    let rows = [html(&quot;&lt;li&gt;{item}&lt;/li&gt;&quot;) for item in items]
+    return html(&quot;&quot;&quot;
+        &lt;h1 class=&quot;big&quot;&gt;{title}&lt;/h1&gt;
+        &lt;ul&gt;{rows}&lt;/ul&gt;
+        &quot;&quot;&quot;)
+}
+</code></pre></div>
+<p>Use it for pages and SQL. An error in a long string names the line that it is in.</p>
+<p>The full grammar and every built-in are in <a href="spec">SPEC.md</a>, sections <a href="spec#3-lexical-structure">3</a> to <a href="spec#8-built-ins">8</a>, <a href="spec#11-static-types">11</a> and <a href="spec#14-standard-library">14</a>.</p>
+</div>
+<aside class="after" aria-label="About this page"><div><p>Goes with this</p><ul><li><a href="functions">Built-in functions</a></li><li><a href="contracts">Contracts</a></li><li><a href="cookbook">Cookbook</a></li></ul></div><a class="edit" href="https://github.com/doom-lang/doom/edit/main/docs/language.md"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16 4.500 19.500 8 8.500 19zM13.500 7l3.500 3.500"/></svg>Edit this page</a></aside><nav class="way" aria-label="Before and after this page"><a class="back" href="short"><span>Before this</span><b>On one page</b></a><a class="on" href="contracts"><span>Read on</span><b>Contracts</b></a></nav>
+  </main>
+</div>
+<footer class="end">
+  <nav class="follow" aria-label="Follow Doom"><a href="https://github.com/doom-lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21v-3.500c-4 1-5-2-6-2.500M15 21v-4c0-1-.3-1.800-1-2.300 3.500-.4 6-1.800 6-6.200 0-1.300-.5-2.500-1.300-3.400.2-.6.2-1.700-.2-2.600-1.200 0-2.600.8-3.400 1.400a11 11 0 0 0-6.200 0C8 3.300 6.700 2.500 5.500 2.500c-.4.9-.4 2-.2 2.600A5 5 0 0 0 4 8.500c0 4.400 2.500 5.800 6 6.200-.7.500-1 1.300-1 2.300"/></svg><b>GitHub</b> <span>doom-lang</span></a><a href="https://www.youtube.com/@Doom-lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 5h19v14h-19zM10 9l5.500 3-5.500 3z"/></svg><b>YouTube</b> <span>@Doom-lang</span></a><a href="https://x.com/doom_lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 3.500h4l13 17h-4zM20 3.500l-7 7.500M4 20.500l7-7.500"/></svg><b>X</b> <span>@doom_lang</span></a><a href="https://www.instagram.com/doom.lang/" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 3.500h17v17h-17zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM17 7h.01"/></svg><b>Instagram</b> <span>@doom.lang</span></a></nav>
+  <p>Doom 0.2 is an early preview and has not been audited. Open source under the <a href="https://github.com/doom-lang/doom/blob/main/LICENSE">Apache License 2.0</a>. Made by <a href="https://github.com/AnahatM">Anahat Mudgal</a>. Found a hole? <a href="https://github.com/doom-lang/doom/security/advisories/new">Report it in private</a>.</p>
+  <p>The name is the old word for a judgment. This project is not affiliated with, sponsored by or endorsed by id Software, ZeniMax Media or Microsoft. DOOM is a registered trademark of its owner for video games.</p>
+</footer>
+</body>
+</html>

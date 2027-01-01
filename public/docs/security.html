@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security model of Doom: guarantees and known limits</title>
+<meta name="description" content="Eight guarantees that hold for every program the judge accepts, who enforces them, what has to be trusted, how it is tested, and the known limits.">
+<link rel="canonical" href="https://doom-lang.com/docs/security">
+<meta property="og:url" content="https://doom-lang.com/docs/security">
+<meta property="og:site_name" content="Doom">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Security model of Doom: guarantees and known limits">
+<meta property="og:description" content="Eight guarantees that hold for every program the judge accepts, who enforces them, what has to be trusted, how it is tested, and the known limits.">
+<meta property="og:image" content="https://doom-lang.com/assets/social-preview.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Insecure code is doomed. Doom, the programming language with built-in security">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#b4ff00">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script type="module" src="../guide.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Security model of Doom: guarantees and known limits","description":"Eight guarantees that hold for every program the judge accepts, who enforces them, what has to be trusted, how it is tested, and the known limits.","url":"https://doom-lang.com/docs/security","mainEntityOfPage":"https://doom-lang.com/docs/security","image":"https://doom-lang.com/assets/social-preview.jpg","inLanguage":"en","author":{"@type":"Person","name":"Anahat Mudgal","url":"https://github.com/AnahatM"},"isPartOf":{"@type":"WebSite","@id":"https://doom-lang.com/#site","name":"Doom","url":"https://doom-lang.com/"},"dateModified":"2027-01-01"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Doom","item":"https://doom-lang.com/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://doom-lang.com/docs/"},{"@type":"ListItem","position":3,"name":"Security model","item":"https://doom-lang.com/docs/security"}]}]}</script>
+</head>
+<body class="guide">
+<a class="skip" href="#text">Skip to the text</a>
+<header class="bar">
+  <a class="brand" href="../" aria-label="Doom"><svg viewBox="0 0 476 100" width="476" height="100" aria-hidden="true"><g transform="translate(0 0) scale(1.0)"><path d="M4 0L24 14V86L4 100z" fill="#b4ff00"/><path d="M29 17L58 0L100 50L58 100L29 83V62L52 72L72 50L52 28L29 38z" fill="#b4ff00"/><path d="M58 0L100 50H81z" fill="#e6ff94"/><path d="M58 100L100 50H81z" fill="#6fce0e"/></g><g transform="translate(118 30.00) scale(1.0000)" fill="#f4ffe0" fill-rule="evenodd"><path transform="translate(0 0)" d="M50-30L69-17V70H20L0 35L20 0H50zM50 17H31L21 35L31 53H50z"/><path transform="translate(79 0)" d="M0 35L20 0H58L78 35L58 70H20zM21 35L31 53H47L57 35L47 17H31z"/><path transform="translate(166 0)" d="M0 35L20 0H58L78 35L58 70H20zM21 35L31 53H47L57 35L47 17H31z"/><path transform="translate(254 0)" d="M0 0H40L52 13L64 0H88L104 19V70H85V26L78 17H71L61.500 28V70H42.500V28L33 17H19V70H0z"/></g></svg></a>
+  <button type="button" class="seek scripted" id="seek" aria-keyshortcuts="/ Control+K" aria-label="Search the documentation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 3.500a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM15.700 15.700L21 21"/></svg><span>Search</span><kbd>/</kbd></button>
+  <nav aria-label="Main"><i aria-hidden="true"></i><a href="../docs/" aria-current="true">Docs</a><a class="aside" href="../docs/cookbook">Cookbook</a><a class="aside" href="../docs/functions">Functions</a><a class="aside" href="../docs/errors">Error codes</a><a class="button" href="https://github.com/doom-lang/doom" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.530 15.590c.4.070.55-.170.55-.380l-.010-1.490c-2.010.370-2.530-.490-2.690-.940-.090-.230-.480-.940-.820-1.130-.280-.150-.680-.520-.010-.530.630-.010 1.080.580 1.230.820.720 1.210 1.870.870 2.330.660.070-.520.280-.870.510-1.070-1.780-.2-3.640-.890-3.640-3.950 0-.870.310-1.590.820-2.150-.080-.2-.360-1.020.080-2.120 0 0 .670-.210 2.200.820a7.420 7.420 0 0 1 4 0c1.530-1.040 2.200-.820 2.200-.820.440 1.100.160 1.920.080 2.120.510.560.820 1.270.820 2.150 0 3.070-1.870 3.750-3.650 3.950.290.250.540.730.540 1.480l-.010 2.200c0 .210.150.460.550.380A8 8 0 0 0 8 0"/></svg><span>GitHub</span></a></nav>
+  <span class="read" aria-hidden="true"></span>
+</header>
+
+<div class="shelf">
+  <nav class="contents" aria-label="Documentation"><details class="fold"><summary>All pages</summary><p id="menu-start">Start</p><ul aria-labelledby="menu-start"><li><a href="beginners-guide">Beginner's guide</a></li><li><a href="getting-started">Getting started</a></li></ul><p id="menu-learn">Learn</p><ul aria-labelledby="menu-learn"><li><a href="short">On one page</a></li><li><a href="language">The language</a></li><li><a href="contracts">Contracts</a></li><li><a href="cookbook">Cookbook</a></li></ul><p id="menu-make">Make</p><ul aria-labelledby="menu-make"><li><a href="web">Web programs</a></li><li><a href="ui">Pages with ui</a></li><li><a href="database">Databases</a></li><li><a href="accounts">Accounts and e-mail</a></li><li><a href="api">APIs and agents</a></li><li><a href="ai">Asking AI models</a></li></ul><p id="menu-work">Work</p><ul aria-labelledby="menu-work"><li><a href="tools">Tools</a></li><li><a href="editors">Editors</a></li><li><a href="agents">Coding agents</a></li><li><a href="packages">Packages and deployment</a></li><li><a href="running">Running a program for others</a></li></ul><p id="menu-look-up">Look up</p><ul aria-labelledby="menu-look-up"><li><a href="functions">Built-in functions</a></li><li><a href="errors">Error codes</a></li><li><a href="spec">Specification</a></li><li><a href="lexicon">Lexicon</a></li></ul><p id="menu-understand">Understand</p><ul aria-labelledby="menu-understand"><li><a href="questions">Questions</a></li><li><a href="security" aria-current=page>Security model</a></li><li><a href="architecture">Architecture</a></li><li><a href="performance">Performance</a></li><li><a href="compare">Comparison</a></li><li><a href="paper">The paper</a></li></ul><p id="menu-project">Project</p><ul aria-labelledby="menu-project"><li><a href="contributing">Contributing</a></li><li><a href="roadmap">Roadmap</a></li><li><a href="changelog">Changelog</a></li></ul></details></nav>
+  <nav class="here" aria-label="On this page"><details class="fold"><summary>On this page</summary><ul><li><a href="#guarantees">Guarantees</a></li><li><a href="#three-answers-to-a-flaw">Three answers to a flaw</a></li><li><a href="#what-is-trusted">What is trusted</a></li><li><a href="#how-it-is-tested">How it is tested</a></li><li><a href="#known-limits">Known limits</a></li></ul></details></nav>
+  <main id="text">
+<header class="title"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Docs</a></li><li><a href="./#understand">Understand</a></li><li aria-current="page">Security model</li></ol></nav><h1>Security model</h1><div class="frieze" data-runes="Guarantees, and known limits" aria-hidden="true"></div></header>
+<div class="prose">
+<p>This page says what holds for every program that Doom accepts, who makes sure of it, and where it ends. Doom does not trust the author, whether a
+person or an agent. Security has to follow from the toolchain having accepted the program, and from nothing else.</p>
+<p><img alt="The labels of values" src="../assets/labels.svg" width="1080" height="330" loading="lazy" decoding="async" /></p>
+<h2 id="guarantees"><a class="anchor" href="#guarantees">Guarantees</a></h2>
+<p>They hold for every artifact that the judge accepts, also for bytecode that no compiler made.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<td></td>
+<th>Guarantee</th>
+<th>Enforced by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1</td>
+<td>No memory corruption, no wrapping arithmetic, no access out of bounds</td>
+<td>grammar, runtime</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>Data never becomes code: SQL, HTML structure, program names and patterns come from literals only</td>
+<td>compiler, runtime</td>
+</tr>
+<tr>
+<td>G3</td>
+<td>Untrusted text reaches a page only escaped for its place, and a database only as a bound value</td>
+<td>compiler, runtime</td>
+</tr>
+<tr>
+<td>G4</td>
+<td>A secret reaches no output except as <code>[REDACTED]</code> or a hash, and decides nothing</td>
+<td>compiler, runtime</td>
+</tr>
+<tr>
+<td>G5</td>
+<td>No effect outside the declared capabilities</td>
+<td>compiler, judge, runtime</td>
+</tr>
+<tr>
+<td>G6</td>
+<td>Untrusted text never chooses a server or a program</td>
+<td>compiler, runtime</td>
+</tr>
+<tr>
+<td>G7</td>
+<td>Only a judged artifact runs, and a changed one is noticed</td>
+<td>judge</td>
+</tr>
+<tr>
+<td>G8</td>
+<td>Steps, depth and memory are bounded, and running out stops the program</td>
+<td>runtime</td>
+</tr>
+</tbody>
+</table></div>
+<p>The exact wording is in <a href="spec">SPEC.md</a>, section <a href="spec#11-guarantees">1.1</a>.</p>
+<h2 id="three-answers-to-a-flaw"><a class="anchor" href="#three-answers-to-a-flaw">Three answers to a flaw</a></h2>
+<ul>
+<li><strong>Repair</strong>, where there is one right way: values in SQL are bound, values in HTML escaped, secrets redacted, line breaks from outside kept
+  on their line of the output.</li>
+<li><strong>Refuse</strong>, where only the author can know what was meant: a secret sent somewhere, a query on a signed-in page that takes
+  something from the request and not who is signed in, a password in the source. These are errors like a missing bracket, with a fix in the message.</li>
+<li><strong>Stop</strong>, where it shows only at run time: a path that leaves its folder, a number that overflows, an endless loop. The
+  program is <em>doomed</em>: nothing more is executed, and a web server goes on with the next request.</li>
+</ul>
+<h2 id="what-is-trusted"><a class="anchor" href="#what-is-trusted">What is trusted</a></h2>
+<p>The judge (<code>doom-judge</code>), the runtime (<code>doom-vm</code>), the libraries they use, the signing key and the computer. Not the compiler:
+the runtime makes its own checks. Rust code of the project is <code>#![forbid(unsafe_code)]</code>; SQLite is written in C.</p>
+<h2 id="how-it-is-tested"><a class="anchor" href="#how-it-is-tested">How it is tested</a></h2>
+<ul>
+<li>4,151 conformance cases, most of them attacks, and the 49 tests of the reference implementation.</li>
+<li>Artifacts written and changed by hand, sealed again with a correct seal.</li>
+<li><code>conformance/live_review/run.mjs</code>: live pages in Chrome, Firefox and WebKit, while lists change under somebody who types, chooses or presses a button</li>
+<li><code>conformance/fuzz.py</code>: random artifacts, sources and web requests, comparison with the reference, and double runs of one program
+  with different secrets, which have to look the same from outside.</li>
+<li><code>conformance/weaken.py</code>: takes away one check after the other in a copy, and says which of them no test missed</li>
+<li><code>examples/attack.py</code>: 24 attacks on the examples.</li>
+</ul>
+<p><strong>Doom has not been audited. It is a research prototype and not for production.</strong></p>
+<h2 id="known-limits"><a class="anchor" href="#known-limits">Known limits</a></h2>
+<p>Doom refuses the known flaws that a compiler can recognise. It cannot prove that a program does what you meant.</p>
+<ul>
+<li><strong>Business rules</strong> are the application's job, and so is what a person may do beyond their own records. For a query or a file name on a page behind a
+  log-in, Doom checks that it uses who is signed in, not that it does so in the right place. A text with a name and something else in it counts only
+  if there is one way to read the name out of it: <code>"{user}{x}"</code> is refused, and so is <code>"{user}-{id}"</code> for a person called <code>ann-b</code>. That is about one
+  form of text. Two forms in one column, such as <code>"{user}:{x}"</code> and <code>"{x}:{user}"</code>, can still be the same for two people. So give a query each value
+  by itself, and give each person a folder. Keep names in columns of type TEXT: a column of numbers finds the row of <code>7</code> for <code>07</code> too. A query that takes
+  nothing from the request, such as <code>SELECT title FROM books</code>, compiles, and shows the rows of everybody. What a query
+  returns counts as the program's own, also if it only repeats a value of the request. Do not take from there whose data it is.</li>
+<li><strong>Names of files</strong> for a person have to be spelled as on the disk. On Windows and macOS, where <code>ANN</code> and <code>ann</code> are one folder, two
+  people whose names differ only in this cannot both have one. <code>hash(user)</code> gives each a name of its own.</li>
+<li><strong>Secrets in the source</strong> are found by their form or by the name they are stored under. One under a harmless name or in
+  disguise gets through. In the other direction, <code>let token = "word"</code> in a program about words is refused; use another name.</li>
+<li><strong>Lines of the output.</strong> In <code>print("user: {x}")</code> nobody can begin a second line. A value that stands alone on its line, as in <code>print(x)</code>, keeps its
+  line breaks and can say anything, also something that looks like your program. So can a text that you joined and then stored in a database, a file or JSON: what comes back is
+  from outside as a whole. <code>fs.write</code> and <code>fs.append</code> store what they get, so a line of a file needs <code>text.line(x)</code>. <code>log</code> has none of these limits.</li>
+<li><strong>A check with <code>expect</code></strong> is the author's word. A pattern can be right in form and wrong in meaning.</li>
+<li><strong>Numbered records</strong> in a table that another program made are recognised by a name such as <code>id</code> or <code>order_id</code>. Under
+  another name the program compiles, and the runtime stops it when the database says that the column is a key. A counting
+  number that was copied into an ordinary column with an unrelated name gets past both.</li>
+<li><strong>An approval</strong> binds an agent only if the approver is named from outside, with <code>--approver</code> or <code>DOOM_APPROVER</code>. An agent
+  that can change that setting, or read the key, can approve for itself.</li>
+<li><strong>A secret</strong> decides nothing that a program does, but whoever may ask <code>secret.equals</code> can try whole guesses, so a token has
+  to be long and random. A short secret can be found from its <code>hash</code>. How long a program takes, and where it reaches a limit,
+  can depend on a secret. For data that is not secret, what a condition reveals is not tracked: a program that asks for each letter of an
+  input and writes the same letter from a literal has made trusted text out of it.</li>
+<li><strong>AI models and agents.</strong> A model can be talked into a wrong answer by a text that it reads. Doom keeps the answer from becoming code and from
+  getting a permission or a secret, and cannot tell whether it is true (<a href="ai#what-a-model-can-be-talked-into">more</a>). <a class="rule" href="errors#b045">B045</a> finds a text about a
+  person on its way to a model only where the text goes through <code>personal.refuse</code>, as in the libraries <code>ai</code> and <code>chat</code>. A tool does what its function
+  does, whatever the agent was told.</li>
+<li><strong>Log-in.</strong> A second factor and links for a lost password are there with <a href="accounts"><code>accounts</code></a> and not for programs with a table of their own.
+  There are no passkeys. Whoever reads the database finds the secrets of the second factor, though no password and no link, and whoever reads
+  somebody's mail can choose a new password for them. Whoever watches the mail server may see that a mail goes out. The counts that keep a program from
+  flooding somebody with mail begin again with each start. Nothing stops someone who
+  tries one common password with many names. Programs on one host with different ports share their cookies. Without <code>--sessions</code> a
+  restart signs everyone out and forgets the wrong passwords. With it,
+  a clock that was set back while the server was away, by less than that time, makes sessions longer by as much.</li>
+<li><strong>The operator's address</strong> (<code>--private</code>) has no password. Whoever reaches it sees which pages the program has and how often they are asked
+  for, so leave it on this computer. It never says anything about a visitor, and stopping the server needs a key that only its user can read.
+  A name that leads to the public address of the server itself is not recognized, so do not open the private port to the world.</li>
+<li><strong>Behind a proxy</strong>, a server without <code>proxies</code> in its Deployfile believes the address of a visitor from whoever reaches it.</li>
+<li><strong>Undoing</strong> a request or a job that fails covers the database, not files, programs it started or requests it sent.</li>
+<li>The web server has no HTTPS of its own. It answers pages side by side and changes one after the other, so one slow change keeps the
+  others waiting. All requests share 512 MiB for values, and one that takes most of it can stop another one.</li>
+<li>Redaction is per value. <code>net.send</code> is simulated; <code>http.post</code> sends.</li>
+<li>There is no way to revoke or expire a signing key other than to stop trusting it, and an older artifact with a good
+  signature still runs.</li>
+<li>Doom is tested on Windows and Linux. macOS was tested with an earlier version.</li>
+<li>The reference has further gaps, listed in section <a href="spec#101-known-differences-in-the-reference">10.1</a> of the specification.</li>
+</ul>
+<p>Found a hole? See <a href="https://github.com/doom-lang/doom/blob/main/SECURITY.md">SECURITY.md</a>.</p>
+</div>
+<aside class="after" aria-label="About this page"><div><p>Goes with this</p><ul><li><a href="paper">The paper</a></li><li><a href="compare">Comparison</a></li><li><a href="web">Web programs</a></li></ul></div><a class="edit" href="https://github.com/doom-lang/doom/edit/main/docs/security.md"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16 4.500 19.500 8 8.500 19zM13.500 7l3.500 3.500"/></svg>Edit this page</a></aside><nav class="way" aria-label="Before and after this page"><a class="back" href="questions"><span>Before this</span><b>Questions</b></a><a class="on" href="architecture"><span>Read on</span><b>Architecture</b></a></nav>
+  </main>
+</div>
+<footer class="end">
+  <nav class="follow" aria-label="Follow Doom"><a href="https://github.com/doom-lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21v-3.500c-4 1-5-2-6-2.500M15 21v-4c0-1-.3-1.800-1-2.300 3.500-.4 6-1.800 6-6.200 0-1.300-.5-2.500-1.300-3.400.2-.6.2-1.700-.2-2.600-1.200 0-2.600.8-3.400 1.400a11 11 0 0 0-6.200 0C8 3.300 6.700 2.500 5.500 2.500c-.4.9-.4 2-.2 2.600A5 5 0 0 0 4 8.500c0 4.400 2.500 5.800 6 6.200-.7.500-1 1.300-1 2.300"/></svg><b>GitHub</b> <span>doom-lang</span></a><a href="https://www.youtube.com/@Doom-lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 5h19v14h-19zM10 9l5.500 3-5.500 3z"/></svg><b>YouTube</b> <span>@Doom-lang</span></a><a href="https://x.com/doom_lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 3.500h4l13 17h-4zM20 3.500l-7 7.500M4 20.500l7-7.500"/></svg><b>X</b> <span>@doom_lang</span></a><a href="https://www.instagram.com/doom.lang/" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 3.500h17v17h-17zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM17 7h.01"/></svg><b>Instagram</b> <span>@doom.lang</span></a></nav>
+  <p>Doom 0.2 is an early preview and has not been audited. Open source under the <a href="https://github.com/doom-lang/doom/blob/main/LICENSE">Apache License 2.0</a>. Made by <a href="https://github.com/AnahatM">Anahat Mudgal</a>. Found a hole? <a href="https://github.com/doom-lang/doom/security/advisories/new">Report it in private</a>.</p>
+  <p>The name is the old word for a judgment. This project is not affiliated with, sponsored by or endorsed by id Software, ZeniMax Media or Microsoft. DOOM is a registered trademark of its owner for video games.</p>
+</footer>
+</body>
+</html>

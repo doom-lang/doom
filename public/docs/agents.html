@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doom for AI coding agents: skill, tools and rules</title>
+<meta name="description" content="Set up a coding agent for Doom: the skill file, errors as data with a fix for each, the guides without a network, and what a person has to approve.">
+<link rel="canonical" href="https://doom-lang.com/docs/agents">
+<meta property="og:url" content="https://doom-lang.com/docs/agents">
+<meta property="og:site_name" content="Doom">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Doom for AI coding agents: skill, tools and rules">
+<meta property="og:description" content="Set up a coding agent for Doom: the skill file, errors as data with a fix for each, the guides without a network, and what a person has to approve.">
+<meta property="og:image" content="https://doom-lang.com/assets/social-preview.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Insecure code is doomed. Doom, the programming language with built-in security">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#b4ff00">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script type="module" src="../guide.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Doom for AI coding agents: skill, tools and rules","description":"Set up a coding agent for Doom: the skill file, errors as data with a fix for each, the guides without a network, and what a person has to approve.","url":"https://doom-lang.com/docs/agents","mainEntityOfPage":"https://doom-lang.com/docs/agents","image":"https://doom-lang.com/assets/social-preview.jpg","inLanguage":"en","author":{"@type":"Person","name":"Anahat Mudgal","url":"https://github.com/AnahatM"},"isPartOf":{"@type":"WebSite","@id":"https://doom-lang.com/#site","name":"Doom","url":"https://doom-lang.com/"},"dateModified":"2027-01-01"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Doom","item":"https://doom-lang.com/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://doom-lang.com/docs/"},{"@type":"ListItem","position":3,"name":"Coding agents","item":"https://doom-lang.com/docs/agents"}]}]}</script>
+</head>
+<body class="guide">
+<a class="skip" href="#text">Skip to the text</a>
+<header class="bar">
+  <a class="brand" href="../" aria-label="Doom"><svg viewBox="0 0 476 100" width="476" height="100" aria-hidden="true"><g transform="translate(0 0) scale(1.0)"><path d="M4 0L24 14V86L4 100z" fill="#b4ff00"/><path d="M29 17L58 0L100 50L58 100L29 83V62L52 72L72 50L52 28L29 38z" fill="#b4ff00"/><path d="M58 0L100 50H81z" fill="#e6ff94"/><path d="M58 100L100 50H81z" fill="#6fce0e"/></g><g transform="translate(118 30.00) scale(1.0000)" fill="#f4ffe0" fill-rule="evenodd"><path transform="translate(0 0)" d="M50-30L69-17V70H20L0 35L20 0H50zM50 17H31L21 35L31 53H50z"/><path transform="translate(79 0)" d="M0 35L20 0H58L78 35L58 70H20zM21 35L31 53H47L57 35L47 17H31z"/><path transform="translate(166 0)" d="M0 35L20 0H58L78 35L58 70H20zM21 35L31 53H47L57 35L47 17H31z"/><path transform="translate(254 0)" d="M0 0H40L52 13L64 0H88L104 19V70H85V26L78 17H71L61.500 28V70H42.500V28L33 17H19V70H0z"/></g></svg></a>
+  <button type="button" class="seek scripted" id="seek" aria-keyshortcuts="/ Control+K" aria-label="Search the documentation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 3.500a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM15.700 15.700L21 21"/></svg><span>Search</span><kbd>/</kbd></button>
+  <nav aria-label="Main"><i aria-hidden="true"></i><a href="../docs/" aria-current="true">Docs</a><a class="aside" href="../docs/cookbook">Cookbook</a><a class="aside" href="../docs/functions">Functions</a><a class="aside" href="../docs/errors">Error codes</a><a class="button" href="https://github.com/doom-lang/doom" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.530 15.590c.4.070.55-.170.55-.380l-.010-1.490c-2.010.370-2.530-.490-2.690-.940-.090-.230-.480-.940-.820-1.130-.280-.150-.680-.520-.010-.530.630-.010 1.080.580 1.230.820.720 1.210 1.870.870 2.330.660.070-.520.280-.870.510-1.070-1.780-.2-3.640-.890-3.640-3.950 0-.870.310-1.590.820-2.150-.080-.2-.360-1.020.080-2.120 0 0 .670-.210 2.200.820a7.420 7.420 0 0 1 4 0c1.530-1.040 2.200-.820 2.200-.820.440 1.100.160 1.920.080 2.120.510.560.820 1.270.820 2.150 0 3.070-1.870 3.750-3.650 3.950.290.250.540.730.540 1.480l-.010 2.200c0 .210.150.460.550.380A8 8 0 0 0 8 0"/></svg><span>GitHub</span></a></nav>
+  <span class="read" aria-hidden="true"></span>
+</header>
+
+<div class="shelf">
+  <nav class="contents" aria-label="Documentation"><details class="fold"><summary>All pages</summary><p id="menu-start">Start</p><ul aria-labelledby="menu-start"><li><a href="beginners-guide">Beginner's guide</a></li><li><a href="getting-started">Getting started</a></li></ul><p id="menu-learn">Learn</p><ul aria-labelledby="menu-learn"><li><a href="short">On one page</a></li><li><a href="language">The language</a></li><li><a href="contracts">Contracts</a></li><li><a href="cookbook">Cookbook</a></li></ul><p id="menu-make">Make</p><ul aria-labelledby="menu-make"><li><a href="web">Web programs</a></li><li><a href="ui">Pages with ui</a></li><li><a href="database">Databases</a></li><li><a href="accounts">Accounts and e-mail</a></li><li><a href="api">APIs and agents</a></li><li><a href="ai">Asking AI models</a></li></ul><p id="menu-work">Work</p><ul aria-labelledby="menu-work"><li><a href="tools">Tools</a></li><li><a href="editors">Editors</a></li><li><a href="agents" aria-current=page>Coding agents</a></li><li><a href="packages">Packages and deployment</a></li><li><a href="running">Running a program for others</a></li></ul><p id="menu-look-up">Look up</p><ul aria-labelledby="menu-look-up"><li><a href="functions">Built-in functions</a></li><li><a href="errors">Error codes</a></li><li><a href="spec">Specification</a></li><li><a href="lexicon">Lexicon</a></li></ul><p id="menu-understand">Understand</p><ul aria-labelledby="menu-understand"><li><a href="questions">Questions</a></li><li><a href="security">Security model</a></li><li><a href="architecture">Architecture</a></li><li><a href="performance">Performance</a></li><li><a href="compare">Comparison</a></li><li><a href="paper">The paper</a></li></ul><p id="menu-project">Project</p><ul aria-labelledby="menu-project"><li><a href="contributing">Contributing</a></li><li><a href="roadmap">Roadmap</a></li><li><a href="changelog">Changelog</a></li></ul></details></nav>
+  <nav class="here" aria-label="On this page"><details class="fold"><summary>On this page</summary><ul><li><a href="#set-up">Set up</a></li><li><a href="#learn-the-language">Learn the language</a></li><li><a href="#the-loop">The loop</a></li><li><a href="#correct-a-finding">Correct a finding</a></li><li><a href="#what-models-get-wrong">What models get wrong</a></li><li><a href="#contracts">Contracts</a></li><li><a href="#a-program-that-agents-use">A program that agents use</a></li><li><a href="#ask-for-a-permission">Ask for a permission</a></li><li><a href="#review">Review</a></li><li><a href="#the-tools-of-doom-mcp">The tools of doom mcp</a></li><li><a href="#what-this-does-not-do">What this does not do</a></li></ul></details></nav>
+  <main id="text">
+<header class="title"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Docs</a></li><li><a href="./#work">Work</a></li><li aria-current="page">Coding agents</li></ol></nav><h1>Doom for coding agents</h1><div class="frieze" data-runes="Let an agent write Doom, and see what it may touch" aria-hidden="true"></div></header>
+<div class="prose">
+<p>An agent writes code faster than a person can read it. In most languages somebody then has to find the one query that is joined from texts, or the
+page that forgot to ask who is signed in. Doom refuses such programs, tells the agent why in a form that it can act on, and leaves the person a
+short list: what may this program do, and what may it do now that it could not do before?</p>
+<p>This page goes from nothing to a reviewed program. It is for whoever sets up an agent, and for the agent itself.</p>
+<h2 id="set-up"><a class="anchor" href="#set-up">Set up</a></h2>
+<p>Install the <a href="getting-started">command</a>. Then there are three ways, and they can be used together.</p>
+<p><strong>A skill.</strong> Agents that read <a href="https://agentskills.io">Agent Skills</a> learn from <a href="https://github.com/doom-lang/doom/blob/main/skills/doom/SKILL.md"><code>skills/doom</code></a> when to use Doom and how to
+work. Copy the folder <code>skills/doom</code> to where your agent looks for skills.</p>
+<p><strong>A server for the Model Context Protocol.</strong> <code>doom mcp</code> gives an agent the tools without a shell. Most agents take a configuration like this one:</p>
+<div class="code"><pre tabindex="0"><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;doom&quot;: { &quot;command&quot;: &quot;doom&quot;, &quot;args&quot;: [&quot;mcp&quot;, &quot;/path/to/project&quot;] }
+  }
+}
+</code></pre></div>
+<p>The server runs on your own computer, as long as the agent runs. There is no account, no service and no network behind it. Without a path it serves the
+folder that it was started in.</p>
+<p><strong>A plain shell.</strong> Put this into the file with instructions for your agent. <code>doom new</code> writes a longer one as <code>AGENTS.md</code>:</p>
+<div class="code"><pre tabindex="0"><code>This project is written in Doom. Read `doom guide --short` before you change it. After each change run
+`doom check --json` until &quot;ok&quot; is true, then `doom test --json` and `doom fmt`. Show me `doom review` at the end.
+Never change [grants] in the Doomfile without asking me.
+</code></pre></div>
+<h2 id="learn-the-language"><a class="anchor" href="#learn-the-language">Learn the language</a></h2>
+<p><code>doom guide --short</code> is <a href="short">the whole language on one page</a>, in less than 3,000 words. An agent that reads it once writes most programs without
+another look. <code>doom guide --search "words"</code> finds a section in all guides, and <code>doom explain B035</code> explains one code with a wrong and a right program.
+All of it belongs to the version of the command, so it never describes another one, and needs no network.</p>
+<p><a href="https://github.com/doom-lang/doom/blob/main/skills/doom/exercises/README.md"><code>skills/doom/exercises</code></a> has five small tasks with tests, to see how well an agent does.</p>
+<h2 id="the-loop"><a class="anchor" href="#the-loop">The loop</a></h2>
+<ol>
+<li><code>doom new shop --web</code> makes a package that is right already, with tests. The others are <code>--login</code>, <code>--api</code> and <code>--tool</code>.</li>
+<li>Write a feature.</li>
+<li><code>doom check --json</code> until <code>ok</code> is true.</li>
+<li><code>doom test --json</code>. One test shows that the feature works, and one that an attack fails.</li>
+<li><code>doom fmt</code>.</li>
+<li><code>doom review</code> for the person.</li>
+</ol>
+<p><code>doom dev</code> does steps 3 and 4 after every change and runs the program. The last good version keeps running while the next one has findings.</p>
+<h2 id="correct-a-finding"><a class="anchor" href="#correct-a-finding">Correct a finding</a></h2>
+<p>This function joins a statement from texts:</p>
+<div class="code"><pre tabindex="0"><code>fn find(name: Str) -&gt; Int {
+    return len(db.query(&quot;SELECT name FROM products WHERE name = '&quot; + name + &quot;'&quot;))
+}
+</code></pre></div>
+<p><code>doom check --json</code> says so, here without the parts that repeat:</p>
+<p>~~~json { "ok": false, "findings": [ { "file": "shop.doom", "line": 5, "code": "<a class="rule" href="errors#b020">B020</a>", "message": "'db.query' requires a literal template so that code
+and data stay separate; write one text at the call, with values in holes: db.query(\"... {value} ...\")", "edits": [ { "file": "shop.doom", "start": {
+"line": 5, "column": 25 }, "end": { "line": 5, "column": 80 }, "old": "\"SELECT name FROM products WHERE name = '\" + name + \"'\"", "new": "\"SELECT
+name FROM products WHERE name = '{name}'\"" } ] } ], "rules": { "<a class="rule" href="errors#b020">B020</a>": { "why": "...", "fix": "...", "example": { "wrong": "...", "right": "..." } }
+} } ~~~</p>
+<ul>
+<li>All findings come at once, and <code>rules</code> has each broken rule once. Correct all of them before the next check.</li>
+<li><code>message</code> is about this place, and often holds the text to write. <code>fix</code> and <code>example</code> are about the rule.</li>
+<li>A finding has <code>edits</code> if there is one right answer. <code>doom check --fix</code> makes these, checks again, and never leaves a finding that was not there before.
+  <code>--dry-run</code> only shows them. <a href="tools#repairs">Tools</a> lists what can be repaired.</li>
+<li>The other findings need a decision, and the program does not get past them in another way. No repair adds a permission.</li>
+<li>One finding can hide another. A statement that is joined from texts is not looked at any further until it is one text.</li>
+</ul>
+<h2 id="what-models-get-wrong"><a class="anchor" href="#what-models-get-wrong">What models get wrong</a></h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Habit</th>
+<th>In Doom</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>xs.push(x)</code>, <code>name.trim()</code>, <code>xs.len()</code></td>
+<td>There are no methods, and values do not change: <code>xs = push(xs, x)</code>, <code>text.trim(name)</code>, <code>len(xs)</code></td>
+</tr>
+<tr>
+<td><code>f"{a + b}"</code>, <code>"{len(xs)}"</code>, <code>"${name}"</code></td>
+<td>A hole holds a variable or a field, <code>"Hello {user.name}"</code>. Anything else gets a name first, and a <code>$</code> is printed</td>
+</tr>
+<tr>
+<td>A last line without <code>return</code></td>
+<td><code>return</code> on every way through a function with a result</td>
+</tr>
+<tr>
+<td><code>form["name"]</code> as a text, <code>null</code>, <code>unwrap()</code></td>
+<td>It is an Option: <code>form["name"] ?? ""</code>, or <code>let name = form["name"] else { return missing() }</code></td>
+</tr>
+<tr>
+<td><code>match</code> in <code>match</code> for each thing that may be missing</td>
+<td>One <code>let ... else { return ... }</code> after the other</td>
+</tr>
+<tr>
+<td><code>xs.map(f)</code>, <code>xs.filter(f)</code></td>
+<td><code>[f(x) for x in xs if x.open]</code></td>
+</tr>
+<tr>
+<td><code>match state { ... _ =&gt; }</code>, <code>"paid"</code> as a state</td>
+<td>An <code>enum</code>, and an arm for every variant</td>
+</tr>
+<tr>
+<td>A lock, a queue, or <code>UPDATE</code> tricks against two requests at once</td>
+<td>Nothing. Changes run one after the other</td>
+</tr>
+<tr>
+<td><code>cron</code>, <code>setInterval</code>, a loop with <code>sleep</code></td>
+<td><code>every "10m" =&gt; clean</code> or <code>daily "03:00" =&gt; report</code> beside the routes, with <code>fn clean() { ... }</code></td>
+</tr>
+<tr>
+<td><code>price: Float</code></td>
+<td>Cents in an Int, read with <code>text.decimal(text, 2)</code></td>
+</tr>
+<tr>
+<td><code>row["name"]</code></td>
+<td><code>db.query[Row]("SELECT name ...")</code>, with a struct <code>Row</code></td>
+</tr>
+<tr>
+<td>A list of <code>&lt;li&gt;</code> in a Str, then put into a page</td>
+<td>It is escaped again. Make a list of Html, <code>[html("&lt;li&gt;{t}&lt;/li&gt;") for t in texts]</code>, and write <code>&lt;ul&gt;{items}&lt;/ul&gt;</code></td>
+</tr>
+<tr>
+<td><code>let must = if x { "required" } else { "" }</code>, <code>&lt;input {must}&gt;</code></td>
+<td><code>&lt;input required="{x}"&gt;</code> with a Bool, and <code>title="{hint}"</code> with an Option, which <code>none</code> leaves out</td>
+</tr>
+<tr>
+<td><code>"/orders/" + id</code>, <code>encodeURIComponent</code></td>
+<td><code>href="https://github.com/doom-lang/doom/blob/main//orders/{id}"</code> in the page, or <code>text.url("/orders/{id}")</code> for a function that takes the address</td>
+</tr>
+<tr>
+<td>A page in one line with <code>\"</code> in every tag</td>
+<td>A long text between <code>"""</code></td>
+</tr>
+<tr>
+<td><code>LIKE '%{word}%'</code></td>
+<td><code>let pattern = "%{word}%"</code>, then <code>LIKE {pattern}</code></td>
+</tr>
+<tr>
+<td><code>id INTEGER PRIMARY KEY</code></td>
+<td><code>id TEXT PRIMARY KEY</code>, <code>id.new()</code>, and the type <code>Id</code></td>
+</tr>
+<tr>
+<td><code>if len(password) &lt; 15</code></td>
+<td>A password decides nothing. <code>password.hash</code> refuses a short one, and <code>minlength</code> in the form tells the visitor</td>
+</tr>
+<tr>
+<td><code>if token == secret("TOKEN")</code></td>
+<td><code>secret.equals(token, secret("TOKEN"))</code></td>
+</tr>
+<tr>
+<td>A query by id, for a person who is signed in</td>
+<td><code>WHERE id = {id} AND owner = {user}</code></td>
+</tr>
+<tr>
+<td><code>needs</code> with everything that could be useful</td>
+<td>Only what the module uses. The rest is <a class="rule" href="errors#b013">B013</a></td>
+</tr>
+<tr>
+<td>More <code>[grants]</code> to get past <a class="rule" href="errors#b010">B010</a></td>
+<td>Ask the person</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="contracts"><a class="anchor" href="#contracts">Contracts</a></h2>
+<p>A type says that an amount is a number. A contract says which number. The <a href="contracts">guide</a> explains them; for an agent they are a way to say what
+it meant, and to have the machine check it.</p>
+<div class="code"><pre tabindex="0"><code>module seats
+
+fn book(taken: Int, wanted: Int) -&gt; Int
+    requires wanted &gt; 0 &amp;&amp; taken + wanted &lt;= 50
+    ensures result &lt;= 50
+{
+    return taken + wanted
+}
+
+fn main() {
+    let wanted = int(input(&quot;wanted&quot;))
+    print(book(12, wanted))
+}
+</code></pre></div>
+<p><code>doom prove --json</code> has an entry for each contract, calculation, division and index:</p>
+<div class="code"><pre tabindex="0"><code class="language-json">{ &quot;ok&quot;: true, &quot;proved&quot;: 2, &quot;checked&quot;: 1, &quot;fails&quot;: 0,
+  &quot;proofs&quot;: [ { &quot;file&quot;: &quot;seats.doom&quot;, &quot;line&quot;: 4, &quot;function&quot;: &quot;book&quot;, &quot;kind&quot;: &quot;requires&quot;, &quot;found&quot;: &quot;checked&quot;,
+                &quot;what&quot;: &quot;wanted &gt; 0 &amp;&amp; taken + wanted &lt;= 50&quot;,
+                &quot;why&quot;: &quot;the call in line 12, in 'main', does not show it: too little is known about 'wanted'&quot;,
+                &quot;suggest&quot;: { &quot;file&quot;: &quot;seats.doom&quot;, &quot;line&quot;: 12, &quot;place&quot;: &quot;around&quot;,
+                             &quot;write&quot;: &quot;if wanted &gt; 0 &amp;&amp; 12 + wanted &lt;= 50 { ... }&quot; } } ] }
+</code></pre></div>
+<p><code>checked</code> means that the program could still be stopped here. The call takes any number, so the caller has to ask first:</p>
+<div class="code"><pre tabindex="0"><code>    if wanted &gt; 0 &amp;&amp; wanted &lt;= 38 { print(book(12, wanted)) }
+</code></pre></div>
+<p>Now all three are <code>proved</code>. <a href="contracts">Contracts</a> has the rest: ten patterns, conditions for loops and structs, and
+<a href="contracts#for-coding-agents">seven rules for agents</a>. The most important one: never weaken a contract, or add a <code>requires</code> that the task does not state,
+to get rid of a finding. <code>doom review</code> marks both as wider.</p>
+<h2 id="a-program-that-agents-use"><a class="anchor" href="#a-program-that-agents-use">A program that agents use</a></h2>
+<p><code>doom mcp</code> is for writing programs. A program that you wrote can offer its own functions to agents, with <code>tools "/mcp"</code> and one line for each: see
+<a href="api#tools-for-agents">JSON, OpenAPI and tools for agents</a>.</p>
+<h2 id="ask-for-a-permission"><a class="anchor" href="#ask-for-a-permission">Ask for a permission</a></h2>
+<p><code>[grants]</code> in the <code>Doomfile</code> says what the package may do at most, and it belongs to a person. If a feature needs more, an agent stops and asks, for instance
+like this:</p>
+<blockquote>
+<p>The module <code>rates</code> needs <code>net("https://api.example.com")</code> to read the exchange rates once an hour. It sends the name of the currency and nothing else.
+If that server is taken over, wrong rates are shown. May I add it to <code>[grants]</code> in the <code>Doomfile</code>?</p>
+</blockquote>
+<p>With <code>doom approve</code> the person can sign the rules. A changed <code>Doomfile</code> then does not build until they sign again. A signature is made with a private key,
+which no agent should be able to read.</p>
+<h2 id="review"><a class="anchor" href="#review">Review</a></h2>
+<p><code>doom review</code> is what is left for a person to read. For one version it lists pages and who may open them, jobs that run by themselves, what each
+module may do with the lines that do it, servers, secrets, every pattern of <code>expect</code>, contracts that are not proved, modules that others wrote, and
+the rules of the <code>Doomfile</code>. With an older version it shows only the difference:</p>
+<p>~~~ $ doom review ../before . shop 0.1.0 -&gt; shop 0.2.0: 7 changed, 2 of them wider, and 1 for a person to look at WIDER permission module rates may
+now use net("https://api.example.com"), in latest (src/rates.doom:2) WIDER rules [grants] in the Doomfile now allows net("https://api.example.com")
+LOOK sql main.orders() runs SQL that is new: SELECT id, item FROM orders WHERE owner = ? OR item = 'gift'; before: SELECT id, item FROM orders WHERE
+owner = ? (src/main.doom:24) page GET /rates is new, for login (src/main.doom:7) code main.orders() does something else now; it uses db
+(src/main.doom:23) code main.rate() is new (src/main.doom:27) code rates.latest() is new; it uses net (src/rates.doom:4) ~~~</p>
+<p><code>WIDER</code> means that the program may do more than before. <code>LOOK</code> means that the permissions are the same and no rule says whether the change is right: here the page shows
+orders of other people. In both cases the exit code is 4. A pipeline can then ask a person, and let every other change pass:</p>
+<div class="code"><pre tabindex="0"><code>git worktree add ../before origin/main
+doom review ../before . --markdown &gt; review.md     # exit code 4: ask somebody
+</code></pre></div>
+<p>What cannot be shown to be narrower counts as wider. A review says what a program may do, and names each function whose code changed. It does not say
+whether that code does what you wanted: a condition that is gone from a function is only a line with <code>code</code>. That is for tests, and for you.</p>
+<h2 id="the-tools-of-doom-mcp"><a class="anchor" href="#the-tools-of-doom-mcp">The tools of <code>doom mcp</code></a></h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 2"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Takes</th>
+<th>Gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>check</code></td>
+<td><code>path</code> or <code>source</code></td>
+<td>the document of <code>doom check --json</code></td>
+</tr>
+<tr>
+<td><code>fix</code></td>
+<td><code>path</code>, <code>dry_run</code></td>
+<td>the same, with <code>fixed</code> and <code>written</code></td>
+</tr>
+<tr>
+<td><code>format</code></td>
+<td><code>path</code> or <code>source</code>, <code>check</code></td>
+<td>the names of changed files, or the text</td>
+</tr>
+<tr>
+<td><code>test</code></td>
+<td><code>path</code>, <code>runs</code>, <code>seed</code></td>
+<td>the document of <code>doom test --json</code></td>
+</tr>
+<tr>
+<td><code>prove</code></td>
+<td><code>path</code> or <code>source</code></td>
+<td>the document of <code>doom prove --json</code></td>
+</tr>
+<tr>
+<td><code>explain</code></td>
+<td><code>code</code></td>
+<td>one rule, or a list</td>
+</tr>
+<tr>
+<td><code>guide</code></td>
+<td><code>topic</code> and <code>section</code>, or <code>search</code></td>
+<td>text</td>
+</tr>
+<tr>
+<td><code>review</code></td>
+<td><code>path</code>, <code>old</code></td>
+<td>the document of <code>doom review --json</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>path</code> is a folder with a <code>Doomfile</code> or a file. Files in a result are relative to its <code>folder</code>. The server speaks version 2026-07-28 of the protocol,
+and 2025-11-25 and 2025-06-18 for older clients.</p>
+<p>It reads and writes only below its folder, and does not follow a link or a path that leads out, also not to a key that the <code>Doomfile</code> names.
+Characters that nobody sees are written as escapes in every answer. Only <code>fix</code> and <code>format</code> write. No tool builds, runs or deploys a program, or takes
+a key; <code>test</code> runs programs without files, database, network and other programs of yours, and with invented secrets. Each call is a process of its own
+with a time limit: 30 seconds, and 120 for tests. So a program that never ends, or that needs all memory, stops one call and not the server.</p>
+<h2 id="what-this-does-not-do"><a class="anchor" href="#what-this-does-not-do">What this does not do</a></h2>
+<ul>
+<li>It does not make an agent right. A program without a known flaw can still do the wrong thing. Read its tests.</li>
+<li>It does not keep an agent from changing the <code>Doomfile</code>. <code>doom review</code> shows it, and an approval or a server with <a href="packages">its own rules</a> prevents it.</li>
+<li>An agent that also has a shell can do everything that you can do there. Limits for the agent itself have to come from the agent, or from the system that it runs on.</li>
+<li>Text in a program, in the output of a test or in the answer of a server can try to talk to the agent. The tools mark none of it as an instruction, and the skill tells
+  the agent to treat it as data. A model can still fall for it. The compiler cannot: whatever talked the agent into something, the program that comes
+  out has the same rules, and a wider permission is in the review.</li>
+</ul>
+</div>
+<aside class="after" aria-label="About this page"><div><p>Goes with this</p><ul><li><a href="tools">Tools</a></li><li><a href="errors">Error codes</a></li><li><a href="contracts">Contracts</a></li></ul></div><a class="edit" href="https://github.com/doom-lang/doom/edit/main/docs/agents.md"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16 4.500 19.500 8 8.500 19zM13.500 7l3.500 3.500"/></svg>Edit this page</a></aside><nav class="way" aria-label="Before and after this page"><a class="back" href="editors"><span>Before this</span><b>Editors</b></a><a class="on" href="packages"><span>Read on</span><b>Packages and deployment</b></a></nav>
+  </main>
+</div>
+<footer class="end">
+  <nav class="follow" aria-label="Follow Doom"><a href="https://github.com/doom-lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21v-3.500c-4 1-5-2-6-2.500M15 21v-4c0-1-.3-1.800-1-2.300 3.500-.4 6-1.800 6-6.200 0-1.300-.5-2.500-1.300-3.400.2-.6.2-1.700-.2-2.600-1.200 0-2.600.8-3.400 1.400a11 11 0 0 0-6.200 0C8 3.300 6.700 2.500 5.500 2.500c-.4.9-.4 2-.2 2.600A5 5 0 0 0 4 8.500c0 4.400 2.500 5.800 6 6.200-.7.500-1 1.300-1 2.300"/></svg><b>GitHub</b> <span>doom-lang</span></a><a href="https://www.youtube.com/@Doom-lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 5h19v14h-19zM10 9l5.500 3-5.500 3z"/></svg><b>YouTube</b> <span>@Doom-lang</span></a><a href="https://x.com/doom_lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 3.500h4l13 17h-4zM20 3.500l-7 7.500M4 20.500l7-7.500"/></svg><b>X</b> <span>@doom_lang</span></a><a href="https://www.instagram.com/doom.lang/" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 3.500h17v17h-17zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM17 7h.01"/></svg><b>Instagram</b> <span>@doom.lang</span></a></nav>
+  <p>Doom 0.2 is an early preview and has not been audited. Open source under the <a href="https://github.com/doom-lang/doom/blob/main/LICENSE">Apache License 2.0</a>. Made by <a href="https://github.com/AnahatM">Anahat Mudgal</a>. Found a hole? <a href="https://github.com/doom-lang/doom/security/advisories/new">Report it in private</a>.</p>
+  <p>The name is the old word for a judgment. This project is not affiliated with, sponsored by or endorsed by id Software, ZeniMax Media or Microsoft. DOOM is a registered trademark of its owner for video games.</p>
+</footer>
+</body>
+</html>

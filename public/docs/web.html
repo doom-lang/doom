@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web programs in Doom: routes, log-in and requests</title>
+<meta name="description" content="Write a web server with built-in log-in, private records and calls to other servers. The headers, sessions and limits of a safe site are always on.">
+<link rel="canonical" href="https://doom-lang.com/docs/web">
+<meta property="og:url" content="https://doom-lang.com/docs/web">
+<meta property="og:site_name" content="Doom">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Web programs in Doom: routes, log-in and requests">
+<meta property="og:description" content="Write a web server with built-in log-in, private records and calls to other servers. The headers, sessions and limits of a safe site are always on.">
+<meta property="og:image" content="https://doom-lang.com/assets/social-preview.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Insecure code is doomed. Doom, the programming language with built-in security">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#b4ff00">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script type="module" src="../guide.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Web programs in Doom: routes, log-in and requests","description":"Write a web server with built-in log-in, private records and calls to other servers. The headers, sessions and limits of a safe site are always on.","url":"https://doom-lang.com/docs/web","mainEntityOfPage":"https://doom-lang.com/docs/web","image":"https://doom-lang.com/assets/social-preview.jpg","inLanguage":"en","author":{"@type":"Person","name":"Anahat Mudgal","url":"https://github.com/AnahatM"},"isPartOf":{"@type":"WebSite","@id":"https://doom-lang.com/#site","name":"Doom","url":"https://doom-lang.com/"},"dateModified":"2027-01-01"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Doom","item":"https://doom-lang.com/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://doom-lang.com/docs/"},{"@type":"ListItem","position":3,"name":"Web programs","item":"https://doom-lang.com/docs/web"}]}]}</script>
+</head>
+<body class="guide">
+<a class="skip" href="#text">Skip to the text</a>
+<header class="bar">
+  <a class="brand" href="../" aria-label="Doom"><svg viewBox="0 0 476 100" width="476" height="100" aria-hidden="true"><g transform="translate(0 0) scale(1.0)"><path d="M4 0L24 14V86L4 100z" fill="#b4ff00"/><path d="M29 17L58 0L100 50L58 100L29 83V62L52 72L72 50L52 28L29 38z" fill="#b4ff00"/><path d="M58 0L100 50H81z" fill="#e6ff94"/><path d="M58 100L100 50H81z" fill="#6fce0e"/></g><g transform="translate(118 30.00) scale(1.0000)" fill="#f4ffe0" fill-rule="evenodd"><path transform="translate(0 0)" d="M50-30L69-17V70H20L0 35L20 0H50zM50 17H31L21 35L31 53H50z"/><path transform="translate(79 0)" d="M0 35L20 0H58L78 35L58 70H20zM21 35L31 53H47L57 35L47 17H31z"/><path transform="translate(166 0)" d="M0 35L20 0H58L78 35L58 70H20zM21 35L31 53H47L57 35L47 17H31z"/><path transform="translate(254 0)" d="M0 0H40L52 13L64 0H88L104 19V70H85V26L78 17H71L61.500 28V70H42.500V28L33 17H19V70H0z"/></g></svg></a>
+  <button type="button" class="seek scripted" id="seek" aria-keyshortcuts="/ Control+K" aria-label="Search the documentation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 3.500a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM15.700 15.700L21 21"/></svg><span>Search</span><kbd>/</kbd></button>
+  <nav aria-label="Main"><i aria-hidden="true"></i><a href="../docs/" aria-current="true">Docs</a><a class="aside" href="../docs/cookbook">Cookbook</a><a class="aside" href="../docs/functions">Functions</a><a class="aside" href="../docs/errors">Error codes</a><a class="button" href="https://github.com/doom-lang/doom" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.530 15.590c.4.070.55-.170.55-.380l-.010-1.490c-2.010.370-2.530-.490-2.690-.940-.090-.230-.480-.940-.820-1.130-.280-.150-.680-.520-.010-.530.630-.010 1.080.580 1.230.820.720 1.210 1.870.870 2.330.660.070-.520.280-.870.510-1.070-1.780-.2-3.640-.890-3.640-3.950 0-.870.310-1.590.820-2.150-.080-.2-.360-1.020.080-2.120 0 0 .670-.210 2.200.820a7.420 7.420 0 0 1 4 0c1.530-1.040 2.200-.820 2.200-.820.440 1.100.160 1.920.080 2.120.510.560.820 1.270.820 2.150 0 3.070-1.870 3.750-3.650 3.950.290.250.540.730.540 1.480l-.010 2.200c0 .210.150.460.550.380A8 8 0 0 0 8 0"/></svg><span>GitHub</span></a></nav>
+  <span class="read" aria-hidden="true"></span>
+</header>
+
+<div class="shelf">
+  <nav class="contents" aria-label="Documentation"><details class="fold"><summary>All pages</summary><p id="menu-start">Start</p><ul aria-labelledby="menu-start"><li><a href="beginners-guide">Beginner's guide</a></li><li><a href="getting-started">Getting started</a></li></ul><p id="menu-learn">Learn</p><ul aria-labelledby="menu-learn"><li><a href="short">On one page</a></li><li><a href="language">The language</a></li><li><a href="contracts">Contracts</a></li><li><a href="cookbook">Cookbook</a></li></ul><p id="menu-make">Make</p><ul aria-labelledby="menu-make"><li><a href="web" aria-current=page>Web programs</a></li><li><a href="ui">Pages with ui</a></li><li><a href="database">Databases</a></li><li><a href="accounts">Accounts and e-mail</a></li><li><a href="api">APIs and agents</a></li><li><a href="ai">Asking AI models</a></li></ul><p id="menu-work">Work</p><ul aria-labelledby="menu-work"><li><a href="tools">Tools</a></li><li><a href="editors">Editors</a></li><li><a href="agents">Coding agents</a></li><li><a href="packages">Packages and deployment</a></li><li><a href="running">Running a program for others</a></li></ul><p id="menu-look-up">Look up</p><ul aria-labelledby="menu-look-up"><li><a href="functions">Built-in functions</a></li><li><a href="errors">Error codes</a></li><li><a href="spec">Specification</a></li><li><a href="lexicon">Lexicon</a></li></ul><p id="menu-understand">Understand</p><ul aria-labelledby="menu-understand"><li><a href="questions">Questions</a></li><li><a href="security">Security model</a></li><li><a href="architecture">Architecture</a></li><li><a href="performance">Performance</a></li><li><a href="compare">Comparison</a></li><li><a href="paper">The paper</a></li></ul><p id="menu-project">Project</p><ul aria-labelledby="menu-project"><li><a href="contributing">Contributing</a></li><li><a href="roadmap">Roadmap</a></li><li><a href="changelog">Changelog</a></li></ul></details></nav>
+  <nav class="here" aria-label="On this page"><details class="fold"><summary>On this page</summary><ul><li><a href="#records-that-belong-to-everybody">Records that belong to everybody</a></li><li><a href="#fields-links-and-previews">Fields, links and previews</a></li><li><a href="#pages-that-change-without-a-reload">Pages that change without a reload</a></li><li><a href="#pictures-and-downloads">Pictures and downloads</a></li><li><a href="#uploads">Uploads</a></li><li><a href="#calling-other-servers">Calling other servers</a></li><li><a href="#work-without-a-visitor">Work without a visitor</a></li><li><a href="#many-visitors-at-once">Many visitors at once</a></li><li><a href="#what-the-log-in-does">What the log-in does</a></li><li><a href="#a-log-in-with-a-table-of-your-own">A log-in with a table of your own</a></li><li><a href="#what-every-answer-has">What every answer has</a></li></ul></details></nav>
+  <main id="text">
+<header class="title"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Docs</a></li><li><a href="./#make">Make</a></li><li aria-current="page">Web programs</li></ol></nav><h1>Web programs</h1><div class="frieze" data-runes="Pages, forms, uploads, pages that change without a reload, jobs" aria-hidden="true"></div></header>
+<div class="prose">
+<p>After this page you can write a server: pages that only the right people see, forms, pictures and uploads, pages that change by themselves, and work
+that is done at night.</p>
+<div class="code"><pre tabindex="0"><code>module orders
+needs db, http.serve(&quot;8080&quot;)
+
+login &quot;/login&quot; accounts =&gt; frame
+
+route GET &quot;/&quot; login =&gt; home
+route POST &quot;/&quot; login =&gt; add
+route GET &quot;/orders/{id}&quot; login =&gt; show
+
+struct Order { id: Id, item: Str }
+
+migrate &quot;001 orders&quot; {
+    db.exec(&quot;CREATE TABLE orders (id TEXT PRIMARY KEY, owner TEXT NOT NULL, item TEXT NOT NULL)&quot;)
+}
+
+fn main() { account.create(input(&quot;name&quot;), input(&quot;password&quot;)) }
+
+fn frame(title: Str, body: Html) -&gt; Html {
+    return html(&quot;&lt;!DOCTYPE html&gt;&lt;html lang=\&quot;en\&quot;&gt;&lt;head&gt;&lt;title&gt;{title}&lt;/title&gt;&lt;/head&gt;&lt;body&gt;&lt;h1&gt;{title}&lt;/h1&gt;{body}&lt;/body&gt;&lt;/html&gt;&quot;)
+}
+
+fn home(req: Request, user: Str) -&gt; Html {
+    let orders = db.query[Order](&quot;SELECT id, item FROM orders WHERE owner = {user}&quot;)
+    let items = [html(&quot;&lt;li&gt;&lt;a href=\&quot;/orders/{o.id}\&quot;&gt;{o.item}&lt;/a&gt;&lt;/li&gt;&quot;) for o in orders]
+    return frame(&quot;Your orders&quot;, html(&quot;&quot;&quot;
+        &lt;ul&gt;{items}&lt;/ul&gt;
+        &lt;form method=&quot;post&quot; action=&quot;/&quot;&gt;&lt;label&gt;Order &lt;input name=&quot;item&quot; required&gt;&lt;/label&gt; &lt;button&gt;Send&lt;/button&gt;&lt;/form&gt;
+        &quot;&quot;&quot;))
+}
+
+fn add(req: Request, user: Str) -&gt; Answer {
+    let id = id.new()
+    let item = req.form[&quot;item&quot;] ?? &quot;&quot;
+    db.exec(&quot;INSERT INTO orders (id, owner, item) VALUES ({id}, {user}, {item})&quot;)
+    return redirect(&quot;/&quot;)
+}
+
+fn show(req: Request, user: Str) -&gt; Answer {
+    let missing = not_found(frame(&quot;Not found&quot;, html(&quot;&lt;p&gt;There is no such order.&lt;/p&gt;&quot;)))
+    let id = id.parse(req.path[&quot;id&quot;] ?? &quot;&quot;) else { return missing }
+    for order in db.query[Order](&quot;SELECT id, item FROM orders WHERE id = {id} AND owner = {user}&quot;) {
+        return page(frame(order.item, html(&quot;&lt;p&gt;It is on its way.&lt;/p&gt;&quot;)))
+    }
+    return missing
+}
+</code></pre></div>
+<div class="code"><pre tabindex="0"><code>doom build orders.doom
+doom run orders.doomed --db orders.db --input name=ann --input &quot;password=tea with a little milk&quot;
+</code></pre></div>
+<p>Then open <a href="http://localhost:8080/">http://localhost:8080/</a> and sign in as <code>ann</code>.</p>
+<ul>
+<li><strong>Every route says who may use it:</strong> <code>public</code>, <code>login</code>, or <code>guard(...)</code> for programs that call with a token. There is no page that is open by accident.</li>
+<li><strong>A query with something from the request says whose data it wants.</strong> Without <code>owner = {user}</code> this program does not compile, because anyone could change the address and read the
+  order of somebody else. It does not compile with <code>id INTEGER PRIMARY KEY</code> either: with orders 1, 2, 3 one forgotten check would let a script read them
+  all. <code>Id</code> is a random UUID that Doom makes, so there is nothing to count through.</li>
+<li><strong>A GET route changes nothing.</strong> What changes something is a <code>POST</code>, and answers with <code>redirect</code>, so that a reload does not send the form again.</li>
+<li><strong>Doom keeps the accounts:</strong> the form, the check, the cookie, the end of a session and the slowing down of guesses. The program never sees a password at
+  log-in, so it cannot leak one. <a href="accounts">Accounts and e-mail</a> adds a second factor, joining by e-mail and links for a lost password.</li>
+<li><strong><code>migrate</code> makes the tables</strong> once for each database, before the server starts. <a href="database">Tables, queries and changes</a> says how to change them later.</li>
+</ul>
+<p>The server also refuses forms that other web sites send, sets the security headers, limits every request and undoes the database changes of one that
+fails halfway. None of that can be switched off.</p>
+<p>It listens on this computer only. <code>doom run --listen &lt;address&gt; --host &lt;name&gt;</code> opens it to others, behind a proxy that adds HTTPS, which the log-in needs on
+any address but <code>localhost</code>. <a href="running">Running a program for others</a> has the files for that.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>More about</th>
+<th>Is in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>whole pages with tables, forms, dialogs and charts, without HTML by hand: <code>doom add ui</code></td>
+<td><a href="ui">Pages with <code>ui</code></a></td>
+</tr>
+<tr>
+<td>routes that take JSON, a description as OpenAPI, tools for AI agents</td>
+<td><a href="api">JSON, OpenAPI and tools for agents</a></td>
+</tr>
+<tr>
+<td>asking AI models</td>
+<td><a href="ai">Asking AI models</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="records-that-belong-to-everybody"><a class="anchor" href="#records-that-belong-to-everybody">Records that belong to everybody</a></h2>
+<p>On most pages people see what is theirs. A club library is different: every member sees every book. Say so with <code>shared</code>, behind <code>login</code> or the guard:</p>
+<div class="code"><pre tabindex="0"><code>module books
+needs db, http.serve(&quot;8080&quot;)
+
+login &quot;/login&quot; accounts =&gt; frame
+
+route GET &quot;/&quot; login shared =&gt; list
+route POST &quot;/books/{id}/borrow&quot; login shared =&gt; borrow
+route POST &quot;/books/{id}/return&quot; login =&gt; give_back
+
+struct Book { id: Id, title: Str, reader: Option[Str] }
+
+migrate &quot;001 books&quot; { db.exec(&quot;CREATE TABLE books (id TEXT PRIMARY KEY, title TEXT NOT NULL, reader TEXT)&quot;) }
+
+fn main() { account.create(input(&quot;name&quot;), input(&quot;password&quot;)) }
+
+fn frame(title: Str, body: Html) -&gt; Html { return html(&quot;&lt;title&gt;{title}&lt;/title&gt;&lt;h1&gt;{title}&lt;/h1&gt;{body}&quot;) }
+
+fn list(req: Request, user: Str) -&gt; Html {
+    let part = req.query[&quot;q&quot;] ?? &quot;&quot;
+    let books = db.query[Book](&quot;SELECT id, title, reader FROM books WHERE instr(title, {part}) &gt; 0&quot;)
+    let items = [html(&quot;&lt;li&gt;{b.title}&lt;/li&gt;&quot;) for b in books]
+    return frame(&quot;Books&quot;, html(&quot;&lt;ul&gt;{items}&lt;/ul&gt;&quot;))
+}
+
+fn borrow(req: Request, user: Str) -&gt; Answer {
+    let id = id.parse(req.path[&quot;id&quot;] ?? &quot;&quot;) else { return redirect(&quot;/&quot;) }
+    db.exec(&quot;UPDATE books SET reader = {user} WHERE id = {id} AND reader IS NULL&quot;)
+    return redirect(&quot;/&quot;)
+}
+
+fn give_back(req: Request, user: Str) -&gt; Answer {
+    let id = id.parse(req.path[&quot;id&quot;] ?? &quot;&quot;) else { return redirect(&quot;/&quot;) }
+    db.exec(&quot;UPDATE books SET reader = NULL WHERE id = {id} AND reader = {user}&quot;)
+    return redirect(&quot;/&quot;)
+}
+</code></pre></div>
+<p><code>shared</code> means that a query may use the request without the name of who asks. Use it where all who are signed in really see or change the same records, and
+leave it out where something belongs to one person: without it Doom refuses a <code>give_back</code> that forgets <code>reader = {user}</code>.</p>
+<h2 id="fields-links-and-previews"><a class="anchor" href="#fields-links-and-previews">Fields, links and previews</a></h2>
+<div class="code"><pre tabindex="0"><code>module shop
+needs http.serve(&quot;8080&quot;)
+
+route GET &quot;/teas/{tea}&quot; public =&gt; show
+
+struct Field { name: Str, hint: Option[Str], must: Bool }
+
+enum Size { Small, Large }
+
+fn main() {}
+
+fn input_of(f: Field) -&gt; Html {
+    return html(&quot;&lt;input name=\&quot;{f.name}\&quot; placeholder=\&quot;{f.hint}\&quot; required=\&quot;{f.must}\&quot;&gt;&quot;)
+}
+
+fn choice(size: Size, chosen: Size) -&gt; Html {
+    let name = Size.name(size)
+    let on = size == chosen
+    return html(&quot;&lt;option selected=\&quot;{on}\&quot;&gt;{name}&lt;/option&gt;&quot;)
+}
+
+fn link(url: Str, text: Str) -&gt; Html { return html(&quot;&lt;a href=\&quot;{url}\&quot;&gt;{text}&lt;/a&gt;&quot;) }
+
+fn show(req: Request) -&gt; Html {
+    let tea = req.path[&quot;tea&quot;] ?? &quot;&quot;
+    let fields = [
+        input_of(Field { name: &quot;name&quot;, hint: none, must: true }),
+        input_of(Field { name: &quot;note&quot;, hint: some(&quot;a gift?&quot;), must: false })
+    ]
+    let sizes = [choice(size, Size.Large) for size in Size.all()]
+    let next = link(text.url(&quot;/teas/{tea}/reviews&quot;), &quot;Reviews&quot;)
+    return html(&quot;&quot;&quot;
+        &lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;title&gt;{tea}&lt;/title&gt;&lt;meta name=&quot;description&quot; content=&quot;Order {tea} here&quot;&gt;&lt;/head&gt;
+        &lt;body&gt;&lt;form&gt;{fields}&lt;select name=&quot;size&quot;&gt;{sizes}&lt;/select&gt;&lt;/form&gt;{next}&lt;/body&gt;&lt;/html&gt;
+        &quot;&quot;&quot;)
+}
+</code></pre></div>
+<ul>
+<li><code>required</code>, <code>checked</code>, <code>selected</code>, <code>disabled</code>, <code>readonly</code>, <code>multiple</code>, <code>open</code>, <code>hidden</code> and some more say something by being there. Browsers read
+  <code>required="false"</code> as required, so the value is a Bool, and <code>false</code> leaves the attribute out.</li>
+<li>In every other attribute that takes a value, <code>none</code> leaves it out. <code>some(x)</code> is written and checked like <code>x</code>. A list does not build there.
+  Write <code>let all = text.join(classes, " ")</code>, and then <code>class="{all}"</code>.</li>
+<li><code>text.url</code> makes an address of your own server as a text, for a function that writes the link. Each value is one piece of it, as in
+  <code>href="https://github.com/doom-lang/doom/blob/main//teas/{tea}"</code>: a visitor who sends <code>../admin</code> gets a link to a tea of that name. If a value cannot stand there, such as <code>..</code> alone, the text is
+  <code>about:invalid</code>, which leads nowhere.</li>
+<li>A value may stand in the <code>content</code> of a <code>&lt;meta&gt;</code> that has a literal name such as <code>description</code>, <code>author</code>, <code>keywords</code>, <code>og:title</code>, <code>og:description</code> or
+  <code>og:image</code>, for search engines and for previews of links. A <code>&lt;meta&gt;</code> that can send visitors away or change the rules of the page takes no value.</li>
+</ul>
+<h2 id="pages-that-change-without-a-reload"><a class="anchor" href="#pages-that-change-without-a-reload">Pages that change without a reload</a></h2>
+<div class="code"><pre tabindex="0"><code>module queue
+needs db, http.serve(&quot;8080&quot;)
+
+route GET &quot;/&quot; public live &quot;10s&quot; =&gt; home
+route POST &quot;/&quot; public live =&gt; add
+
+struct Item { id: Id, name: Str }
+
+fn main() { db.exec(&quot;CREATE TABLE IF NOT EXISTS items (id TEXT PRIMARY KEY, name TEXT)&quot;) }
+
+fn home(req: Request) -&gt; Html {
+    let items = db.query[Item](&quot;SELECT id, name FROM items&quot;)
+    let rows = [html(&quot;&lt;li id=\&quot;item-{i.id}\&quot;&gt;{i.name}&lt;/li&gt;&quot;) for i in items]
+    return html(&quot;&quot;&quot;
+        &lt;!DOCTYPE html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;title&gt;Queue&lt;/title&gt;&lt;/head&gt;&lt;body&gt;&lt;main tabindex=&quot;-1&quot;&gt;
+        &lt;form method=&quot;post&quot; action=&quot;/&quot;&gt;&lt;label&gt;Name &lt;input name=&quot;name&quot; required&gt;&lt;/label&gt; &lt;button&gt;Add&lt;/button&gt;&lt;/form&gt;
+        &lt;ul&gt;{rows}&lt;/ul&gt;&lt;/main&gt;&lt;/body&gt;&lt;/html&gt;
+        &quot;&quot;&quot;)
+}
+
+fn add(req: Request) -&gt; Answer {
+    let id = id.new()
+    let name = req.form[&quot;name&quot;] ?? &quot;&quot;
+    db.exec(&quot;INSERT INTO items (id, name) VALUES ({id}, {name})&quot;)
+    return redirect(&quot;/&quot;)
+}
+</code></pre></div>
+<p><code>live</code> is all there is to write. The form, and links to the same page such as <code>/?sort=name</code>, then change only what is different: scrolling, focus, typed text
+and open windows stay. With <code>live "10s"</code> the page also asks for itself while somebody looks at it, from every 10 seconds to once a day. The
+program is the same as without the word, and so is the page for a browser without JavaScript.</p>
+<ul>
+<li>Write <code>live</code> on the GET route of the page and on the POST routes of its forms. A form of another route works as ever, with a reload.</li>
+<li>After a POST answer with <code>redirect</code> if it worked, and with the page and its errors if not. The first closes the dialog around the form, the
+  second leaves it open and moves the focus to the element with <code>autofocus</code>.</li>
+<li>What somebody typed or chose stays with its record, and nothing goes over to another one. Doom knows a record by an <code>id</code>, or by what only it has: a
+  link, a hidden field, the address of a form. So give the items of a list an <code>id</code>, <code>&lt;tr id="order-{o.id}"&gt;</code>, or put a form with the id of the record
+  into each. If only the place in the list tells them apart, typed text is not kept.</li>
+<li>With a time, text that somebody is typing stays, also if its record is gone meanwhile, until the form is sent. When the session is over the page
+  leaves for the log-in, and what was typed is gone: nobody else may find it.</li>
+<li><code>redirect("/?done=saved")</code> lets the next page say what happened. Write <code>data-once="done"</code> on the element that says it, and a reload does not say it again:
+  the word is taken out of the address. On a page that is not live it stays there, so choose words that are still true later.</li>
+<li>A search form with <code>data-typing="true"</code> asks by itself when somebody stops typing for a moment.</li>
+<li>A message in <code>&lt;output&gt;</code> is read out. Your words for a form that did not work are in an element with the id <code>live-failed</code>, and those for one of which nobody
+  knows, because the connection broke, in <code>live-lost</code>. Hide both with <code>hidden</code>. They then stand below the form.</li>
+<li>Links to other pages load them as always. So do the log-in and the question for the password before a route with <a href="accounts#the-words"><code>fresh</code></a>:
+  the visitor answers it, comes back to the page, and sends the form again. A page that only asks for itself does not leave for that question.</li>
+</ul>
+<p><a href="ui"><code>ui</code></a> does all of this by itself.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 2"><table>
+<thead>
+<tr>
+<th>Danger</th>
+<th>What Doom does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A page with a script is a way in for other scripts</td>
+<td>The browser gets the digest of one script of less than 10 KB, which is part of Doom, and runs nothing else: no script of the program, no <code>onclick</code>, no <code>eval</code>. Pages without <code>live</code> run none at all</td>
+</tr>
+<tr>
+<td>The script puts a text of a visitor into the page as markup</td>
+<td>It cannot make markup from a text. The browser reads the answer as a document in which nothing runs, and Trusted Types forbid the rest</td>
+</tr>
+<tr>
+<td>Another site asks with the header of the script</td>
+<td>The browser needs a permission first, and there is none. The checks for forged forms stay as they are</td>
+</tr>
+<tr>
+<td>A page that nobody looks at keeps somebody signed in</td>
+<td>What a page asks by itself does not count as a use of the session. When the session is over, the visitor sees the log-in</td>
+</tr>
+<tr>
+<td>A field called <code>action</code> misleads the script</td>
+<td>It never asks an element for its own properties</td>
+</tr>
+<tr>
+<td>A list changes just when somebody presses a button</td>
+<td>The press is ignored if something else came below the pointer</td>
+</tr>
+<tr>
+<td>Somebody else signs in on the same computer</td>
+<td>The page is loaded again, without what the one before typed</td>
+</tr>
+<tr>
+<td>Two clicks send a form twice</td>
+<td>The second is not sent while the first is on its way</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="pictures-and-downloads"><a class="anchor" href="#pictures-and-downloads">Pictures and downloads</a></h2>
+<div class="code"><pre tabindex="0"><code>module shop
+needs http.serve(&quot;8080&quot;), fs.read(&quot;pictures/&quot;)
+
+route GET &quot;/&quot; public =&gt; home
+route GET &quot;/pictures/{name}&quot; public =&gt; picture
+
+fn main() {}
+
+fn home(req: Request) -&gt; Html { return html(&quot;&lt;img src=\&quot;/pictures/tea.jpg\&quot; alt=\&quot;A cup of tea\&quot;&gt;&quot;) }
+
+fn picture(req: Request) -&gt; Answer {
+    let name = req.path[&quot;name&quot;] ?? &quot;&quot;
+    return file(&quot;pictures/{name}&quot;)
+}
+</code></pre></div>
+<p><code>file</code> sends a file from a folder that the module may read, and has all rules of <code>fs.read</code>: nothing leads out of the folder, and behind a
+log-in the name has to use who is signed in. A person whose name has a <code>/</code> or <code>\</code> in it, or is <code>..</code>, gets no file (<a class="rule" href="errors#r037">R037</a>), and neither does
+<code>ANN</code> where the folder is called <code>ann</code>. If people choose such names, call the folders by <code>hash(user)</code>. Give each person a folder: in one
+folder that all share, <code>fs.list</code> shows the files of everybody, and a name such as <code>{user}-{title}</code> is refused for people with a <code>-</code> in
+theirs.</p>
+<p>The program does not see what is in the file. It cannot say what the file is either; the ending does:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 3"><table>
+<thead>
+<tr>
+<th>Endings</th>
+<th>The browser</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>png</code> <code>jpg</code> <code>jpeg</code> <code>gif</code> <code>webp</code> <code>avif</code> <code>ico</code> <code>mp3</code> <code>mp4</code> <code>webm</code> <code>woff2</code></td>
+<td>shows or plays it</td>
+</tr>
+<tr>
+<td><code>svg</code> <code>pdf</code> <code>txt</code> <code>csv</code> <code>json</code> <code>zip</code></td>
+<td>stores it, under the name of the file and not of the address. An <code>svg</code> in an <code>&lt;img&gt;</code> is still shown</td>
+</tr>
+</tbody>
+</table></div>
+<p>Any other ending, a missing file, a folder and a hidden file get status 404. So a page or a script never comes from a file, also if a
+visitor was able to put one there. A file has at most 16 MiB, and the visitor 30 seconds to take it. Pages of Doom show pictures; a film,
+a sound or a font is there for a link or another program, because the security headers let no page load one.</p>
+<h2 id="uploads"><a class="anchor" href="#uploads">Uploads</a></h2>
+<p>A route that says <code>upload</code> takes a form with files. Its handler gets them as its last parameter, by the names of their fields:</p>
+<div class="code"><pre tabindex="0"><code>module gallery
+needs http.serve(&quot;8080&quot;), fs.write(&quot;pictures/&quot;)
+
+route GET &quot;/&quot; public =&gt; home
+route POST &quot;/pictures&quot; public upload =&gt; add
+
+fn main() {}
+
+fn home(req: Request) -&gt; Html {
+    return html(&quot;&lt;form method=\&quot;post\&quot; action=\&quot;/pictures\&quot; enctype=\&quot;multipart/form-data\&quot;&gt;&lt;input type=\&quot;file\&quot; name=\&quot;photo\&quot; accept=\&quot;image/*\&quot; aria-label=\&quot;Picture\&quot; required&gt; &lt;button&gt;Send&lt;/button&gt;&lt;/form&gt;&quot;)
+}
+
+fn add(req: Request, files: Map[Upload]) -&gt; Answer {
+    match files[&quot;photo&quot;] {
+        some(photo) =&gt; {
+            let kind = upload.kind(photo)
+            let id = id.new()
+            if list.contains([&quot;png&quot;, &quot;jpg&quot;, &quot;webp&quot;], kind) &amp;&amp; upload.save(photo, &quot;pictures/{id}.{kind}&quot;) {
+                return redirect(&quot;/&quot;)
+            }
+        }
+        none =&gt; {}
+    }
+    return not_found(html(&quot;&lt;p&gt;Please choose a picture.&lt;/p&gt;&quot;))
+}
+</code></pre></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 4"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>upload.kind(f)</code></td>
+<td>what the file is by its first bytes: <code>png</code>, <code>jpg</code>, <code>gif</code>, <code>webp</code>, <code>avif</code>, <code>ico</code>, <code>mp3</code>, <code>mp4</code>, <code>webm</code>, <code>woff2</code>, <code>pdf</code>, <code>zip</code>, or <code>""</code></td>
+</tr>
+<tr>
+<td><code>upload.size(f)</code>, <code>upload.name(f)</code></td>
+<td>the number of bytes, and what the visitor calls the file</td>
+</tr>
+<tr>
+<td><code>upload.text(f)</code></td>
+<td><code>Option[Str]</code>, for a CSV or another text</td>
+</tr>
+<tr>
+<td><code>upload.save(f, path)</code></td>
+<td><code>true</code> if the file was stored, and <code>false</code> if there is one of this name already</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 5"><table>
+<thead>
+<tr>
+<th>Danger</th>
+<th>What Doom does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A page or script comes in as a picture</td>
+<td>The ending has to fit the first bytes. What the visitor says about the kind counts for nothing. A page, a script, an <code>svg</code> and a text are never stored by <code>upload.save</code></td>
+</tr>
+<tr>
+<td><code>../../</code> in the name of a file</td>
+<td>The path is that of <code>fs.write</code>: nothing leads out of the folder. Better still, never use the name; <code>id.new()</code> makes one</td>
+</tr>
+<tr>
+<td>Somebody replaces the file of another person</td>
+<td>A file that is there is never replaced, and behind a log-in the path has to use who is signed in</td>
+</tr>
+<tr>
+<td>Many large files fill the memory</td>
+<td>16 MiB for a form, 20 parts, 10 seconds, and 128 MiB for all that arrive at the same time</td>
+</tr>
+<tr>
+<td>A form that two programs read differently</td>
+<td>400, before your code runs</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ordinary fields of the form are in <code>req.form</code> as always. A field in which nobody chose a file is not in the map. A field with several files is
+refused, so leave out <code>multiple</code>; use several fields. If the request fails after <code>upload.save</code>, the file is removed again. On a public
+route anyone can fill your disk in time: put uploads behind a log-in, or set <code>requests_per_minute</code>. A proxy in front of the server may have
+a limit of its own that is lower than 16 MiB.</p>
+<p>In a test, <code>upload.sample("a.png", "89504e470d0a1a0a")</code> makes a file from its name and its bytes in hex, so a test can call the handler.</p>
+<h2 id="calling-other-servers"><a class="anchor" href="#calling-other-servers">Calling other servers</a></h2>
+<p>Declare them first. A key goes only to the server it is declared for, and the program never holds it:</p>
+<div class="code"><pre tabindex="0"><code>needs net(&quot;https://api.example.com&quot;), net.key(&quot;https://api.example.com Authorization: Bearer &lt;API_KEY&gt;&quot;)
+
+let r = http.get(&quot;https://api.example.com/users/{id}&quot;)
+</code></pre></div>
+<p>A server that cannot be reached stops the program, or the one request that needed it. Where the program should go on, ask with
+<code>http.try_get</code> or <code>http.try_post</code>, which give an <code>Option[Response]</code>:</p>
+<div class="code"><pre tabindex="0"><code>let page = match http.try_get(&quot;https://api.example.com/news&quot;) { some(r) =&gt; r.body, none =&gt; &quot;No news today.&quot; }
+</code></pre></div>
+<p><code>none</code> stands for every way in which the other server can fail: no such name, no connection, no time left, a wrong certificate, a
+broken answer. The reason is in the audit as <code>http.failed</code>. A status such as 500 is an answer, so look at <code>r.status</code> too. What
+the program itself does wrong still stops it, and so does an answer that is too large.</p>
+<p><code>json.read[T](r.body)</code> reads what others write: it ignores fields you did not ask for, and gives <code>none</code> for what does not fit.
+<code>json.parse[T]</code> stops the program at any difference, which is right for data of your own. The
+<a href="cookbook#read-an-api-that-may-be-down">cookbook</a> has a whole program.</p>
+<h2 id="work-without-a-visitor"><a class="anchor" href="#work-without-a-visitor">Work without a visitor</a></h2>
+<div class="code"><pre tabindex="0"><code>module board
+needs db, http.serve(&quot;8080&quot;), log
+
+struct Count { n: Int }
+
+route GET &quot;/&quot; public =&gt; home
+every &quot;10m&quot; =&gt; clean
+daily &quot;03:00&quot; =&gt; report
+
+fn main() { db.exec(&quot;CREATE TABLE IF NOT EXISTS notes (text TEXT, made INTEGER)&quot;) }
+
+fn home(req: Request) -&gt; Html { return html(&quot;&lt;h1&gt;Notes of the last hour&lt;/h1&gt;&quot;) }
+
+fn clean() {
+    let hour_ago = time.now() - 3600000
+    db.exec(&quot;DELETE FROM notes WHERE made &lt; {hour_ago}&quot;)
+}
+
+fn report() {
+    for row in db.query[Count](&quot;SELECT count(*) AS n FROM notes&quot;) {
+        log(&quot;{row.n} notes&quot;)
+    }
+}
+</code></pre></div>
+<p><code>every</code> takes <code>s</code>, <code>m</code>, <code>h</code> or <code>d</code> and counts from the start of the server, at least <code>10s</code>. <code>daily</code> is a time in UTC. The function takes
+nothing and gives nothing back. A job runs between the changes that visitors make, with a budget of its own. If it fails, its changes to
+the database are undone, the log says why, and the next one runs as planned.</p>
+<ul>
+<li>A job that comes late runs once, however often its time has passed. While the server is not running, no job runs, and none is made up
+  for. If something has to happen every day also with a server that is started often, use <code>daily</code> and not <code>every "1d"</code>.</li>
+<li>A job belongs to nobody, so it may read the records of everyone, as <code>main</code> may. Nothing it finds reaches a visitor by itself.</li>
+<li>A long job keeps the changes of visitors waiting, but not the pages.</li>
+</ul>
+<h2 id="many-visitors-at-once"><a class="anchor" href="#many-visitors-at-once">Many visitors at once</a></h2>
+<p>Pages are answered side by side, by as many workers as the computer has processors, at most 8. Everything that can change something
+runs one after the other. So you never have to think about two changes at the same moment: read a number, add one and write it back,
+and no other request comes in between. You do not mark anything for this. A <code>GET</code> route cannot change anything, and that is all Doom
+needs to know.</p>
+<ul>
+<li>Give the program a file with <code>--db app.db</code>. A database in memory belongs to one worker, and then all requests wait for each other.</li>
+<li>Beside <code>app.db</code> there are <code>app.db-wal</code> and <code>app.db-shm</code> while the server runs, and after a crash. They belong to the database: copy it with
+  <code>doom db backup copy.sqlite --db app.db</code>, and not only the one file.</li>
+<li>Each page sees one state of the database, also if somebody changes it meanwhile. After a change is answered, every later page shows it.</li>
+<li>A page that waits for another server, or takes long, keeps nobody waiting. A change that does so keeps the other changes waiting. A
+  <code>POST</code> route that asks another server and changes nothing here says <a href="ai#in-a-server"><code>aside</code></a>, and nobody waits for it.</li>
+<li><code>--workers 1</code>, or <code>workers = 1</code> under <code>[limits]</code>, answers everything one after the other.</li>
+</ul>
+<h2 id="what-the-log-in-does"><a class="anchor" href="#what-the-log-in-does">What the log-in does</a></h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 6"><table>
+<thead>
+<tr>
+<th>Danger</th>
+<th>What Doom does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A session is guessed, or read from the server</td>
+<td>The cookie holds 32 random bytes. The server keeps only their SHA-256</td>
+</tr>
+<tr>
+<td>A session is read by a script, or sent in the clear</td>
+<td><code>__Host-doom</code>, <code>Secure</code>, <code>HttpOnly</code>, <code>SameSite=Lax</code></td>
+</tr>
+<tr>
+<td>A session is planted before the log-in</td>
+<td>Every log-in begins a new one</td>
+</tr>
+<tr>
+<td>A session is left open</td>
+<td>It ends after 30 minutes without a request, and after 8 hours in any case</td>
+</tr>
+<tr>
+<td>A stolen account gets a new password</td>
+<td><code>account</code> is asked again at every request, and old sessions end</td>
+</tr>
+<tr>
+<td>Somebody finds out who has an account</td>
+<td>A wrong name and a wrong password take the same work and get the same answer</td>
+</tr>
+<tr>
+<td>Passwords are guessed</td>
+<td>After 5 wrong ones each try waits, from 1 minute up to 1 hour. A browser that signed in before has a count of its own, so strangers lock nobody out</td>
+</tr>
+<tr>
+<td>Stored passwords leak</td>
+<td>Argon2id with fixed settings, and at least 15 characters</td>
+</tr>
+</tbody>
+</table></div>
+<p>A restart signs everyone out, unless you give the server a file for the sessions:</p>
+<div class="code"><pre tabindex="0"><code>doom run notes.doomed --db notes.db --sessions notes.sessions
+</code></pre></div>
+<p>Then people stay signed in, and whoever guesses passwords gets no new tries. A session does not last longer because of it. The file holds
+digests, names and times, and nothing with which somebody could sign in. Doom makes it so that only you can read it, and refuses one that
+others can read, that is broken, that another server uses, or that the program could reach. Delete it to sign everyone out.</p>
+<p><a href="running">Running a program for others</a> shows how to ask whether a server is well, read its log, stop it without cutting anybody off,
+and put it behind a proxy.</p>
+<p><strong>To sign in from a script</strong>, for instance to try a page, get <code>/login</code>, and send its hidden field <code>next</code> with <code>name</code> and <code>password</code> to <code>/login</code>, with a header
+<code>Origin: http://localhost:8080</code>. The cookie that comes back is <code>Secure</code>. Browsers send such a cookie to <code>localhost</code> all the same, and other clients often do
+not: in Python use <code>CookieJar(DefaultCookiePolicy(secure_protocols=("http", "https")))</code>.</p>
+<h2 id="a-log-in-with-a-table-of-your-own"><a class="anchor" href="#a-log-in-with-a-table-of-your-own">A log-in with a table of your own</a></h2>
+<p>If a program has people in a table already, it can keep them there. It names a function that finds the stored hash, and one that makes the page around the form:</p>
+<div class="code"><pre tabindex="0"><code>module orders
+needs db, http.serve(&quot;8080&quot;), secrets(&quot;ANN_PASSWORD&quot;)
+
+login &quot;/login&quot; =&gt; account, sign_in
+
+route GET &quot;/orders&quot; login =&gt; list
+
+migrate &quot;001 accounts and orders&quot; {
+    db.exec(&quot;CREATE TABLE accounts (name TEXT PRIMARY KEY, hash TEXT NOT NULL)&quot;)
+    db.exec(&quot;CREATE TABLE orders (id TEXT PRIMARY KEY, owner TEXT NOT NULL, item TEXT NOT NULL)&quot;)
+}
+
+struct Account { hash: Str }
+struct Order { id: Id, item: Str }
+
+fn account(name: Str) -&gt; Option[Str] {
+    for found in db.query[Account](&quot;SELECT hash FROM accounts WHERE name = {name}&quot;) { return some(found.hash) }
+    return none
+}
+
+fn sign_in(form: Html) -&gt; Html { return html(&quot;&lt;h1&gt;Sign in&lt;/h1&gt;{form}&quot;) }
+
+fn list(req: Request, user: Str) -&gt; Json {
+    return json(db.query[Order](&quot;SELECT id, item FROM orders WHERE owner = {user}&quot;))
+}
+
+fn main() {
+    let hash = password.hash(secret(&quot;ANN_PASSWORD&quot;))
+    db.exec(&quot;INSERT OR REPLACE INTO accounts (name, hash) VALUES ('ann', {hash})&quot;)
+}
+</code></pre></div>
+<p>Sessions, cookies and guesses are handled as above, and <code>fresh</code> works too. Second factors, links by e-mail and the pages below <code>/login</code> need <code>accounts</code>.
+<a href="https://github.com/doom-lang/doom/blob/main/examples/notes.doom"><code>examples/notes.doom</code></a> is a whole program of this kind, in which people join by themselves.</p>
+<h2 id="what-every-answer-has"><a class="anchor" href="#what-every-answer-has">What every answer has</a></h2>
+<p>A strict <code>Content-Security-Policy</code> without scripts, except for the one of Doom on a <a href="#pages-that-change-without-a-reload">live page</a>, <code>nosniff</code>,
+<code>no-store</code> and the cross-origin headers. Requests that change something and come from another site get 403 before any code runs. Requests that two
+readers could understand differently get
+400. A request or a job that fails halfway changes nothing in the database, and a request leaves no file that it stored.</p>
+<p><a href="spec">SPEC.md</a> has all rules in section <a href="spec#143-web-server">14.3</a>, those for calling other servers in 14.4, and those for live pages in 14.15.</p>
+</div>
+<aside class="after" aria-label="About this page"><div><p>Goes with this</p><ul><li><a href="accounts">Accounts and e-mail</a></li><li><a href="cookbook">Cookbook</a></li><li><a href="security">Security model</a></li></ul></div><a class="edit" href="https://github.com/doom-lang/doom/edit/main/docs/web.md"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16 4.500 19.500 8 8.500 19zM13.500 7l3.500 3.500"/></svg>Edit this page</a></aside><nav class="way" aria-label="Before and after this page"><a class="back" href="cookbook"><span>Before this</span><b>Cookbook</b></a><a class="on" href="ui"><span>Read on</span><b>Pages with ui</b></a></nav>
+  </main>
+</div>
+<footer class="end">
+  <nav class="follow" aria-label="Follow Doom"><a href="https://github.com/doom-lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21v-3.500c-4 1-5-2-6-2.500M15 21v-4c0-1-.3-1.800-1-2.300 3.500-.4 6-1.800 6-6.200 0-1.300-.5-2.500-1.300-3.400.2-.6.2-1.700-.2-2.600-1.200 0-2.600.8-3.400 1.400a11 11 0 0 0-6.200 0C8 3.300 6.700 2.500 5.500 2.500c-.4.9-.4 2-.2 2.600A5 5 0 0 0 4 8.500c0 4.400 2.500 5.800 6 6.200-.7.500-1 1.300-1 2.300"/></svg><b>GitHub</b> <span>doom-lang</span></a><a href="https://www.youtube.com/@Doom-lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 5h19v14h-19zM10 9l5.500 3-5.500 3z"/></svg><b>YouTube</b> <span>@Doom-lang</span></a><a href="https://x.com/doom_lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 3.500h4l13 17h-4zM20 3.500l-7 7.500M4 20.500l7-7.500"/></svg><b>X</b> <span>@doom_lang</span></a><a href="https://www.instagram.com/doom.lang/" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 3.500h17v17h-17zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM17 7h.01"/></svg><b>Instagram</b> <span>@doom.lang</span></a></nav>
+  <p>Doom 0.2 is an early preview and has not been audited. Open source under the <a href="https://github.com/doom-lang/doom/blob/main/LICENSE">Apache License 2.0</a>. Made by <a href="https://github.com/AnahatM">Anahat Mudgal</a>. Found a hole? <a href="https://github.com/doom-lang/doom/security/advisories/new">Report it in private</a>.</p>
+  <p>The name is the old word for a judgment. This project is not affiliated with, sponsored by or endorsed by id Software, ZeniMax Media or Microsoft. DOOM is a registered trademark of its owner for video games.</p>
+</footer>
+</body>
+</html>

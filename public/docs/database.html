@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Databases in Doom: SQL, migrations and checks</title>
+<meta name="description" content="Keep data in SQLite with Doom: queries that are checked before they run, migrations that run once and completely, backups, and no SQL injection.">
+<link rel="canonical" href="https://doom-lang.com/docs/database">
+<meta property="og:url" content="https://doom-lang.com/docs/database">
+<meta property="og:site_name" content="Doom">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Databases in Doom: SQL, migrations and checks">
+<meta property="og:description" content="Keep data in SQLite with Doom: queries that are checked before they run, migrations that run once and completely, backups, and no SQL injection.">
+<meta property="og:image" content="https://doom-lang.com/assets/social-preview.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Insecure code is doomed. Doom, the programming language with built-in security">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#b4ff00">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script type="module" src="../guide.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Databases in Doom: SQL, migrations and checks","description":"Keep data in SQLite with Doom: queries that are checked before they run, migrations that run once and completely, backups, and no SQL injection.","url":"https://doom-lang.com/docs/database","mainEntityOfPage":"https://doom-lang.com/docs/database","image":"https://doom-lang.com/assets/social-preview.jpg","inLanguage":"en","author":{"@type":"Person","name":"Anahat Mudgal","url":"https://github.com/AnahatM"},"isPartOf":{"@type":"WebSite","@id":"https://doom-lang.com/#site","name":"Doom","url":"https://doom-lang.com/"},"dateModified":"2027-01-01"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Doom","item":"https://doom-lang.com/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://doom-lang.com/docs/"},{"@type":"ListItem","position":3,"name":"Databases","item":"https://doom-lang.com/docs/database"}]}]}</script>
+</head>
+<body class="guide">
+<a class="skip" href="#text">Skip to the text</a>
+<header class="bar">
+  <a class="brand" href="../" aria-label="Doom"><svg viewBox="0 0 476 100" width="476" height="100" aria-hidden="true"><g transform="translate(0 0) scale(1.0)"><path d="M4 0L24 14V86L4 100z" fill="#b4ff00"/><path d="M29 17L58 0L100 50L58 100L29 83V62L52 72L72 50L52 28L29 38z" fill="#b4ff00"/><path d="M58 0L100 50H81z" fill="#e6ff94"/><path d="M58 100L100 50H81z" fill="#6fce0e"/></g><g transform="translate(118 30.00) scale(1.0000)" fill="#f4ffe0" fill-rule="evenodd"><path transform="translate(0 0)" d="M50-30L69-17V70H20L0 35L20 0H50zM50 17H31L21 35L31 53H50z"/><path transform="translate(79 0)" d="M0 35L20 0H58L78 35L58 70H20zM21 35L31 53H47L57 35L47 17H31z"/><path transform="translate(166 0)" d="M0 35L20 0H58L78 35L58 70H20zM21 35L31 53H47L57 35L47 17H31z"/><path transform="translate(254 0)" d="M0 0H40L52 13L64 0H88L104 19V70H85V26L78 17H71L61.500 28V70H42.500V28L33 17H19V70H0z"/></g></svg></a>
+  <button type="button" class="seek scripted" id="seek" aria-keyshortcuts="/ Control+K" aria-label="Search the documentation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 3.500a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM15.700 15.700L21 21"/></svg><span>Search</span><kbd>/</kbd></button>
+  <nav aria-label="Main"><i aria-hidden="true"></i><a href="../docs/" aria-current="true">Docs</a><a class="aside" href="../docs/cookbook">Cookbook</a><a class="aside" href="../docs/functions">Functions</a><a class="aside" href="../docs/errors">Error codes</a><a class="button" href="https://github.com/doom-lang/doom" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.530 15.590c.4.070.55-.170.55-.380l-.010-1.490c-2.010.370-2.530-.490-2.690-.940-.090-.230-.480-.940-.820-1.130-.280-.150-.680-.520-.010-.530.630-.010 1.080.580 1.230.820.720 1.210 1.870.870 2.330.660.070-.520.280-.870.510-1.070-1.780-.2-3.640-.890-3.640-3.950 0-.870.310-1.590.820-2.150-.080-.2-.360-1.020.080-2.120 0 0 .670-.210 2.200.820a7.420 7.420 0 0 1 4 0c1.530-1.040 2.200-.820 2.200-.820.440 1.100.160 1.920.080 2.120.510.560.820 1.270.820 2.150 0 3.070-1.870 3.750-3.650 3.950.290.250.540.730.540 1.480l-.010 2.200c0 .210.150.460.550.380A8 8 0 0 0 8 0"/></svg><span>GitHub</span></a></nav>
+  <span class="read" aria-hidden="true"></span>
+</header>
+
+<div class="shelf">
+  <nav class="contents" aria-label="Documentation"><details class="fold"><summary>All pages</summary><p id="menu-start">Start</p><ul aria-labelledby="menu-start"><li><a href="beginners-guide">Beginner's guide</a></li><li><a href="getting-started">Getting started</a></li></ul><p id="menu-learn">Learn</p><ul aria-labelledby="menu-learn"><li><a href="short">On one page</a></li><li><a href="language">The language</a></li><li><a href="contracts">Contracts</a></li><li><a href="cookbook">Cookbook</a></li></ul><p id="menu-make">Make</p><ul aria-labelledby="menu-make"><li><a href="web">Web programs</a></li><li><a href="ui">Pages with ui</a></li><li><a href="database" aria-current=page>Databases</a></li><li><a href="accounts">Accounts and e-mail</a></li><li><a href="api">APIs and agents</a></li><li><a href="ai">Asking AI models</a></li></ul><p id="menu-work">Work</p><ul aria-labelledby="menu-work"><li><a href="tools">Tools</a></li><li><a href="editors">Editors</a></li><li><a href="agents">Coding agents</a></li><li><a href="packages">Packages and deployment</a></li><li><a href="running">Running a program for others</a></li></ul><p id="menu-look-up">Look up</p><ul aria-labelledby="menu-look-up"><li><a href="functions">Built-in functions</a></li><li><a href="errors">Error codes</a></li><li><a href="spec">Specification</a></li><li><a href="lexicon">Lexicon</a></li></ul><p id="menu-understand">Understand</p><ul aria-labelledby="menu-understand"><li><a href="questions">Questions</a></li><li><a href="security">Security model</a></li><li><a href="architecture">Architecture</a></li><li><a href="performance">Performance</a></li><li><a href="compare">Comparison</a></li><li><a href="paper">The paper</a></li></ul><p id="menu-project">Project</p><ul aria-labelledby="menu-project"><li><a href="contributing">Contributing</a></li><li><a href="roadmap">Roadmap</a></li><li><a href="changelog">Changelog</a></li></ul></details></nav>
+  <nav class="here" aria-label="On this page"><details class="fold"><summary>On this page</summary><ul><li><a href="#changing-the-tables">Changing the tables</a></li><li><a href="#mistakes-are-found-before-a-visitor-finds-them">Mistakes are found before a visitor finds them</a></li><li><a href="#on-a-server">On a server</a></li></ul></details></nav>
+  <main id="text">
+<header class="title"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Docs</a></li><li><a href="./#make">Make</a></li><li aria-current="page">Databases</li></ol></nav><h1>Tables, queries and changes</h1><div class="frieze" data-runes="Tables, queries, and changes that run once" aria-hidden="true"></div></header>
+<div class="prose">
+<p>After this page you can keep data, change your tables without losing any, and find wrong SQL before a visitor does. Every program with <code>needs db</code> has
+one SQLite database. <code>doom run app.doomed --db app.sqlite</code> keeps it in a file; without <code>--db</code> it is in memory and gone at the end.</p>
+<div class="code"><pre tabindex="0"><code>module shop
+needs db
+
+migrate &quot;001 customers&quot; {
+    db.exec(&quot;CREATE TABLE customers (id TEXT PRIMARY KEY, name TEXT NOT NULL)&quot;)
+}
+
+migrate &quot;002 emails&quot; { db.exec(&quot;ALTER TABLE customers ADD COLUMN email TEXT NOT NULL DEFAULT ''&quot;) }
+
+struct Customer { id: Id, name: Str, email: Str }
+
+fn add(name: Str, email: Str) {
+    let id = id.new()
+    db.exec(&quot;INSERT INTO customers (id, name, email) VALUES ({id}, {name}, {email})&quot;)
+}
+
+fn named(word: Str) -&gt; List[Customer] {
+    let pattern = &quot;%{word}%&quot;
+    return db.query[Customer](&quot;SELECT id, name, email FROM customers WHERE name LIKE {pattern} ORDER BY name&quot;)
+}
+
+fn main() {
+    add(input(&quot;name&quot;), input(&quot;email&quot;))
+    for c in named(input(&quot;word&quot;)) { print(&quot;{c.name} {c.email}&quot;) }
+}
+</code></pre></div>
+<p>A value in a hole is always a value and never a part of the statement. A struct has one field for each selected column, in this order. A column that can be
+NULL needs an Option.</p>
+<h2 id="changing-the-tables"><a class="anchor" href="#changing-the-tables">Changing the tables</a></h2>
+<p>A <code>migrate</code> runs once for each database, in the order of the file, before <code>main</code> and before the first visitor. So a new database and one that is
+years old end with the same tables.</p>
+<ul>
+<li>To change something, write a new <code>migrate</code> below the last one. <strong>Never change, rename, remove or reorder one that ran</strong>: the program would stop with
+  <a href="errors#r046">R046</a> and touch nothing. On your own computer you can also delete the file and begin again.</li>
+<li>Each one happens completely or not at all. If a statement fails, or the computer stops in the middle, the next start begins with this migration again.</li>
+<li>Two servers that start at the same time with one file do not run it twice.</li>
+<li>A migration holds only <code>db.exec("...")</code> with a literal text. Rows that need a value from outside belong into <code>main</code>, also many:
+  ten thousand <code>db.exec</code> in a loop take a fraction of a second. If the program is stopped, what it changed before stays.</li>
+<li>A new column of a table with rows needs a value for them: <code>NOT NULL DEFAULT ''</code>, or no <code>NOT NULL</code> and an Option in the struct.</li>
+<li>They stand in the module that is run, which needs <code>db</code> for this. The statements can stay in the modules that own the tables.</li>
+</ul>
+<p>SQLite cannot change every property of a column. Make a new table, copy, and change the names, all in one migration:</p>
+<div class="code"><pre tabindex="0"><code>module shop
+needs db
+
+migrate &quot;001 orders&quot; { db.exec(&quot;CREATE TABLE orders (id TEXT PRIMARY KEY, cents TEXT)&quot;) }
+
+migrate &quot;002 cents are a number&quot; {
+    db.exec(&quot;CREATE TABLE new_orders (id TEXT PRIMARY KEY, cents INTEGER NOT NULL)&quot;)
+    db.exec(&quot;INSERT INTO new_orders (id, cents) SELECT id, coalesce(cents, 0) FROM orders&quot;)
+    db.exec(&quot;DROP TABLE orders&quot;)
+    db.exec(&quot;ALTER TABLE new_orders RENAME TO orders&quot;)
+}
+
+struct Order { id: Id, cents: Int }
+
+fn main() {
+    for o in db.query[Order](&quot;SELECT id, cents FROM orders&quot;) { print(o.cents) }
+}
+</code></pre></div>
+<p>A program from before with <code>CREATE TABLE IF NOT EXISTS</code> in <code>main</code> moves these statements into a first migration as they are, with the <code>IF NOT EXISTS</code>. Where
+the tables are there already, it only writes down that this migration ran.</p>
+<p>Tests need nothing: each test has a new database, on which the migrations of the program have run.</p>
+<h2 id="mistakes-are-found-before-a-visitor-finds-them"><a class="anchor" href="#mistakes-are-found-before-a-visitor-finds-them">Mistakes are found before a visitor finds them</a></h2>
+<p><code>doom check</code> knows the tables from the migrations, or else from the <code>CREATE TABLE</code> statements of the program, and tries every statement on them. Nothing of the program
+runs.</p>
+<div class="code"><pre tabindex="0"><code>src/main.doom:24: error[B046]: no column 'nmae' in customers; did you mean 'name'?
+src/main.doom:31: error[B046]: this query gives 2 columns, and the struct has 3 fields
+src/main.doom:40: note: 'email' of customers can be NULL, and 'email' cannot hold that: line 8 adds it to rows that are there already; make the field an Option, or the column NOT NULL
+</code></pre></div>
+<p>It also finds what the machine never allows: a <code>?</code> where a <code>{hole}</code> belongs, <code>db.query</code> with a statement that writes, <code>VACUUM</code> (use <code>doom db backup</code>),
+and rows of an FTS5 table.</p>
+<p>An <code>error</code> is certain to fail, and a <code>note</code> only can. <code>doom build</code> shows the first as a warning and still builds, because the machine refuses the
+statement too. If another program makes some of the tables, name a database that has them: <code>doom check --db app.sqlite</code>. A program that renames or
+drops tables outside of a migration cannot be followed, so its statements are not checked, and a note says so.</p>
+<h2 id="on-a-server"><a class="anchor" href="#on-a-server">On a server</a></h2>
+<p><code>doom deploy</code> tries the new migrations and every statement on empty tables of the same form as those of the server, and changes nothing. <code>doom review OLD NEW</code> lists new
+migrations, and marks those that delete or rewrite something: a person should agree to these. Before a deployment that has one, copy the database:</p>
+<div class="code"><pre tabindex="0"><code>doom db status
+doom db backup before-002.sqlite
+</code></pre></div>
+<p><code>status</code> lists what ran and what waits. <code>backup</code> works while the server goes on, and never replaces a file. Beside a <code>Deployfile</code> both use its database;
+elsewhere give <code>--db app.sqlite</code>. To go back, stop the server, put the copy in the place of the database, and start the old program.</p>
+<p>What ran is in the table <code>_doom_migrations</code>. No program can read or change it. Another tool that opens the file can, so it is no protection
+from somebody who has the file.</p>
+</div>
+<aside class="after" aria-label="About this page"><div><p>Goes with this</p><ul><li><a href="web">Web programs</a></li><li><a href="cookbook">Cookbook</a></li><li><a href="errors">Error codes</a></li></ul></div><a class="edit" href="https://github.com/doom-lang/doom/edit/main/docs/database.md"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16 4.500 19.500 8 8.500 19zM13.500 7l3.500 3.500"/></svg>Edit this page</a></aside><nav class="way" aria-label="Before and after this page"><a class="back" href="ui"><span>Before this</span><b>Pages with ui</b></a><a class="on" href="accounts"><span>Read on</span><b>Accounts and e-mail</b></a></nav>
+  </main>
+</div>
+<footer class="end">
+  <nav class="follow" aria-label="Follow Doom"><a href="https://github.com/doom-lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21v-3.500c-4 1-5-2-6-2.500M15 21v-4c0-1-.3-1.800-1-2.300 3.500-.4 6-1.800 6-6.200 0-1.300-.5-2.500-1.300-3.400.2-.6.2-1.700-.2-2.600-1.200 0-2.600.8-3.400 1.400a11 11 0 0 0-6.200 0C8 3.300 6.700 2.500 5.500 2.500c-.4.9-.4 2-.2 2.600A5 5 0 0 0 4 8.500c0 4.400 2.500 5.800 6 6.200-.7.500-1 1.300-1 2.300"/></svg><b>GitHub</b> <span>doom-lang</span></a><a href="https://www.youtube.com/@Doom-lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 5h19v14h-19zM10 9l5.500 3-5.500 3z"/></svg><b>YouTube</b> <span>@Doom-lang</span></a><a href="https://x.com/doom_lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 3.500h4l13 17h-4zM20 3.500l-7 7.500M4 20.500l7-7.500"/></svg><b>X</b> <span>@doom_lang</span></a><a href="https://www.instagram.com/doom.lang/" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 3.500h17v17h-17zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM17 7h.01"/></svg><b>Instagram</b> <span>@doom.lang</span></a></nav>
+  <p>Doom 0.2 is an early preview and has not been audited. Open source under the <a href="https://github.com/doom-lang/doom/blob/main/LICENSE">Apache License 2.0</a>. Made by <a href="https://github.com/AnahatM">Anahat Mudgal</a>. Found a hole? <a href="https://github.com/doom-lang/doom/security/advisories/new">Report it in private</a>.</p>
+  <p>The name is the old word for a judgment. This project is not affiliated with, sponsored by or endorsed by id Software, ZeniMax Media or Microsoft. DOOM is a registered trademark of its owner for video games.</p>
+</footer>
+</body>
+</html>

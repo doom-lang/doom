@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ui: web pages in Doom without HTML by hand</title>
+<meta name="description" content="The page library of Doom: navigation, tables, forms that check what comes back, dialogs, tabs and charts, in four themes, with the code of every part.">
+<link rel="canonical" href="https://doom-lang.com/docs/ui">
+<meta property="og:url" content="https://doom-lang.com/docs/ui">
+<meta property="og:site_name" content="Doom">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ui: web pages in Doom without HTML by hand">
+<meta property="og:description" content="The page library of Doom: navigation, tables, forms that check what comes back, dialogs, tabs and charts, in four themes, with the code of every part.">
+<meta property="og:image" content="https://doom-lang.com/assets/social-preview.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Insecure code is doomed. Doom, the programming language with built-in security">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#b4ff00">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script type="module" src="../guide.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"ui: web pages in Doom without HTML by hand","description":"The page library of Doom: navigation, tables, forms that check what comes back, dialogs, tabs and charts, in four themes, with the code of every part.","url":"https://doom-lang.com/docs/ui","mainEntityOfPage":"https://doom-lang.com/docs/ui","image":"https://doom-lang.com/assets/social-preview.jpg","inLanguage":"en","author":{"@type":"Person","name":"Anahat Mudgal","url":"https://github.com/AnahatM"},"isPartOf":{"@type":"WebSite","@id":"https://doom-lang.com/#site","name":"Doom","url":"https://doom-lang.com/"},"dateModified":"2027-01-01"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Doom","item":"https://doom-lang.com/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://doom-lang.com/docs/"},{"@type":"ListItem","position":3,"name":"Pages with ui","item":"https://doom-lang.com/docs/ui"}]}]}</script>
+</head>
+<body class="guide">
+<a class="skip" href="#text">Skip to the text</a>
+<header class="bar">
+  <a class="brand" href="../" aria-label="Doom"><svg viewBox="0 0 476 100" width="476" height="100" aria-hidden="true"><g transform="translate(0 0) scale(1.0)"><path d="M4 0L24 14V86L4 100z" fill="#b4ff00"/><path d="M29 17L58 0L100 50L58 100L29 83V62L52 72L72 50L52 28L29 38z" fill="#b4ff00"/><path d="M58 0L100 50H81z" fill="#e6ff94"/><path d="M58 100L100 50H81z" fill="#6fce0e"/></g><g transform="translate(118 30.00) scale(1.0000)" fill="#f4ffe0" fill-rule="evenodd"><path transform="translate(0 0)" d="M50-30L69-17V70H20L0 35L20 0H50zM50 17H31L21 35L31 53H50z"/><path transform="translate(79 0)" d="M0 35L20 0H58L78 35L58 70H20zM21 35L31 53H47L57 35L47 17H31z"/><path transform="translate(166 0)" d="M0 35L20 0H58L78 35L58 70H20zM21 35L31 53H47L57 35L47 17H31z"/><path transform="translate(254 0)" d="M0 0H40L52 13L64 0H88L104 19V70H85V26L78 17H71L61.500 28V70H42.500V28L33 17H19V70H0z"/></g></svg></a>
+  <button type="button" class="seek scripted" id="seek" aria-keyshortcuts="/ Control+K" aria-label="Search the documentation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 3.500a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM15.700 15.700L21 21"/></svg><span>Search</span><kbd>/</kbd></button>
+  <nav aria-label="Main"><i aria-hidden="true"></i><a href="../docs/" aria-current="true">Docs</a><a class="aside" href="../docs/cookbook">Cookbook</a><a class="aside" href="../docs/functions">Functions</a><a class="aside" href="../docs/errors">Error codes</a><a class="button" href="https://github.com/doom-lang/doom" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.530 15.590c.4.070.55-.170.55-.380l-.010-1.490c-2.010.370-2.530-.490-2.690-.940-.090-.230-.480-.940-.820-1.130-.280-.150-.680-.520-.010-.530.630-.010 1.080.580 1.230.820.720 1.210 1.870.870 2.330.660.070-.520.280-.870.510-1.070-1.780-.2-3.640-.890-3.640-3.950 0-.870.310-1.590.820-2.150-.080-.2-.360-1.020.080-2.120 0 0 .670-.210 2.200.820a7.420 7.420 0 0 1 4 0c1.530-1.040 2.200-.820 2.200-.820.440 1.100.160 1.920.080 2.120.510.560.820 1.270.820 2.150 0 3.070-1.870 3.750-3.650 3.950.290.250.540.730.540 1.480l-.010 2.200c0 .210.150.460.550.380A8 8 0 0 0 8 0"/></svg><span>GitHub</span></a></nav>
+  <span class="read" aria-hidden="true"></span>
+</header>
+
+<div class="shelf">
+  <nav class="contents" aria-label="Documentation"><details class="fold"><summary>All pages</summary><p id="menu-start">Start</p><ul aria-labelledby="menu-start"><li><a href="beginners-guide">Beginner's guide</a></li><li><a href="getting-started">Getting started</a></li></ul><p id="menu-learn">Learn</p><ul aria-labelledby="menu-learn"><li><a href="short">On one page</a></li><li><a href="language">The language</a></li><li><a href="contracts">Contracts</a></li><li><a href="cookbook">Cookbook</a></li></ul><p id="menu-make">Make</p><ul aria-labelledby="menu-make"><li><a href="web">Web programs</a></li><li><a href="ui" aria-current=page>Pages with ui</a></li><li><a href="database">Databases</a></li><li><a href="accounts">Accounts and e-mail</a></li><li><a href="api">APIs and agents</a></li><li><a href="ai">Asking AI models</a></li></ul><p id="menu-work">Work</p><ul aria-labelledby="menu-work"><li><a href="tools">Tools</a></li><li><a href="editors">Editors</a></li><li><a href="agents">Coding agents</a></li><li><a href="packages">Packages and deployment</a></li><li><a href="running">Running a program for others</a></li></ul><p id="menu-look-up">Look up</p><ul aria-labelledby="menu-look-up"><li><a href="functions">Built-in functions</a></li><li><a href="errors">Error codes</a></li><li><a href="spec">Specification</a></li><li><a href="lexicon">Lexicon</a></li></ul><p id="menu-understand">Understand</p><ul aria-labelledby="menu-understand"><li><a href="questions">Questions</a></li><li><a href="security">Security model</a></li><li><a href="architecture">Architecture</a></li><li><a href="performance">Performance</a></li><li><a href="compare">Comparison</a></li><li><a href="paper">The paper</a></li></ul><p id="menu-project">Project</p><ul aria-labelledby="menu-project"><li><a href="contributing">Contributing</a></li><li><a href="roadmap">Roadmap</a></li><li><a href="changelog">Changelog</a></li></ul></details></nav>
+  <nav class="here" aria-label="On this page"><details class="fold"><summary>On this page</summary><ul><li><a href="#a-whole-program">A whole program</a></li><li><a href="#without-a-reload">Without a reload</a></li><li><a href="#two-habits">Two habits</a></li><li><a href="#the-page">The page</a></li><li><a href="#parts">Parts</a></li><li><a href="#buttons-and-what-they-open">Buttons and what they open</a></li><li><a href="#tables">Tables</a></li><li><a href="#forms">Forms</a></li><li><a href="#charts">Charts</a></li><li><a href="#what-it-promises">What it promises</a></li><li><a href="#other-languages">Other languages</a></li><li><a href="#the-gallery">The gallery</a></li></ul></details></nav>
+  <main id="text">
+<header class="title"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Docs</a></li><li><a href="./#make">Make</a></li><li aria-current="page">Pages with ui</li></ol></nav><h1>Pages with <code>ui</code></h1><div class="frieze" data-runes="Tables, forms, dialogs and charts without HTML by hand" aria-hidden="true"></div></header>
+<div class="prose">
+<p>After this page you can make a site with navigation, tables, forms that check what comes back, and charts. <code>ui</code> is a library for whole web pages: it
+is written in Doom, asks for no permission, and needs no script of its own, no build step and no HTML by hand.</p>
+<div class="code"><pre tabindex="0"><code>$ doom add ui
+added vendor/ui  modules: ui, ui_chart, ui_form, ui_part, ui_style, ui_text
+it asks for: none
+it may use:  none
+To use it, write: import ui
+</code></pre></div>
+<p>It comes with <code>doom</code> itself, so nothing is fetched. The six files are copied into your package and pinned, like
+<a href="packages#using-a-module-that-somebody-else-wrote">every dependency</a>.</p>
+<h2 id="a-whole-program"><a class="anchor" href="#a-whole-program">A whole program</a></h2>
+<div class="code"><pre tabindex="0"><code>module shop
+import ui
+needs db, http.serve(&quot;8080&quot;)
+
+route GET &quot;/&quot; public =&gt; orders
+route GET &quot;/new&quot; public =&gt; ask
+route POST &quot;/new&quot; public =&gt; add
+
+struct Order { name: Str, cents: Int, at: Int }
+
+fn site(here: Str) -&gt; ui.Site {
+    return ui.site(&quot;Tea shop&quot;) with { here: here, nav: [ui.to(&quot;/&quot;, &quot;Orders&quot;), ui.to(&quot;/new&quot;, &quot;New order&quot;)] }
+}
+
+fn orders(req: Request) -&gt; Html {
+    let found = db.query[Order](&quot;SELECT name, cents, at FROM orders ORDER BY at DESC&quot;)
+    let rows = [ui.row([ui.say(o.name), ui.say(ui.money(o.cents, &quot;€&quot;)), ui.time(o.at)]) for o in found]
+    let head = ui.head([ui.col(&quot;Customer&quot;), ui.num(&quot;Total&quot;), ui.col(&quot;Ordered&quot;)])
+    return ui.view(site(&quot;/&quot;), &quot;Orders&quot;, [ui.table(head, rows)])
+}
+
+fn order() -&gt; ui.Form {
+    return ui.form(&quot;/new&quot;, &quot;Place the order&quot;, [
+        ui.field(&quot;name&quot;, &quot;Name&quot;) with { most: 80 },
+        ui.field(&quot;total&quot;, &quot;Total&quot;) with { kind: ui.Kind.Money, least: 100, most: 100000, hint: &quot;In euros.&quot; }
+    ])
+}
+
+fn form_page(form: ui.Form) -&gt; Html { return ui.view(site(&quot;/new&quot;), &quot;New order&quot;, [ui.show(form)]) }
+
+fn ask(req: Request) -&gt; Html { return form_page(order()) }
+
+fn add(req: Request) -&gt; Answer {
+    let form = ui.filled(order(), req.form)
+    if !form.ok { return page(form_page(form)) }
+    let name = ui.value(form, &quot;name&quot;)
+    let cents = ui.number_of(form, &quot;total&quot;)
+    let now = time.now()
+    db.exec(&quot;INSERT INTO orders (name, cents, at) VALUES ({name}, {cents}, {now})&quot;)
+    return redirect(&quot;/&quot;)
+}
+
+fn main() { db.exec(&quot;CREATE TABLE IF NOT EXISTS orders (name TEXT, cents INTEGER, at INTEGER)&quot;) }
+</code></pre></div>
+<p>The list of fields stands there once. It draws the form, checks what comes back, and shows it again with an error at each field that
+does not fit.</p>
+<h2 id="without-a-reload"><a class="anchor" href="#without-a-reload">Without a reload</a></h2>
+<p>Write <code>live</code> on the routes, and nothing else changes:</p>
+<div class="code"><pre tabindex="0"><code>route GET &quot;/&quot; public live =&gt; orders
+route GET &quot;/new&quot; public live =&gt; ask
+route POST &quot;/new&quot; public live =&gt; add
+</code></pre></div>
+<p>Doom then sends one small script of its own, and <a href="web#pages-that-change-without-a-reload">the page changes in place</a>: sorting, the pages of a table and
+filters keep the scroll place, a form in a dialog shows its errors there and closes when all is well, and toasts are read out. <code>live "10s"</code> on the GET route keeps
+a table fresh. All parts of <code>ui</code> have the ids for it. For lists that change, name the rows and cards: <code>ui.row_at("order-{o.id}", cells)</code> and
+<code>ui.card_at("order-{o.id}", title, body)</code>. Two tables on one page need <code>ui.head([...]) with { id: "..." }</code>.</p>
+<h2 id="two-habits"><a class="anchor" href="#two-habits">Two habits</a></h2>
+<ul>
+<li><strong>What a part needs is a parameter</strong>, always in this order: how it looks, its id or address, its text, its content.
+  <code>ui.go(ui.Look.Main, "/new", "New order")</code>.</li>
+<li><strong>What may be left out is a field of a struct</strong> that already has a sensible value. A function makes the struct, and <code>with</code> changes it:
+  <code>ui.field("email", "Email") with { kind: ui.Kind.Email, required: false }</code>.</li>
+</ul>
+<p>Content is always a <code>List[Html]</code>, so a list that you make from data fits everywhere. Your own HTML fits too: <code>html(...)</code> in the same list.</p>
+<p>Whatever text goes in, it stays text. No function takes markup as a <code>Str</code>, and there is no way to say that a text is safe.</p>
+<h2 id="the-page"><a class="anchor" href="#the-page">The page</a></h2>
+<p><code>ui.view(site, title, body)</code> is a whole page. The site is what all your pages share, so write one function for it:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Field of <code>ui.site(name)</code></th>
+<th>Holds</th>
+<th>At first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nav</code>, <code>here</code></td>
+<td>links <code>ui.to(address, text)</code>, and the address of this page</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>user</code>, <code>account</code></td>
+<td>who is signed in, and where their name leads, such as <code>/login/account</code>. Shows the name and a button to sign out</td>
+<td><code>""</code></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>a sentence for search engines and previews of a link</td>
+<td><code>""</code></td>
+</tr>
+<tr>
+<td><code>layout</code></td>
+<td><code>ui.Layout.Top</code> or <code>ui.Layout.Side</code></td>
+<td><code>Top</code></td>
+</tr>
+<tr>
+<td><code>theme</code></td>
+<td><code>ui.Theme.Auto</code>, <code>Light</code>, <code>Dark</code> or <code>Doom</code>. <code>Auto</code> follows the computer of the visitor</td>
+<td><code>Auto</code></td>
+</tr>
+<tr>
+<td><code>accent</code></td>
+<td><code>ui.Accent.Own</code>, <code>Blue</code>, <code>Teal</code>, <code>Violet</code>, <code>Rust</code>, <code>Rose</code> or <code>Ink</code></td>
+<td><code>Own</code></td>
+</tr>
+<tr>
+<td><code>face</code></td>
+<td>the type of headings and large numbers: <code>ui.Face.Plain</code>, <code>Serif</code>, <code>Mono</code> or <code>Round</code>. The computer of the visitor has them, no font is loaded</td>
+<td><code>Plain</code></td>
+</tr>
+<tr>
+<td><code>tight</code>, <code>soft</code></td>
+<td>less space, and round corners</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>lead</code>, <code>actions</code>, <code>path</code></td>
+<td>a sentence below the title, buttons beside it, and the pages above this one</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>toast</code>, <code>once</code></td>
+<td>a message that goes away after eight seconds, and the name in the address that it is for</td>
+<td><code>""</code>, <code>"done"</code></td>
+</tr>
+<tr>
+<td><code>foot</code>, <code>head</code>, <code>home</code>, <code>lang</code>, <code>words</code></td>
+<td>the last line, tags for <code>&lt;head&gt;</code>, the address of the name, the language, and the words of the library</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<div class="code"><pre tabindex="0"><code>fn done(site: ui.Site, query: Map[Str]) -&gt; ui.Site {
+    // The address says what happened, and the program says it in words. Never show a text from the address.
+    let text = if (query[&quot;done&quot;] ?? &quot;&quot;) == &quot;saved&quot; { &quot;The order is saved.&quot; } else { &quot;&quot; }
+    return site with { toast: text }
+}
+</code></pre></div>
+<p>A live page takes <code>done</code> out of the address when it has shown the toast, so a reload does not show it again. Without <code>live</code> it does, so choose words that are
+still true then: "The order is saved." and not "Saving...".</p>
+<p>Your own style goes into <code>head</code> too, <code>html("&lt;style&gt;...&lt;/style&gt;")</code> with <code>{{</code> for a brace. The colours have names, so <code>:root{{--ground:#f6f2e9}}</code> is
+another ground everywhere: <code>--ground</code>, <code>--panel</code>, <code>--wash</code>, <code>--ink</code>, <code>--quiet</code>, <code>--line</code>, <code>--edge</code>, <code>--a</code> for the accent and <code>--on</code> for text on it. Text needs a
+contrast of 4.5 to 1 to its ground, and that is then up to you. Begin your own classes with the name of your program, <code>shop-shelf</code>: <code>ui</code> has short ones such
+as <code>row</code>, <code>card</code> and <code>stack</code>. More tags for previews go into <code>head</code>: <code>head: [html("&lt;meta property=\"og:image\" content=\"{picture}\"&gt;")]</code>.</p>
+<ul>
+<li><code>ui.door(site, title, form)</code> is a page for one thing only. It fits all pages of the <a href="accounts">accounts that Doom keeps</a>, also the
+  picture to scan, the recovery codes and the list of sessions:
+  <code>fn frame(title: Str, form: Html) -&gt; Html { return ui.door(site(""), title, form) }</code>. For a log-in with a table of your own it is
+  <code>fn sign_in(form: Html) -&gt; Html { return ui.door(site(""), "Sign in", form) }</code>.</li>
+<li><code>ui.problem(site, title, text)</code> says what went wrong and leads home: <code>not_found(ui.problem(site(""), "Not found", "There is no such order."))</code>.</li>
+<li><code>ui.empty(title, text, actions)</code> stands where nothing is yet.</li>
+</ul>
+<h2 id="parts"><a class="anchor" href="#parts">Parts</a></h2>
+<p>Texts:</p>
+<div class="code"><pre tabindex="0"><code>ui.p(&quot;A paragraph.&quot;),
+ui.typed(&quot;What somebody typed,\nwith its line ends.&quot;),
+ui.quiet(&quot;What matters less.&quot;),
+ui.say(&quot;Text without a tag, for a cell or a list.&quot;),
+ui.strong(&quot;Important&quot;),
+ui.code(&quot;doom add ui&quot;),
+ui.code_block(&quot;doom build\ndoom run app.doomed&quot;),
+ui.link(&quot;/orders&quot;, &quot;All orders&quot;)
+</code></pre></div>
+<p>For an address with a value in it write <code>ui.link(text.url("/orders/{o.number}"), "Order")</code>. The value stays one part of it, whatever it holds.</p>
+<p>Order on the page:</p>
+<div class="code"><pre tabindex="0"><code>ui.section(&quot;This month&quot;, [ui.p(&quot;A heading of its own.&quot;)]),
+ui.heading(&quot;Orders&quot;, [ui.go(ui.Look.Main, &quot;/new&quot;, &quot;New order&quot;)]),
+ui.card(&quot;Stock&quot;, [ui.p(&quot;38 kg&quot;)]),
+ui.stack([ui.p(&quot;One below&quot;), ui.p(&quot;the other.&quot;)]),
+ui.grid(3, [ui.stat(&quot;To pack&quot;, &quot;5&quot;, &quot;since this morning&quot;), ui.stat(&quot;Sent&quot;, &quot;12&quot;, &quot;&quot;), ui.stat(&quot;Returned&quot;, &quot;0&quot;, &quot;&quot;)]),
+ui.split([ui.p(&quot;Twice as wide&quot;)], [ui.p(&quot;as this&quot;)]),
+ui.actions([ui.go(ui.Look.Second, &quot;/&quot;, &quot;Back&quot;), ui.badge(ui.Tone.Good, &quot;paid&quot;)])
+</code></pre></div>
+<p><code>ui.grid(3, ...)</code> has at most three columns and fewer on a telephone. <code>ui.grid(9, ...)</code> does not compile.</p>
+<p>What something is:</p>
+<div class="code"><pre tabindex="0"><code>ui.facts([ui.fact(&quot;Customer&quot;, ui.say(&quot;Ann Lee&quot;)), ui.fact(&quot;Total&quot;, ui.strong(ui.money(123450, &quot;€&quot;)))]),
+ui.badge(ui.Tone.Warn, &quot;waiting&quot;),
+ui.notice(ui.Tone.Bad, &quot;Not sent&quot;, [ui.p(&quot;The address does not exist.&quot;)]),
+ui.steps([&quot;Order&quot;, &quot;Payment&quot;, &quot;Done&quot;], 1),
+ui.progress(&quot;Packed&quot;, 37, 50),
+ui.person(&quot;Ann Lee&quot;),
+ui.avatar(&quot;Ann Lee&quot;),
+ui.time(1798639500000),
+ui.ago(1798639200000, 1798639500000),
+ui.spark(&quot;Sold each week, from 3 to 9&quot;, [3, 4, 2, 5, 6, 9])
+</code></pre></div>
+<p>The tones are <code>Plain</code>, <code>Accent</code>, <code>Good</code>, <code>Warn</code> and <code>Bad</code>. <code>ui.count(1234)</code>, <code>ui.money(cents, "€")</code>, <code>ui.day(ms)</code> and <code>ui.iso_day(ms)</code> give a
+<code>Str</code>, for a place in the middle of a text.</p>
+<h2 id="buttons-and-what-they-open"><a class="anchor" href="#buttons-and-what-they-open">Buttons and what they open</a></h2>
+<div class="code"><pre tabindex="0"><code>ui.go(ui.Look.Main, &quot;/new&quot;, &quot;New order&quot;),
+ui.post(ui.Look.Second, &quot;/orders/2048/pay&quot;, &quot;Mark as paid&quot;),
+ui.confirm(ui.Look.Danger, &quot;delete&quot;, &quot;/orders/2048/delete&quot;, &quot;Delete&quot;, &quot;Delete this order?&quot;, &quot;It cannot be brought back.&quot;),
+ui.menu(&quot;more&quot;, &quot;Actions&quot;, [ui.link(&quot;/export&quot;, &quot;Export&quot;), ui.post(ui.Look.Danger, &quot;/clear&quot;, &quot;Clear&quot;)]),
+ui.dialog(ui.Look.Second, &quot;invite&quot;, &quot;Invite&quot;, &quot;Invite somebody&quot;, [ui.p(&quot;They get a link.&quot;), ui.close(&quot;invite&quot;, &quot;Not now&quot;)]),
+ui.tip(&quot;slow&quot;, &quot;surface mail&quot;, &quot;By road and ship, four to nine days.&quot;),
+ui.more(&quot;What does sending cost?&quot;, [ui.p(&quot;€4.90.&quot;)])
+</code></pre></div>
+<p>The looks are <code>Main</code>, <code>Second</code>, <code>Calm</code> and <code>Danger</code>. <code>ui.go</code> is a link, and <code>ui.post</code> sends a form of its own, for a <code>POST</code> route. The first
+text of a menu, dialog, tip or question is its id. Give each one on a page another id: in a table, <code>"menu-{o.id}"</code>.</p>
+<p>The browser opens all of these by itself, also with the keyboard, and Escape closes them. In browsers from
+before the end of 2025 a dialog lets the keyboard leave it.</p>
+<p>Tabs are links to pages, or all on one page:</p>
+<div class="code"><pre tabindex="0"><code>ui.tabs([ui.to(&quot;/orders&quot;, &quot;Orders&quot;), ui.to(&quot;/customers&quot;, &quot;Customers&quot;) with { note: &quot;12&quot; }], &quot;/orders&quot;),
+ui.panels(&quot;order&quot;, &quot;Order 2048&quot;, [ui.panel(&quot;Contents&quot;, [ui.p(&quot;Two tins.&quot;)]), ui.panel(&quot;Delivery&quot;, [ui.p(&quot;By post.&quot;)])])
+</code></pre></div>
+<h2 id="tables"><a class="anchor" href="#tables">Tables</a></h2>
+<div class="code"><pre tabindex="0"><code>ui.table(ui.head([ui.col(&quot;Name&quot;), ui.num(&quot;Total&quot;)]), [ui.row([ui.say(&quot;Ann&quot;), ui.say(&quot;€12.00&quot;)])]),
+ui.table(
+    ui.head([
+        ui.col(&quot;Name&quot;) with { sort: &quot;name&quot; },
+        ui.num(&quot;Total&quot;) with { sort: &quot;total&quot; },
+        ui.col(&quot;Ordered&quot;) with { phone: false }
+    ]) with {
+        title: &quot;Orders&quot;,
+        by: &quot;/orders?sort=&quot;,
+        sorted: &quot;-total&quot;,
+        empty: &quot;No order fits. Try a shorter name.&quot;,
+        foot: [ui.row([ui.say(&quot;All&quot;), ui.say(&quot;€12.00&quot;), ui.say(&quot;&quot;)])]
+    },
+    []
+),
+ui.pages(&quot;/orders?page=&quot;, 3, 12)
+</code></pre></div>
+<ul>
+<li><code>ui.num</code> aligns a column to the right. <code>phone: false</code> leaves a column out on a telephone. A table has at most eight columns.</li>
+<li>A column with <code>sort</code> has a link in its head: <code>by</code> and then the name of the order, with <code>-</code> in front for the other direction. <code>sorted</code> says what
+  the rows have now. Compare the name with those that you know and write <code>ORDER BY</code> for each: SQL takes no name of a column from a visitor.</li>
+<li>A thousand rows of four columns take about 5 milliseconds. For more, use <code>LIMIT</code>, <code>OFFSET</code> and <code>ui.pages</code>.</li>
+</ul>
+<h2 id="forms"><a class="anchor" href="#forms">Forms</a></h2>
+<div class="code"><pre tabindex="0"><code>ui.field(&quot;name&quot;, &quot;Name&quot;) with { most: 80, fill: &quot;name&quot; },
+ui.field(&quot;email&quot;, &quot;Email&quot;) with { kind: ui.Kind.Email, hint: &quot;For the receipt.&quot;, required: false },
+ui.area(&quot;note&quot;, &quot;Note&quot;),
+ui.number(&quot;grams&quot;, &quot;Grams&quot;, 50, 2000),
+ui.field(&quot;limit&quot;, &quot;Pay at most&quot;) with { kind: ui.Kind.Money, least: 100, most: 50000, example: &quot;25.00&quot; },
+ui.field(&quot;day&quot;, &quot;Deliver on&quot;) with { kind: ui.Kind.Date, value: ui.iso_day(1798639500000) },
+ui.choice(&quot;tea&quot;, &quot;Tea&quot;, [ui.option(&quot;assam&quot;, &quot;Assam&quot;), ui.option(&quot;oolong&quot;, &quot;Oolong&quot;)]),
+ui.choice(&quot;cut&quot;, &quot;Cut&quot;, [ui.option(&quot;whole&quot;, &quot;Whole leaves&quot;), ui.option(&quot;fine&quot;, &quot;Fine&quot;)]) with { kind: ui.Kind.Radios, value: &quot;whole&quot; },
+ui.check(&quot;gift&quot;, &quot;Wrap it as a gift&quot;),
+ui.hidden(&quot;step&quot;, &quot;2&quot;),
+ui.file_field(&quot;photo&quot;, &quot;Photo&quot;, &quot;image/*&quot;)
+</code></pre></div>
+<p>The kinds are <code>Text</code>, <code>Long</code>, <code>Email</code>, <code>Phone</code>, <code>Web</code>, <code>Password</code>, <code>Search</code>, <code>Number</code>, <code>Money</code>, <code>Date</code>, <code>Time</code>, <code>Choice</code>, <code>Radios</code>, <code>Check</code>, <code>File</code> and
+<code>Hidden</code>. A field has to be filled in unless you write <code>required: false</code>. <code>least</code> and <code>most</code> are the limits of a number, of an amount in cents, or
+of the length of a text. <code>half: true</code> puts two fields side by side.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 2"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ui.form(address, button, fields)</code></td>
+<td>the form. With <code>back: "/orders"</code> it has a link to leave it</td>
+</tr>
+<tr>
+<td><code>ui.show(form)</code></td>
+<td>its page part</td>
+</tr>
+<tr>
+<td><code>ui.filled(form, req.form)</code></td>
+<td>the form with what was sent, checked against the fields. <code>form.ok</code> says whether all is well</td>
+</tr>
+<tr>
+<td><code>ui.value(form, "name")</code></td>
+<td>what was sent, without spaces around it</td>
+</tr>
+<tr>
+<td><code>ui.number_of(form, "grams")</code></td>
+<td>the number, the amount in cents, or the day in milliseconds</td>
+</tr>
+<tr>
+<td><code>ui.wrong(form, "name", "This name is taken.")</code></td>
+<td>the form with one more error. The name <code>""</code> is for the form as a whole</td>
+</tr>
+</tbody>
+</table></div>
+<p>What the browser checks is a kindness, and <code>ui.filled</code> is what counts. It refuses a choice that was not offered, a text that is too long and a
+number outside of its limits, and it leaves out fields that nobody asked for.</p>
+<ul>
+<li>A password is not trimmed and never shown again. It is a secret, so nothing here looks at its length: write <code>least: 15</code> for the browser, and
+  <code>password.hash</code> refuses a shorter one.</li>
+<li>Several forms may stand on one page, also one in each row of a table. Each has an id of its own, made from its address, its button and its hidden
+  fields, so put the record into one of them: <code>text.url("/orders/{o.id}")</code> or <code>ui.hidden("id", str(o.id))</code>. <code>with { id: "order" }</code> gives another one.</li>
+<li>A form with a <code>File</code> field is sent as <code>multipart/form-data</code>, and its route says <a href="web#uploads"><code>upload</code></a>. The files come as a parameter of their own, so look
+  at them there, and report what is wrong with <code>ui.wrong</code>. <code>library/ui/gallery/pictures.doom</code> does all of it.</li>
+</ul>
+<p><strong>Choices from an enum.</strong> <code>all</code> lists the variants, <code>name</code> writes one, and <code>parse</code> reads it again:</p>
+<div class="code"><pre tabindex="0"><code>module moods
+import ui
+
+enum Mood { Happy, Tired }
+
+fn text_of(mood: Mood) -&gt; Str {
+    return match mood { Happy =&gt; &quot;Very happy&quot;, Tired =&gt; &quot;A little tired&quot; }
+}
+
+fn moods() -&gt; ui.Field {
+    return ui.choice(&quot;mood&quot;, &quot;Mood&quot;, [ui.option(Mood.name(m), text_of(m)) for m in Mood.all()])
+}
+
+fn main() { respond(ui.show(ui.form(&quot;/&quot;, &quot;Save&quot;, [moods()]))) }
+</code></pre></div>
+<p><strong>A search over a table</strong> is a form too. It asks with <code>GET</code>, stands in one row, and nothing in it is required:</p>
+<div class="code"><pre tabindex="0"><code>fn filter(query: Map[Str]) -&gt; ui.Form {
+    let fields = [ui.field(&quot;q&quot;, &quot;Customer&quot;) with { kind: ui.Kind.Search }]
+    return ui.filled(ui.search(&quot;/orders&quot;, &quot;Filter&quot;, fields), query) with { back: &quot;/orders&quot;, typing: true }
+}
+</code></pre></div>
+<p>With <code>typing: true</code> a live page asks when somebody stops typing for a moment, and the button is there for everybody else.</p>
+<h2 id="charts"><a class="anchor" href="#charts">Charts</a></h2>
+<div class="code"><pre tabindex="0"><code>ui.columns(&quot;Sold each month&quot;, ui.Measure.Money(&quot;€&quot;), [ui.point(&quot;Jan&quot;, 310000), ui.point(&quot;Feb&quot;, 284500)]),
+ui.lines(&quot;Orders&quot;, ui.Measure.Plain, [&quot;Web&quot;, &quot;Shop&quot;], [ui.points(&quot;Mon&quot;, [31, 12]), ui.points(&quot;Tue&quot;, [28, 17])]),
+ui.filled_line(&quot;Visitors&quot;, ui.Measure.Plain, [ui.point(&quot;Mon&quot;, 310), ui.point(&quot;Tue&quot;, 284)]),
+ui.bars(&quot;In stock&quot;, ui.Measure.Of(&quot;g&quot;), [ui.point(&quot;Assam&quot;, 11800), ui.point(&quot;Oolong&quot;, 7600)]),
+ui.stacked(&quot;By country&quot;, ui.Measure.Plain, [&quot;Post&quot;, &quot;Courier&quot;], [ui.points(&quot;Italy&quot;, [41, 12]), ui.points(&quot;Japan&quot;, [6, 9])]),
+ui.donut(&quot;What people drink&quot;, ui.Measure.Of(&quot;g&quot;), [ui.point(&quot;Assam&quot;, 11800), ui.point(&quot;Oolong&quot;, 7600)]),
+ui.heat(&quot;When people order&quot;, ui.Measure.Plain, [&quot;Morning&quot;, &quot;Evening&quot;], [ui.points(&quot;Mon&quot;, [3, 9]), ui.points(&quot;Tue&quot;, [5, 2])])
+</code></pre></div>
+<p>A chart is not Html yet. <code>ui.charts(2, [...])</code> puts charts on a page, two in a row, and brings the style that they need:</p>
+<div class="code"><pre tabindex="0"><code>fn board(sold: List[Int], days: List[Str]) -&gt; Html {
+    let points = [ui.point(days[i], sold[i]) for i in list.range(0, len(days))]
+    return ui.charts(2, [ui.columns(&quot;Sold&quot;, ui.Measure.Money(&quot;€&quot;), points), ui.bars(&quot;The same&quot;, ui.Measure.Money(&quot;€&quot;), points)])
+}
+</code></pre></div>
+<ul>
+<li><code>ui.point(label, number)</code> has one number, and <code>ui.points(label, numbers)</code> one for each name of the chart.</li>
+<li>The measure says what the numbers are: <code>Plain</code>, cents of a currency with <code>Money("€")</code>, or so many of a unit with <code>Of("g")</code>.</li>
+<li>Use <code>columns</code> or <code>lines</code> for time, <code>bars</code> for things, <code>stacked</code> and <code>donut</code> for parts of a whole. Lines go below zero; bars do not.</li>
+<li>There are six colours that everybody can tell apart. More than six series are hard to read, and a donut makes its last parts one.</li>
+<li>Every chart can be read without seeing it: the numbers are in a table, which opens below the drawing.</li>
+</ul>
+<h2 id="what-it-promises"><a class="anchor" href="#what-it-promises">What it promises</a></h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 3"><table>
+<thead>
+<tr>
+<td></td>
+<td></td>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Size</td>
+<td>The style has about 12 KB, and charts bring 5 KB more. A page holds only what its look needs. No files, no fonts, and only on live pages a script of less than 10 KB, which is part of Doom</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>A page costs about 2,000 units of <a href="performance#limits">fuel</a>, a row of a table 25 for each cell and what its content costs</td>
+</tr>
+<tr>
+<td>Contrast</td>
+<td>At least 4.5 to 1 for text and 3 to 1 for borders of fields, in every theme with every accent</td>
+</tr>
+<tr>
+<td>Reach</td>
+<td>Keyboard, screen readers, paper, 320 pixels, reduced motion and forced colours</td>
+</tr>
+<tr>
+<td>Permissions</td>
+<td>None. No module of it has a <code>needs</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="other-languages"><a class="anchor" href="#other-languages">Other languages</a></h2>
+<p>The library writes a few words itself. All of them are in one struct, so write one function for it:</p>
+<div class="code"><pre tabindex="0"><code>module worte
+import ui
+
+fn words() -&gt; ui.Words {
+    return ui.words() with {
+        sign_out: &quot;Abmelden&quot;,
+        cancel: &quot;Abbrechen&quot;,
+        previous: &quot;Zurück&quot;,
+        next: &quot;Weiter&quot;,
+        months: &quot;Jan. Feb. März Apr. Mai Juni Juli Aug. Sep. Okt. Nov. Dez.&quot;,
+        minutes: &quot;vor #1 Minuten&quot;
+    }
+}
+
+fn main() {
+    let site = ui.site(&quot;Laden&quot;) with { lang: &quot;de&quot;, words: words() }
+    let parts = [ui.p(ui.day_in(words(), 1798639500000)), ui.pages_in(words(), &quot;/?page=&quot;, 2, 9)]
+    respond(ui.view(site, &quot;Bestellungen&quot;, parts))
+}
+</code></pre></div>
+<p><code>site</code> and <code>form</code> have a field <code>words</code>. The functions that write words have a twin that ends in <code>_in</code> and takes them first: <code>day_in</code>, <code>time_in</code>, <code>ago_in</code>,
+<code>pages_in</code>, <code>dialog_in</code>, <code>confirm_in</code> and <code>charts_in</code>.</p>
+<h2 id="the-gallery"><a class="anchor" href="#the-gallery">The gallery</a></h2>
+<p><a href="https://github.com/doom-lang/doom/blob/main/library/ui/gallery"><code>library/ui/gallery</code></a> shows every part in every look, and has the tests:</p>
+<div class="code"><pre tabindex="0"><code>cd library/ui
+doom test
+doom build -o gallery.doomed
+doom run gallery.doomed
+</code></pre></div>
+</div>
+<aside class="after" aria-label="About this page"><div><p>Goes with this</p><ul><li><a href="web">Web programs</a></li><li><a href="cookbook">Cookbook</a></li><li><a href="packages">Packages and deployment</a></li></ul></div><a class="edit" href="https://github.com/doom-lang/doom/edit/main/docs/ui.md"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16 4.500 19.500 8 8.500 19zM13.500 7l3.500 3.500"/></svg>Edit this page</a></aside><nav class="way" aria-label="Before and after this page"><a class="back" href="web"><span>Before this</span><b>Web programs</b></a><a class="on" href="database"><span>Read on</span><b>Databases</b></a></nav>
+  </main>
+</div>
+<footer class="end">
+  <nav class="follow" aria-label="Follow Doom"><a href="https://github.com/doom-lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21v-3.500c-4 1-5-2-6-2.500M15 21v-4c0-1-.3-1.800-1-2.300 3.500-.4 6-1.800 6-6.200 0-1.300-.5-2.500-1.300-3.400.2-.6.2-1.700-.2-2.600-1.200 0-2.600.8-3.400 1.400a11 11 0 0 0-6.200 0C8 3.300 6.700 2.500 5.500 2.500c-.4.9-.4 2-.2 2.600A5 5 0 0 0 4 8.500c0 4.400 2.500 5.800 6 6.200-.7.500-1 1.300-1 2.300"/></svg><b>GitHub</b> <span>doom-lang</span></a><a href="https://www.youtube.com/@Doom-lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 5h19v14h-19zM10 9l5.500 3-5.500 3z"/></svg><b>YouTube</b> <span>@Doom-lang</span></a><a href="https://x.com/doom_lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 3.500h4l13 17h-4zM20 3.500l-7 7.500M4 20.500l7-7.500"/></svg><b>X</b> <span>@doom_lang</span></a><a href="https://www.instagram.com/doom.lang/" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 3.500h17v17h-17zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM17 7h.01"/></svg><b>Instagram</b> <span>@doom.lang</span></a></nav>
+  <p>Doom 0.2 is an early preview and has not been audited. Open source under the <a href="https://github.com/doom-lang/doom/blob/main/LICENSE">Apache License 2.0</a>. Made by <a href="https://github.com/AnahatM">Anahat Mudgal</a>. Found a hole? <a href="https://github.com/doom-lang/doom/security/advisories/new">Report it in private</a>.</p>
+  <p>The name is the old word for a judgment. This project is not affiliated with, sponsored by or endorsed by id Software, ZeniMax Media or Microsoft. DOOM is a registered trademark of its owner for video games.</p>
+</footer>
+</body>
+</html>

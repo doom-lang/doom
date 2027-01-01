@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://doom-lang.com/sitemap.xml

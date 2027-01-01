@@ -1,0 +1,58 @@
+# Doom
+
+> A secure programming language. Known flaws, such as SQL injection and leaked keys, do not compile, and the runtime checks
+> every effect by the labels of the values.
+
+To write Doom, read https://github.com/doom-lang/doom/blob/main/skills/doom/SKILL.md. All guides in one text: https://doom-lang.com/llms-full.txt. Doom is an early preview and
+has not been audited.
+
+## Start
+
+- [Beginner's guide](https://doom-lang.com/docs/beginners-guide): Five small programs, from splitting a bill to a message board on the web. You need no security knowledge
+- [Getting started](https://doom-lang.com/docs/getting-started): Install it, write a first program with a test, choose what to make
+
+## Learn
+
+- [On one page](https://doom-lang.com/docs/short): All of the language in a few minutes, for people who know another one, and for models
+- [The language](https://doom-lang.com/docs/language): Types, capabilities, templates and secrets
+- [Contracts](https://doom-lang.com/docs/contracts): Promises that the machine checks, and proofs
+- [Cookbook](https://doom-lang.com/docs/cookbook): Short programs to copy
+
+## Make
+
+- [Web programs](https://doom-lang.com/docs/web): Pages, forms, uploads, pages that change without a reload, jobs
+- [Pages with ui](https://doom-lang.com/docs/ui): Tables, forms, dialogs and charts without HTML by hand
+- [Databases](https://doom-lang.com/docs/database): Tables, queries, and changes that run once
+- [Accounts and e-mail](https://doom-lang.com/docs/accounts): Joining, a second factor, lost passwords and mail, in one line
+- [APIs and agents](https://doom-lang.com/docs/api): JSON of a type, OpenAPI, and tools for AI agents
+- [Asking AI models](https://doom-lang.com/docs/ai): Answers as text or data, and what a model can be talked into
+
+## Work
+
+- [Tools](https://doom-lang.com/docs/tools): Every command: check, build, run, test, format, explain
+- [Editors](https://doom-lang.com/docs/editors): VS Code, Neovim, Sublime Text and every other
+- [Coding agents](https://doom-lang.com/docs/agents): Let an agent write Doom, and see what it may touch
+- [Packages and deployment](https://doom-lang.com/docs/packages): Modules, dependencies without permissions, signing and servers
+- [Running a program for others](https://doom-lang.com/docs/running): Health, numbers, logs, stopping, a proxy, and a list before going live
+
+## Look up
+
+- [Built-in functions](https://doom-lang.com/docs/functions): Each function, what it needs, and what becomes of untrusted and secret values
+- [Error codes](https://doom-lang.com/docs/errors): What a code means, with a wrong and a right program
+- [Specification](https://doom-lang.com/docs/spec): The source of truth, with every rule
+- [Lexicon](https://doom-lang.com/docs/lexicon): Judge, verdict, sealed, doomed: what the words mean
+
+## Understand
+
+- [Questions](https://doom-lang.com/docs/questions): Short answers about SQL injection, Rust, agents and production
+- [Security model](https://doom-lang.com/docs/security): Guarantees, and known limits
+- [Architecture](https://doom-lang.com/docs/architecture): The crates, the sealed file and the machine
+- [Performance](https://doom-lang.com/docs/performance): What the checks cost, and the limits of a program
+- [Comparison](https://doom-lang.com/docs/compare): Twenty flaws in seven languages, to repeat yourself
+- [The paper](https://doom-lang.com/docs/paper): Why a known flaw should be treated like a syntax error, how Doom does it, and how it was attacked
+
+## Project
+
+- [Contributing](https://doom-lang.com/docs/contributing): How to check a change, and the rules
+- [Roadmap](https://doom-lang.com/docs/roadmap): Ideas, and what is not planned
+- [Changelog](https://doom-lang.com/docs/changelog): What is new in each version

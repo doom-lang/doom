@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contracts in Doom: requires, ensures and proofs</title>
+<meta name="description" content="Say what a function needs and promises with requires and ensures. Doom proves what it can, checks the rest at every call, and turns contracts into tests.">
+<link rel="canonical" href="https://doom-lang.com/docs/contracts">
+<meta property="og:url" content="https://doom-lang.com/docs/contracts">
+<meta property="og:site_name" content="Doom">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Contracts in Doom: requires, ensures and proofs">
+<meta property="og:description" content="Say what a function needs and promises with requires and ensures. Doom proves what it can, checks the rest at every call, and turns contracts into tests.">
+<meta property="og:image" content="https://doom-lang.com/assets/social-preview.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Insecure code is doomed. Doom, the programming language with built-in security">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#b4ff00">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script type="module" src="../guide.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Contracts in Doom: requires, ensures and proofs","description":"Say what a function needs and promises with requires and ensures. Doom proves what it can, checks the rest at every call, and turns contracts into tests.","url":"https://doom-lang.com/docs/contracts","mainEntityOfPage":"https://doom-lang.com/docs/contracts","image":"https://doom-lang.com/assets/social-preview.jpg","inLanguage":"en","author":{"@type":"Person","name":"Anahat Mudgal","url":"https://github.com/AnahatM"},"isPartOf":{"@type":"WebSite","@id":"https://doom-lang.com/#site","name":"Doom","url":"https://doom-lang.com/"},"dateModified":"2027-01-01"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Doom","item":"https://doom-lang.com/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://doom-lang.com/docs/"},{"@type":"ListItem","position":3,"name":"Contracts","item":"https://doom-lang.com/docs/contracts"}]}]}</script>
+</head>
+<body class="guide">
+<a class="skip" href="#text">Skip to the text</a>
+<header class="bar">
+  <a class="brand" href="../" aria-label="Doom"><svg viewBox="0 0 476 100" width="476" height="100" aria-hidden="true"><g transform="translate(0 0) scale(1.0)"><path d="M4 0L24 14V86L4 100z" fill="#b4ff00"/><path d="M29 17L58 0L100 50L58 100L29 83V62L52 72L72 50L52 28L29 38z" fill="#b4ff00"/><path d="M58 0L100 50H81z" fill="#e6ff94"/><path d="M58 100L100 50H81z" fill="#6fce0e"/></g><g transform="translate(118 30.00) scale(1.0000)" fill="#f4ffe0" fill-rule="evenodd"><path transform="translate(0 0)" d="M50-30L69-17V70H20L0 35L20 0H50zM50 17H31L21 35L31 53H50z"/><path transform="translate(79 0)" d="M0 35L20 0H58L78 35L58 70H20zM21 35L31 53H47L57 35L47 17H31z"/><path transform="translate(166 0)" d="M0 35L20 0H58L78 35L58 70H20zM21 35L31 53H47L57 35L47 17H31z"/><path transform="translate(254 0)" d="M0 0H40L52 13L64 0H88L104 19V70H85V26L78 17H71L61.500 28V70H42.500V28L33 17H19V70H0z"/></g></svg></a>
+  <button type="button" class="seek scripted" id="seek" aria-keyshortcuts="/ Control+K" aria-label="Search the documentation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 3.500a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM15.700 15.700L21 21"/></svg><span>Search</span><kbd>/</kbd></button>
+  <nav aria-label="Main"><i aria-hidden="true"></i><a href="../docs/" aria-current="true">Docs</a><a class="aside" href="../docs/cookbook">Cookbook</a><a class="aside" href="../docs/functions">Functions</a><a class="aside" href="../docs/errors">Error codes</a><a class="button" href="https://github.com/doom-lang/doom" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.530 15.590c.4.070.55-.170.55-.380l-.010-1.490c-2.010.370-2.530-.490-2.690-.940-.090-.230-.480-.940-.820-1.130-.280-.150-.680-.520-.010-.530.630-.010 1.080.580 1.230.820.720 1.210 1.870.870 2.330.660.070-.520.280-.870.510-1.070-1.780-.2-3.640-.890-3.640-3.950 0-.870.310-1.590.820-2.150-.080-.2-.360-1.020.080-2.120 0 0 .670-.210 2.200.820a7.420 7.420 0 0 1 4 0c1.530-1.040 2.200-.820 2.200-.820.440 1.100.160 1.920.080 2.120.510.560.820 1.270.820 2.150 0 3.070-1.870 3.750-3.650 3.950.290.250.540.730.540 1.480l-.010 2.200c0 .210.150.460.550.380A8 8 0 0 0 8 0"/></svg><span>GitHub</span></a></nav>
+  <span class="read" aria-hidden="true"></span>
+</header>
+
+<div class="shelf">
+  <nav class="contents" aria-label="Documentation"><details class="fold"><summary>All pages</summary><p id="menu-start">Start</p><ul aria-labelledby="menu-start"><li><a href="beginners-guide">Beginner's guide</a></li><li><a href="getting-started">Getting started</a></li></ul><p id="menu-learn">Learn</p><ul aria-labelledby="menu-learn"><li><a href="short">On one page</a></li><li><a href="language">The language</a></li><li><a href="contracts" aria-current=page>Contracts</a></li><li><a href="cookbook">Cookbook</a></li></ul><p id="menu-make">Make</p><ul aria-labelledby="menu-make"><li><a href="web">Web programs</a></li><li><a href="ui">Pages with ui</a></li><li><a href="database">Databases</a></li><li><a href="accounts">Accounts and e-mail</a></li><li><a href="api">APIs and agents</a></li><li><a href="ai">Asking AI models</a></li></ul><p id="menu-work">Work</p><ul aria-labelledby="menu-work"><li><a href="tools">Tools</a></li><li><a href="editors">Editors</a></li><li><a href="agents">Coding agents</a></li><li><a href="packages">Packages and deployment</a></li><li><a href="running">Running a program for others</a></li></ul><p id="menu-look-up">Look up</p><ul aria-labelledby="menu-look-up"><li><a href="functions">Built-in functions</a></li><li><a href="errors">Error codes</a></li><li><a href="spec">Specification</a></li><li><a href="lexicon">Lexicon</a></li></ul><p id="menu-understand">Understand</p><ul aria-labelledby="menu-understand"><li><a href="questions">Questions</a></li><li><a href="security">Security model</a></li><li><a href="architecture">Architecture</a></li><li><a href="performance">Performance</a></li><li><a href="compare">Comparison</a></li><li><a href="paper">The paper</a></li></ul><p id="menu-project">Project</p><ul aria-labelledby="menu-project"><li><a href="contributing">Contributing</a></li><li><a href="roadmap">Roadmap</a></li><li><a href="changelog">Changelog</a></li></ul></details></nav>
+  <nav class="here" aria-label="On this page"><details class="fold"><summary>On this page</summary><ul><li><a href="#what-doom-prove-answers">What doom prove answers</a></li><li><a href="#is-it-worth-a-contract-or-a-test">Is it worth a contract, or a test?</a></li><li><a href="#the-right-one-in-four-steps">The right one in four steps</a></li><li><a href="#ten-patterns">Ten patterns</a><ul><li><a href="#1-money">1. Money</a></li><li><a href="#2-limits">2. Limits</a></li><li><a href="#3-positions">3. Positions</a></li><li><a href="#4-a-sorted-list">4. A sorted list</a></li><li><a href="#5-a-change-of-state">5. A change of state</a></li><li><a href="#6-nothing-gets-lost-in-a-transfer">6. Nothing gets lost in a transfer</a></li><li><a href="#7-a-parser-that-never-fails">7. A parser that never fails</a></li><li><a href="#8-an-invariant-for-a-sum">8. An invariant for a sum</a></li><li><a href="#9-a-counter-that-ends">9. A counter that ends</a></li><li><a href="#10-a-struct-that-keeps-its-promise">10. A struct that keeps its promise</a></li></ul></li><li><a href="#what-the-prover-knows">What the prover knows</a></li><li><a href="#for-coding-agents">For coding agents</a></li><li><a href="#contracts-are-tests-too">Contracts are tests too</a></li><li><a href="#what-this-is-and-what-it-is-not">What this is, and what it is not</a></li></ul></details></nav>
+  <main id="text">
+<header class="title"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Docs</a></li><li><a href="./#learn">Learn</a></li><li aria-current="page">Contracts</li></ol></nav><h1>Contracts</h1><div class="frieze" data-runes="Promises that the machine checks, and proofs" aria-hidden="true"></div></header>
+<div class="prose">
+<p>After this page you can write down what must never go wrong, and let Doom look for the case in which it does. A contract says what a function needs
+and what it promises. The machine that runs the program checks both for every call. The compiler tells you beforehand which ones cannot fail, and
+<code>doom prove</code> says why the others could.</p>
+<div class="code"><pre tabindex="0"><code>module bank
+
+fn withdraw(balance: Int, amount: Int) -&gt; Int
+    requires amount &gt; 0
+    requires amount &lt;= balance
+    ensures result == balance - amount &amp;&amp; result &gt;= 0
+{
+    return balance - amount
+}
+
+fn main() {
+    let balance = 5000
+    let amount = int(input(&quot;amount&quot;))
+    if amount &gt; 0 &amp;&amp; amount &lt;= balance { balance = withdraw(balance, amount) }
+    print(balance)
+}
+</code></pre></div>
+<p>There are six places for a condition:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 1"><table class="wide">
+<thead>
+<tr>
+<th>Write</th>
+<th>Where</th>
+<th>Means</th>
+<th>If not</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>requires amount &gt; 0</code></td>
+<td>below <code>fn</code></td>
+<td>it holds when the function is called</td>
+<td><a class="rule" href="errors#r042">R042</a>, and the function does not begin</td>
+</tr>
+<tr>
+<td><code>ensures result &gt;= 0</code></td>
+<td>below <code>fn</code></td>
+<td>it holds when the function returns <code>result</code></td>
+<td><a class="rule" href="errors#r043">R043</a>, and nobody gets the result</td>
+</tr>
+<tr>
+<td><code>invariant sum &gt;= 0</code></td>
+<td>below <code>while</code> or <code>for</code></td>
+<td>it holds before the first round and after each one</td>
+<td><a class="rule" href="errors#r043">R043</a></td>
+</tr>
+<tr>
+<td><code>decreases high - low</code></td>
+<td>below <code>while</code></td>
+<td>this number is never negative and gets smaller, so the loop ends</td>
+<td><a class="rule" href="errors#r043">R043</a></td>
+</tr>
+<tr>
+<td><code>check sum &gt;= 0</code></td>
+<td>a statement</td>
+<td>it holds here</td>
+<td><a class="rule" href="errors#r043">R043</a></td>
+</tr>
+<tr>
+<td><code>keeps from &lt;= to</code></td>
+<td>below <code>struct</code></td>
+<td>it holds for every value of the struct</td>
+<td><a class="rule" href="errors#r043">R043</a>, or see below for JSON</td>
+</tr>
+</tbody>
+</table></div>
+<p>A parameter in an <code>ensures</code> means the value that the caller gave, also if the function changed the variable since. In an <code>invariant</code> of
+a <code>for</code>, <code>done</code> is the number of rounds that are over. <code>continue</code> ends a round, so the loop looks at its <code>invariant</code>; <code>break</code> and
+<code>return</code> leave without looking. On a web server only the request is stopped, and what it did to the database is
+undone. The words mean something only in their places, so a variable can still be called <code>check</code> or <code>done</code>.</p>
+<p><strong>What a condition can say.</strong> Everything that only looks: comparisons and calculations, <code>len</code> and the other functions on values, struct
+fields, <code>match</code>, your own functions if they do nothing else, and two questions about lists, which work in ordinary code as well:</p>
+<div class="code"><pre tabindex="0"><code>all x in items: x.cents &gt; 0
+any u in users: u.name == name &amp;&amp; u.admin
+</code></pre></div>
+<p><code>all</code> is true and <code>any</code> is false for an empty list. Both end at the first item that decides, and take as much time as a loop. The
+condition goes on as far as it can, so write brackets around the whole if something comes after it.</p>
+<p>A condition that prints, reads an input or asks the database does not compile (<a class="rule" href="errors#b044">B044</a>), and neither does one about a secret (<a class="rule" href="errors#b036">B036</a>), because
+stopping or going on would tell something about it. And a contract makes nothing trusted: text from a visitor that passed a <code>requires</code>
+is still text from a visitor.</p>
+<p><strong>What <code>keeps</code> covers.</strong> The machine checks it wherever a value is made: by a literal, by <code>with</code>, by <code>json.parse</code>, <code>json.read</code> and
+<code>db.query</code>, and in the JSON that a <a href="api">route or a tool</a> takes. JSON that breaks a promise ends like JSON of the wrong form: <code>json.read</code> gives <code>none</code>,
+<code>json.parse</code> stops with <a class="rule" href="errors#r040">R040</a>, and a route answers with 400. A row
+of the database that breaks one stops with <a class="rule" href="errors#r043">R043</a>. So whoever has a value of the struct can rely on it. A calculation in the condition that is
+too large stops the program with <a class="rule" href="errors#r001">R001</a>, also in <code>json.read</code>: limit the numbers first, as in
+<code>a &gt;= 0 &amp;&amp; a &lt;= 1000 &amp;&amp; b &gt;= 0 &amp;&amp; b &lt;= 1000 &amp;&amp; a * b &lt;= 5000</code>, and it never gets that far.</p>
+<h2 id="what-doom-prove-answers"><a class="anchor" href="#what-doom-prove-answers">What <code>doom prove</code> answers</a></h2>
+<p>It goes through every condition, and also through every calculation, division and index:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 2"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>proved</code></td>
+<td>it holds whenever the program gets there</td>
+</tr>
+<tr>
+<td><code>checked</code></td>
+<td>nobody could show it. The machine will see</td>
+</tr>
+<tr>
+<td><code>fails</code></td>
+<td>it goes wrong whenever the program gets there. For a contract this is a build error (<a class="rule" href="errors#b043">B043</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>A contract that calls functions of yours is only <code>proved</code> if they cannot stop the program either, whatever they are given there.</p>
+<p>Below a line that is only <code>checked</code> it says more:</p>
+<div class="code"><pre tabindex="0"><code>module menu
+
+fn item(names: List[Str], at: Int) -&gt; Str
+    requires at &lt; len(names)
+{
+    return names[at]
+}
+</code></pre></div>
+<div class="code"><pre tabindex="0"><code>$ doom prove menu.doom
+menu.doom:6: checked  index     names[at]
+    there is nothing at this position with names = [], at = -1
+    write below line 3:
+        requires at &gt;= 0
+</code></pre></div>
+<ul>
+<li><strong>Values</strong> that it shows were tried: with them the program really is stopped there. They are the simplest that were found. Only functions
+  that work with values alone are tried, so none that asks a database, a file or an input.</li>
+<li><strong>A line to write</strong> is enough: with it, the place is proved, or the call that is named. It is still a suggestion. Here it is what you
+  mean. Elsewhere the code has to change, and not the contract.</li>
+<li><strong>Without values</strong> it names what it knows too little about.</li>
+</ul>
+<p><code>--json</code> has the same in <code>why</code>, <code>example</code> and <code>suggest</code>. <code>--fail-on-checked</code> ends with exit code 1 if anything is only <code>checked</code>, for a
+pipeline. <code>doom check</code> and <code>doom build</code> count the contracts only, and not the calculations and positions. The verdict in
+the artifact lists them, so a reviewer sees it without the source.</p>
+<h2 id="is-it-worth-a-contract-or-a-test"><a class="anchor" href="#is-it-worth-a-contract-or-a-test">Is it worth a contract, or a test?</a></h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 3"><table>
+<thead>
+<tr>
+<th>Write</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a contract</td>
+<td>it must hold for <strong>all</strong> values: limits, positions, amounts, what must not get lost, what a caller has to see to</td>
+</tr>
+<tr>
+<td>a test</td>
+<td>it is an <strong>example</strong>: <code>read("14:30") == 870</code>, the look of a page, what a route answers</td>
+</tr>
+<tr>
+<td>neither</td>
+<td>the type says it already, or the condition would only repeat the code</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>ensures result == a + b</code> above <code>return a + b</code> can only be wrong together with the code. A good promise is something that you would tell a
+colleague without reading the code to them: <em>nothing gets lost</em>, <em>the result is one of the items</em>, <em>it never goes below zero</em>.</p>
+<h2 id="the-right-one-in-four-steps"><a class="anchor" href="#the-right-one-in-four-steps">The right one in four steps</a></h2>
+<ol>
+<li><strong>Say it in a sentence</strong>, as for a colleague. "After a transfer both accounts together hold what they held before."</li>
+<li><strong>Give it to the one who can keep it.</strong> What only the caller can know is <code>requires</code>. What the function does is <code>ensures</code>. What is true
+   of the data wherever it goes is <code>keeps</code>. What makes a loop right is <code>invariant</code>.</li>
+<li><strong>Run <code>doom prove</code>.</strong> If it shows values, look at them first: they are a mistake in the code or a gap in the contract. If it shows a line, ask
+   whether the line is true, and only then write it.</li>
+<li><strong>Break the code on purpose</strong>, once. Take away the minus or change <code>&lt;</code> to <code>&lt;=</code>. If nothing complains, the contract says too little.</li>
+</ol>
+<h2 id="ten-patterns"><a class="anchor" href="#ten-patterns">Ten patterns</a></h2>
+<p>Each has a first try, the answer to it, and what is right. <code>main</code> and the lines of the answer that are beside the point are left out.</p>
+<h3 id="1-money"><a class="anchor" href="#1-money">1. Money</a></h3>
+<div class="code"><pre tabindex="0"><code>module money
+
+fn tax(net: Int, percent: Int) -&gt; Int
+    ensures result &gt;= 0
+{
+    return (net * percent + 50) / 100
+}
+</code></pre></div>
+<div class="code"><pre tabindex="0"><code>$ doom prove money.doom
+money.doom:4: checked  ensures   result &gt;= 0
+    this does not hold with net = -1, percent = 68
+    write below line 3:
+        requires net &gt;= 0 &amp;&amp; percent &gt;= 0
+money.doom:6: checked  overflow  net * percent
+    the result is too large or too small with net = 9223372036854775767, percent = 2
+    write below line 3:
+        requires net &gt;= 0 &amp;&amp; net &lt;= 1000000000 &amp;&amp; percent &gt;= 0 &amp;&amp; percent &lt;= 1000000000
+money.doom:6: checked  overflow  net * percent + 50
+    the result is too large or too small with net = 9223372036854775766, percent = 1
+    write below line 3:
+        requires net &lt;= 1000000000 &amp;&amp; percent &gt;= 0 &amp;&amp; percent &lt;= 1000000000
+</code></pre></div>
+<p>Nobody said how large an amount can be. Say it with numbers that you mean, and the calculation is safe too:</p>
+<div class="code"><pre tabindex="0"><code>module money
+
+fn tax(net: Int, percent: Int) -&gt; Int
+    requires net &gt;= 0 &amp;&amp; net &lt;= 1000000000000
+    requires percent &gt;= 0 &amp;&amp; percent &lt;= 100
+    ensures result &gt;= 0 &amp;&amp; result &lt;= net
+{
+    return (net * percent + 50) / 100
+}
+</code></pre></div>
+<h3 id="2-limits"><a class="anchor" href="#2-limits">2. Limits</a></h3>
+<div class="code"><pre tabindex="0"><code>module pages
+
+fn size(asked: Int) -&gt; Int
+    ensures result &gt;= 1 &amp;&amp; result &lt;= 100
+{
+    if asked &gt; 100 { return 100 }
+    return asked
+}
+</code></pre></div>
+<div class="code"><pre tabindex="0"><code>$ doom prove pages.doom
+pages.doom:4: checked  ensures   result &gt;= 1 &amp;&amp; result &lt;= 100
+    this does not hold with asked = 0
+</code></pre></div>
+<p>The promise is right and the code is wrong. Someone will ask for page size 0:</p>
+<div class="code"><pre tabindex="0"><code>module pages
+
+fn size(asked: Int) -&gt; Int
+    ensures result &gt;= 1 &amp;&amp; result &lt;= 100
+{
+    if asked &gt; 100 { return 100 }
+    if asked &lt; 1 { return 1 }
+    return asked
+}
+</code></pre></div>
+<h3 id="3-positions"><a class="anchor" href="#3-positions">3. Positions</a></h3>
+<p>This is <code>names[at]</code> from above. A position needs both ends, <code>requires at &gt;= 0 &amp;&amp; at &lt; len(names)</code>. In
+<code>for i in list.range(0, len(names))</code> you need nothing: the prover knows that each <code>i</code> is a position.</p>
+<h3 id="4-a-sorted-list"><a class="anchor" href="#4-a-sorted-list">4. A sorted list</a></h3>
+<div class="code"><pre tabindex="0"><code>module search
+
+fn place(l: List[Int], x: Int) -&gt; Int
+    requires all i in list.range(1, len(l)): l[i - 1] &lt;= l[i]
+    ensures result &gt;= 0 &amp;&amp; result &lt;= len(l)
+{
+    let low = 0
+    let high = len(l)
+    while low &lt;= high {
+        let mid = (low + high) / 2
+        if l[mid] &lt; x { low = mid + 1 } else { high = mid }
+    }
+    return low
+}
+</code></pre></div>
+<div class="code"><pre tabindex="0"><code>$ doom prove search.doom
+search.doom:11: checked  index     l[mid]
+    there is nothing at this position with l = [], x = 0
+    write around line 11:
+        if mid &lt; len(l) { ... }
+</code></pre></div>
+<p>With <code>&lt;=</code> the loop looks at one position too many, here in an empty list. The right loop also says why it ends:</p>
+<div class="code"><pre tabindex="0"><code>module search
+
+fn place(l: List[Int], x: Int) -&gt; Int
+    requires all i in list.range(1, len(l)): l[i - 1] &lt;= l[i]
+    ensures result &gt;= 0 &amp;&amp; result &lt;= len(l)
+{
+    let low = 0
+    let high = len(l)
+    while low &lt; high
+        decreases high - low
+    {
+        let mid = (low + high) / 2
+        if l[mid] &lt; x { low = mid + 1 } else { high = mid }
+    }
+    return low
+}
+</code></pre></div>
+<p>The <code>requires</code> puts "sorted" into words that a caller can check. The prover finds simple invariants, such as <code>high &lt;= len(l)</code>, by itself.</p>
+<h3 id="5-a-change-of-state"><a class="anchor" href="#5-a-change-of-state">5. A change of state</a></h3>
+<div class="code"><pre tabindex="0"><code>module desk
+
+struct Ticket { title: Str, open: Bool, notes: List[Str] }
+
+fn close(t: Ticket) -&gt; Ticket
+    requires t.open
+    ensures result == t with { open: false }
+{
+    return Ticket { title: t.title, open: false, notes: [] }
+}
+</code></pre></div>
+<div class="code"><pre tabindex="0"><code>$ doom prove desk.doom
+desk.doom:7: checked  ensures   result == t with { open: false }
+    this does not hold with t = { &quot;title&quot;: &quot;&quot;, &quot;open&quot;: true, &quot;notes&quot;: [&quot;&quot;] }
+</code></pre></div>
+<p>All notes are lost. <code>result == t with { open: false }</code> says "and nothing else changes" in one line, and the right body is
+<code>return t with { open: false }</code>.</p>
+<h3 id="6-nothing-gets-lost-in-a-transfer"><a class="anchor" href="#6-nothing-gets-lost-in-a-transfer">6. Nothing gets lost in a transfer</a></h3>
+<div class="code"><pre tabindex="0"><code>module bank
+
+struct Both { from: Int, to: Int }
+
+fn move(b: Both, cents: Int) -&gt; Both
+    requires cents &gt; 0 &amp;&amp; cents &lt;= b.from &amp;&amp; b.from &lt;= 1000000000 &amp;&amp; b.to &lt;= 1000000000
+    ensures result.to == b.to + cents
+{
+    return b with { to: b.to + cents }
+}
+</code></pre></div>
+<div class="code"><pre tabindex="0"><code>$ doom prove bank.doom
+bank.doom:7: proved   ensures   result.to == b.to + cents
+bank.doom:9: proved   overflow  b.to + cents
+</code></pre></div>
+<p>Everything is proved, and the bank is broke: the money was never taken from anybody. The contract said too little, which only step 4
+shows. Add the sentence from step 1, <code>ensures result.from + result.to == b.from + b.to</code>, and this body no longer compiles (<a class="rule" href="errors#b043">B043</a>). The right one:</p>
+<div class="code"><pre tabindex="0"><code>module bank
+
+struct Both { from: Int, to: Int }
+    keeps from &gt;= 0 &amp;&amp; from &lt;= 2000000000
+    keeps to &gt;= 0 &amp;&amp; to &lt;= 2000000000
+
+fn move(b: Both, cents: Int) -&gt; Both
+    requires cents &gt; 0 &amp;&amp; cents &lt;= b.from &amp;&amp; b.to + cents &lt;= 2000000000
+    ensures result.to == b.to + cents
+    ensures result.from + result.to == b.from + b.to
+{
+    return Both { from: b.from - cents, to: b.to + cents }
+}
+</code></pre></div>
+<h3 id="7-a-parser-that-never-fails"><a class="anchor" href="#7-a-parser-that-never-fails">7. A parser that never fails</a></h3>
+<div class="code"><pre tabindex="0"><code>module clock
+
+// &quot;14:30&quot; as the minutes since midnight.
+fn read(s: Str) -&gt; Option[Int]
+    ensures match result { some(n) =&gt; n &gt;= 0 &amp;&amp; n &lt; 1440, none =&gt; true }
+{
+    let parts = text.split(s, &quot;:&quot;)
+    let hours = parts[0]
+    let minutes = parts[1]
+    let hour = match text.decimal(hours, 0) { some(n) =&gt; n, none =&gt; -1 }
+    let minute = match text.decimal(minutes, 0) { some(n) =&gt; n, none =&gt; -1 }
+    return some(hour * 60 + minute)
+}
+</code></pre></div>
+<div class="code"><pre tabindex="0"><code>$ doom prove clock.doom
+clock.doom:5: checked  ensures   match result { some(n) =&gt; n &gt;= 0 &amp;&amp; n &lt; 1440, none =&gt; true }
+    too little is known about 'hour' and 'minute'
+clock.doom:9: checked  index     parts[1]
+    there is nothing at this position with s = &quot;&quot;
+    write around line 9:
+        if len(parts) &gt; 1 { ... }
+</code></pre></div>
+<p>A visitor types anything, also nothing. The answer for that is <code>none</code>, and never a stop:</p>
+<div class="code"><pre tabindex="0"><code>module clock
+
+// &quot;14:30&quot; as the minutes since midnight.
+fn read(s: Str) -&gt; Option[Int]
+    ensures match result { some(n) =&gt; n &gt;= 0 &amp;&amp; n &lt; 1440, none =&gt; true }
+{
+    let parts = text.split(s, &quot;:&quot;)
+    if len(parts) != 2 { return none }
+    let hours = parts[0]
+    let minutes = parts[1]
+    let hour = match text.decimal(hours, 0) { some(n) =&gt; n, none =&gt; -1 }
+    let minute = match text.decimal(minutes, 0) { some(n) =&gt; n, none =&gt; -1 }
+    if hour &lt; 0 || hour &gt; 23 || minute &lt; 0 || minute &gt; 59 { return none }
+    return some(hour * 60 + minute)
+}
+</code></pre></div>
+<p>Now <code>doom prove</code> finds nothing left to check. That is worth more than any list of bad inputs in a test.</p>
+<h3 id="8-an-invariant-for-a-sum"><a class="anchor" href="#8-an-invariant-for-a-sum">8. An invariant for a sum</a></h3>
+<div class="code"><pre tabindex="0"><code>module sums
+
+fn times(price: Int, n: Int) -&gt; Int
+    requires price &gt;= 0 &amp;&amp; price &lt;= 1000 &amp;&amp; n &gt;= 0 &amp;&amp; n &lt;= 1000
+    ensures result == n * price
+{
+    let sum = 0
+    let i = 0
+    while i &lt; n {
+        sum = sum + price
+        i = i + 1
+    }
+    return sum
+}
+</code></pre></div>
+<div class="code"><pre tabindex="0"><code>$ doom prove sums.doom
+sums.doom:5: checked  ensures   result == n * price
+    too little is known about 'sum' (the loop in line 9 changes it)
+    write below line 9:
+        invariant sum == i * price
+</code></pre></div>
+<p>A loop forgets what it changes. Tell it what is true <em>so far</em>: take the promise, and write <code>i</code> for <code>n</code>.</p>
+<div class="code"><pre tabindex="0"><code>module sums
+
+fn times(price: Int, n: Int) -&gt; Int
+    requires price &gt;= 0 &amp;&amp; price &lt;= 1000 &amp;&amp; n &gt;= 0 &amp;&amp; n &lt;= 1000
+    ensures result == n * price
+{
+    let sum = 0
+    let i = 0
+    while i &lt; n
+        invariant sum == i * price
+    {
+        sum = sum + price
+        i = i + 1
+    }
+    return sum
+}
+</code></pre></div>
+<p>For a <code>for</code>, <code>done</code> is the <code>i</code>: <code>invariant all y in list.slice(l, 0, done): y &lt;= top</code> for a largest item, <code>invariant sum &lt;= done * 100</code> for a
+sum of small numbers.</p>
+<h3 id="9-a-counter-that-ends"><a class="anchor" href="#9-a-counter-that-ends">9. A counter that ends</a></h3>
+<div class="code"><pre tabindex="0"><code>module packs
+
+fn boxes(items: Int) -&gt; Int
+    requires items &gt;= 0
+{
+    let left = items
+    let n = 0
+    while left != 0
+        decreases left
+    {
+        left = left - 6
+        n = n + 1
+    }
+    return n
+}
+</code></pre></div>
+<div class="code"><pre tabindex="0"><code>$ doom prove packs.doom
+packs.doom:9: checked  decreases  left
+    this does not get smaller with items = 7
+</code></pre></div>
+<p>Seven items need two boxes, and <code>1 - 6</code> is not 0. Without <code>decreases</code> this loop runs until its fuel is gone. With <code>left &gt; 0</code> it is proved to end.</p>
+<h3 id="10-a-struct-that-keeps-its-promise"><a class="anchor" href="#10-a-struct-that-keeps-its-promise">10. A struct that keeps its promise</a></h3>
+<div class="code"><pre tabindex="0"><code>module travel
+
+struct Stay { from: Int, to: Int }
+
+fn nights(s: Stay) -&gt; Int
+    ensures result &gt;= 0
+{
+    return s.to - s.from
+}
+</code></pre></div>
+<div class="code"><pre tabindex="0"><code>$ doom prove travel.doom
+travel.doom:6: checked  ensures   result &gt;= 0
+    this does not hold with s = { &quot;from&quot;: 1, &quot;to&quot;: 0 }
+    write below line 3:
+        keeps to - from &gt;= 0
+travel.doom:8: checked  overflow  s.to - s.from
+    the result is too large or too small with s = { &quot;from&quot;: 1, &quot;to&quot;: -9223372036854775808 }
+    write below line 5:
+        requires s.from &gt;= 0 &amp;&amp; s.to &gt;= 0
+</code></pre></div>
+<p>Every function that takes a <code>Stay</code> would need the same <code>requires</code>. Say it once, where the data is described:</p>
+<div class="code"><pre tabindex="0"><code>module travel
+
+struct Stay { from: Int, to: Int }
+    keeps from &gt;= 0 &amp;&amp; from &lt;= to
+
+fn nights(s: Stay) -&gt; Int
+    ensures result &gt;= 0
+{
+    return s.to - s.from
+}
+</code></pre></div>
+<p>Now a <code>Stay</code> that ends before it begins cannot be made, and one in the JSON of a visitor is refused before your code sees it.</p>
+<h2 id="what-the-prover-knows"><a class="anchor" href="#what-the-prover-knows">What the prover knows</a></h2>
+<p><strong>It follows</strong> sums, comparisons, products of numbers with limits, division, <code>%</code>, conditions, <code>match</code>, fields, lengths through <code>push</code> and
+slices, the contracts of functions that are called, and <code>all</code> and <code>any</code> for lists that are made with <code>push</code>, <code>list.slice</code>, <code>list.reverse</code>,
+<code>list.sort</code> and <code>list.range</code>. In a loop it finds out how far one round moves each number.</p>
+<p><strong>It does not follow</strong> what a text says, apart from comparing it with texts in the source. It knows that sorted neighbours are in order, and
+not what follows for the first and the last item. It does not know what stands in a map, or what a function without an <code>ensures</code> gives back
+unless it is one line. All this stays <code>checked</code>. An <code>ensures</code> on a small helper often gives the missing step.</p>
+<p><strong>It costs</strong> little. Every condition is checked while the program runs, proved or not, so it takes time and fuel like the same <code>if</code>. One
+about all items goes through all of them, so an <code>invariant</code> with <code>all</code> makes the loop take the square of the length of its list.</p>
+<h2 id="for-coding-agents"><a class="anchor" href="#for-coding-agents">For coding agents</a></h2>
+<ol>
+<li>Write the contract before the body, from the task and not from the code.</li>
+<li>Run <code>doom prove --json</code>. For each entry with <code>"found": "checked"</code>, read <code>why</code>, then <code>example</code>.</li>
+<li>If the example is a value that can really come, change the code. If it cannot, write down who makes sure of that: a <code>requires</code>, or a <code>keeps</code>.</li>
+<li>Use <code>suggest</code> if it is true. It is enough for the proof, and says nothing about what the program is for.</li>
+<li><strong>Never weaken a contract to get rid of a finding.</strong> Do not delete an <code>ensures</code>, do not add a <code>requires</code> that the task does not state,
+   and do not write one that nobody can meet. A <code>checked</code> that is honest is a good answer, because the machine still looks.</li>
+<li>When it is in doubt what is <em>promised</em>, ask a person. Which amounts are allowed is a decision, and not a detail.</li>
+<li>Finish with <code>doom test</code>, which tries every contract with values of its own, and say in the report what is still <code>checked</code> and why.</li>
+</ol>
+<h2 id="contracts-are-tests-too"><a class="anchor" href="#contracts-are-tests-too">Contracts are tests too</a></h2>
+<p><code>doom test</code> calls every function that has a contract with values that it makes, without a test for it:</p>
+<div class="code"><pre tabindex="0"><code>FAILED  shop.item
+shop.doom:3: it was stopped: DOOMED[R002]: index out of bounds
+    with names = [], at = -1
+    found in run 1; repeat it with --seed 1
+</code></pre></div>
+<p>What counts as a mistake is every stop after the <code>requires</code> held: a promise that was not kept (<a class="rule" href="errors#r043">R043</a>), a call inside that breaks another
+contract (<a class="rule" href="errors#r042">R042</a>), a sum that is too large, a loop that a large number keeps busy for too long. Values that the <code>requires</code> does not allow are no
+mistake, and others are tried.</p>
+<ul>
+<li>It happens in every <code>doom test</code>, for the modules that your tests import. Functions that kept their contracts share one line, such as
+  <code>ok      contracts of 12 functions  (1200 runs)</code>.</li>
+<li>Only functions that do nothing but look at values are tried, with parameters of Int, Bool, Str, and lists, options and structs of
+  these. Functions that use a database or a file need a test of their own.</li>
+<li><code>untried</code> means that no value was allowed, for instance because only one number in a billion is. Write a test with the right value.</li>
+<li><code>--runs 5000</code> tries harder. The values do not have to prove anything: <code>doom prove</code> does that, and this finds what it leaves open.</li>
+</ul>
+<p>A test with parameters can have a <code>requires</code> as well. It says for which values the test is meant:</p>
+<div class="code"><pre tabindex="0"><code>fn test_half_is_smaller(n: Int) -&gt; Bool
+    requires n &gt; 0
+{
+    return n / 2 &lt; n
+}
+</code></pre></div>
+<h2 id="what-this-is-and-what-it-is-not"><a class="anchor" href="#what-this-is-and-what-it-is-not">What this is, and what it is not</a></h2>
+<p>Every contract is checked while the program runs, proved or not. A proof takes no check away, so a mistake in the prover could
+make you too confident, and could not make the program less safe.</p>
+<p>Doom is not a verified compiler. The proofs are about your program, and take the compiler, the machine that runs it and the computer
+for granted. They are tested, with millions of random programs that run beside the proofs, and are not themselves proved. A contract is also only
+as good as what it says.</p>
+<p>The exact rules are in <a href="spec">SPEC.md</a>, sections <a href="spec#69-contracts">6.9</a> and <a href="spec#28-what-is-proved">2.8</a>. <a href="https://github.com/doom-lang/doom/blob/main/examples/bank.doom"><code>examples/bank.doom</code></a> has a transfer between two
+accounts that is proved to lose nothing. The idea of invariants and measures beside the code, and of a prover that says what is missing,
+is an old one. <a href="https://dafny.org">Dafny</a> and <a href="https://github.com/anthropics/rattle">Rattle</a> take it much further, down to a full proof.</p>
+</div>
+<aside class="after" aria-label="About this page"><div><p>Goes with this</p><ul><li><a href="language">The language</a></li><li><a href="tools">Tools</a></li><li><a href="errors">Error codes</a></li></ul></div><a class="edit" href="https://github.com/doom-lang/doom/edit/main/docs/contracts.md"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16 4.500 19.500 8 8.500 19zM13.500 7l3.500 3.500"/></svg>Edit this page</a></aside><nav class="way" aria-label="Before and after this page"><a class="back" href="language"><span>Before this</span><b>The language</b></a><a class="on" href="cookbook"><span>Read on</span><b>Cookbook</b></a></nav>
+  </main>
+</div>
+<footer class="end">
+  <nav class="follow" aria-label="Follow Doom"><a href="https://github.com/doom-lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21v-3.500c-4 1-5-2-6-2.500M15 21v-4c0-1-.3-1.800-1-2.300 3.500-.4 6-1.800 6-6.200 0-1.300-.5-2.500-1.300-3.400.2-.6.2-1.700-.2-2.600-1.200 0-2.600.8-3.400 1.400a11 11 0 0 0-6.200 0C8 3.300 6.700 2.500 5.500 2.500c-.4.9-.4 2-.2 2.600A5 5 0 0 0 4 8.500c0 4.400 2.500 5.800 6 6.200-.7.500-1 1.300-1 2.300"/></svg><b>GitHub</b> <span>doom-lang</span></a><a href="https://www.youtube.com/@Doom-lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 5h19v14h-19zM10 9l5.500 3-5.500 3z"/></svg><b>YouTube</b> <span>@Doom-lang</span></a><a href="https://x.com/doom_lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 3.500h4l13 17h-4zM20 3.500l-7 7.500M4 20.500l7-7.500"/></svg><b>X</b> <span>@doom_lang</span></a><a href="https://www.instagram.com/doom.lang/" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 3.500h17v17h-17zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM17 7h.01"/></svg><b>Instagram</b> <span>@doom.lang</span></a></nav>
+  <p>Doom 0.2 is an early preview and has not been audited. Open source under the <a href="https://github.com/doom-lang/doom/blob/main/LICENSE">Apache License 2.0</a>. Made by <a href="https://github.com/AnahatM">Anahat Mudgal</a>. Found a hole? <a href="https://github.com/doom-lang/doom/security/advisories/new">Report it in private</a>.</p>
+  <p>The name is the old word for a judgment. This project is not affiliated with, sponsored by or endorsed by id Software, ZeniMax Media or Microsoft. DOOM is a registered trademark of its owner for video games.</p>
+</footer>
+</body>
+</html>

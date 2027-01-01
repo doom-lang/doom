@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doom packages: dependencies, signing, deployment</title>
+<meta name="description" content="Split a program into modules, add dependencies that start without any permission, approve the rules, sign the result and deploy it on a server.">
+<link rel="canonical" href="https://doom-lang.com/docs/packages">
+<meta property="og:url" content="https://doom-lang.com/docs/packages">
+<meta property="og:site_name" content="Doom">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Doom packages: dependencies, signing, deployment">
+<meta property="og:description" content="Split a program into modules, add dependencies that start without any permission, approve the rules, sign the result and deploy it on a server.">
+<meta property="og:image" content="https://doom-lang.com/assets/social-preview.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Insecure code is doomed. Doom, the programming language with built-in security">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#b4ff00">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script type="module" src="../guide.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Doom packages: dependencies, signing, deployment","description":"Split a program into modules, add dependencies that start without any permission, approve the rules, sign the result and deploy it on a server.","url":"https://doom-lang.com/docs/packages","mainEntityOfPage":"https://doom-lang.com/docs/packages","image":"https://doom-lang.com/assets/social-preview.jpg","inLanguage":"en","author":{"@type":"Person","name":"Anahat Mudgal","url":"https://github.com/AnahatM"},"isPartOf":{"@type":"WebSite","@id":"https://doom-lang.com/#site","name":"Doom","url":"https://doom-lang.com/"},"dateModified":"2027-01-01"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Doom","item":"https://doom-lang.com/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://doom-lang.com/docs/"},{"@type":"ListItem","position":3,"name":"Packages and deployment","item":"https://doom-lang.com/docs/packages"}]}]}</script>
+</head>
+<body class="guide">
+<a class="skip" href="#text">Skip to the text</a>
+<header class="bar">
+  <a class="brand" href="../" aria-label="Doom"><svg viewBox="0 0 476 100" width="476" height="100" aria-hidden="true"><g transform="translate(0 0) scale(1.0)"><path d="M4 0L24 14V86L4 100z" fill="#b4ff00"/><path d="M29 17L58 0L100 50L58 100L29 83V62L52 72L72 50L52 28L29 38z" fill="#b4ff00"/><path d="M58 0L100 50H81z" fill="#e6ff94"/><path d="M58 100L100 50H81z" fill="#6fce0e"/></g><g transform="translate(118 30.00) scale(1.0000)" fill="#f4ffe0" fill-rule="evenodd"><path transform="translate(0 0)" d="M50-30L69-17V70H20L0 35L20 0H50zM50 17H31L21 35L31 53H50z"/><path transform="translate(79 0)" d="M0 35L20 0H58L78 35L58 70H20zM21 35L31 53H47L57 35L47 17H31z"/><path transform="translate(166 0)" d="M0 35L20 0H58L78 35L58 70H20zM21 35L31 53H47L57 35L47 17H31z"/><path transform="translate(254 0)" d="M0 0H40L52 13L64 0H88L104 19V70H85V26L78 17H71L61.500 28V70H42.500V28L33 17H19V70H0z"/></g></svg></a>
+  <button type="button" class="seek scripted" id="seek" aria-keyshortcuts="/ Control+K" aria-label="Search the documentation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 3.500a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM15.700 15.700L21 21"/></svg><span>Search</span><kbd>/</kbd></button>
+  <nav aria-label="Main"><i aria-hidden="true"></i><a href="../docs/" aria-current="true">Docs</a><a class="aside" href="../docs/cookbook">Cookbook</a><a class="aside" href="../docs/functions">Functions</a><a class="aside" href="../docs/errors">Error codes</a><a class="button" href="https://github.com/doom-lang/doom" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.530 15.590c.4.070.55-.170.55-.380l-.010-1.490c-2.010.370-2.530-.490-2.690-.940-.090-.230-.480-.940-.820-1.130-.280-.150-.680-.520-.010-.530.630-.010 1.080.580 1.230.820.720 1.210 1.870.870 2.330.660.070-.520.280-.870.510-1.070-1.780-.2-3.640-.890-3.640-3.950 0-.870.310-1.590.820-2.150-.080-.2-.360-1.020.080-2.120 0 0 .670-.210 2.200.820a7.420 7.420 0 0 1 4 0c1.530-1.040 2.200-.820 2.200-.820.440 1.100.160 1.920.080 2.120.510.560.820 1.270.820 2.150 0 3.070-1.870 3.750-3.650 3.950.290.250.540.730.540 1.480l-.010 2.200c0 .210.150.460.550.380A8 8 0 0 0 8 0"/></svg><span>GitHub</span></a></nav>
+  <span class="read" aria-hidden="true"></span>
+</header>
+
+<div class="shelf">
+  <nav class="contents" aria-label="Documentation"><details class="fold"><summary>All pages</summary><p id="menu-start">Start</p><ul aria-labelledby="menu-start"><li><a href="beginners-guide">Beginner's guide</a></li><li><a href="getting-started">Getting started</a></li></ul><p id="menu-learn">Learn</p><ul aria-labelledby="menu-learn"><li><a href="short">On one page</a></li><li><a href="language">The language</a></li><li><a href="contracts">Contracts</a></li><li><a href="cookbook">Cookbook</a></li></ul><p id="menu-make">Make</p><ul aria-labelledby="menu-make"><li><a href="web">Web programs</a></li><li><a href="ui">Pages with ui</a></li><li><a href="database">Databases</a></li><li><a href="accounts">Accounts and e-mail</a></li><li><a href="api">APIs and agents</a></li><li><a href="ai">Asking AI models</a></li></ul><p id="menu-work">Work</p><ul aria-labelledby="menu-work"><li><a href="tools">Tools</a></li><li><a href="editors">Editors</a></li><li><a href="agents">Coding agents</a></li><li><a href="packages" aria-current=page>Packages and deployment</a></li><li><a href="running">Running a program for others</a></li></ul><p id="menu-look-up">Look up</p><ul aria-labelledby="menu-look-up"><li><a href="functions">Built-in functions</a></li><li><a href="errors">Error codes</a></li><li><a href="spec">Specification</a></li><li><a href="lexicon">Lexicon</a></li></ul><p id="menu-understand">Understand</p><ul aria-labelledby="menu-understand"><li><a href="questions">Questions</a></li><li><a href="security">Security model</a></li><li><a href="architecture">Architecture</a></li><li><a href="performance">Performance</a></li><li><a href="compare">Comparison</a></li><li><a href="paper">The paper</a></li></ul><p id="menu-project">Project</p><ul aria-labelledby="menu-project"><li><a href="contributing">Contributing</a></li><li><a href="roadmap">Roadmap</a></li><li><a href="changelog">Changelog</a></li></ul></details></nav>
+  <nav class="here" aria-label="On this page"><details class="fold"><summary>On this page</summary><ul><li><a href="#a-package">A package</a></li><li><a href="#using-a-module-that-somebody-else-wrote">Using a module that somebody else wrote</a></li><li><a href="#approving-the-rules">Approving the rules</a></li><li><a href="#signing">Signing</a></li><li><a href="#deploying-on-a-server">Deploying on a server</a></li></ul></details></nav>
+  <main id="text">
+<header class="title"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Docs</a></li><li><a href="./#work">Work</a></li><li aria-current="page">Packages and deployment</li></ol></nav><h1>Packages, signing and deployment</h1><div class="frieze" data-runes="Modules, dependencies without permissions, signing and servers" aria-hidden="true"></div></header>
+<div class="prose">
+<p>After this page you can split a program into modules, use one that somebody else wrote without trusting it, let a person approve what a program may do, and
+put it on a server that believes nobody.</p>
+<h2 id="a-package"><a class="anchor" href="#a-package">A package</a></h2>
+<p>A program can have several modules, and each one declares its own capabilities. <code>users.doom</code> may use the
+database but cannot send anything over the network itself, even when the module that calls it can:</p>
+<div class="code"><pre tabindex="0"><code>module users
+needs db
+
+pub struct User { id: Id, name: Str }
+
+pub fn find(name: Str) -&gt; List[User] {
+    return db.query[User](&quot;SELECT id, name FROM users WHERE name = '{name}'&quot;)
+}
+</code></pre></div>
+<p><code>main.doom</code> in the same directory writes <code>import users</code> and calls <code>users.find(name)</code>. Names without <code>pub</code> stay
+private to their module.</p>
+<p>When a module gets too long, split it without a change for its users. After <code>pub import shop_prices</code> in <code>shop.doom</code>, everybody who imports <code>shop</code>
+can call <code>shop.price(...)</code>, although the function stands in <code>shop_prices.doom</code>. It keeps the capabilities of its own file. A name that would mean
+two things is an error (<a class="rule" href="errors#b005">B005</a>), and only modules of the same folder can be passed on.</p>
+<p>A <code>Doomfile</code> describes the package. Its <code>[grants]</code> are a ceiling set by whoever deploys it: the build stops if the
+source asks for more, and <code>doom run</code> does not start an artifact that needs more.</p>
+<div class="code"><pre tabindex="0"><code>[package]
+name = &quot;directory&quot;
+version = &quot;0.1.0&quot;
+entry = &quot;src/main.doom&quot;
+
+[grants]
+db = true
+net = [&quot;audit.example.com&quot;]
+
+[grants.module.users]
+db = true
+</code></pre></div>
+<div class="code"><pre tabindex="0"><code>cd examples/package
+doom build
+doom run directory.doomed --input name=alice --audit
+</code></pre></div>
+<h2 id="using-a-module-that-somebody-else-wrote"><a class="anchor" href="#using-a-module-that-somebody-else-wrote">Using a module that somebody else wrote</a></h2>
+<p>There is no registry, and a build fetches nothing. <code>doom add</code> copies the module into <code>vendor/</code>, where you can read it, and pins its
+text in the <code>Doomfile</code>:</p>
+<div class="code"><pre tabindex="0"><code>$ doom add ../downloads/csv
+added vendor/csv  modules: csv
+it asks for: none
+it may use:  none
+To use it, write: import csv
+</code></pre></div>
+<div class="code"><pre tabindex="0"><code>[dependencies.csv]
+path = &quot;vendor/csv&quot;
+
+[dependencies.csv.sha256]
+csv = &quot;28b4790546ac5009bd938b2cdf9af1977dac04239381268eed95fc2ba35fa7a7&quot;
+
+[dependencies.csv.grants]        # what it may do at most
+</code></pre></div>
+<ul>
+<li><strong>What it may do is up to you.</strong> A dependency starts with no permission at all. If it asks for one, write it under its <code>grants</code>, or
+  let <code>doom add --grant</code> do that. It has to fit into the <code>[grants]</code> of the package as well, and <code>doom run</code> checks it again.</li>
+<li><strong>Nobody changes it unnoticed.</strong> If one letter of it is different, nothing builds (<a class="rule" href="errors#b015">B015</a>): not here, not in a test, and not on
+  the server that builds the package again.</li>
+<li><strong>A new version</strong> comes with <code>doom add ../downloads/csv --replace</code>. It keeps the permissions of the old one and gets no more, so
+  an update that suddenly wants the network does not build.</li>
+<li><strong>It cannot reach into your program.</strong> It sees the modules of its own folder and other dependencies, and you see only the module
+  with its name.</li>
+</ul>
+<p>Three libraries come with <code>doom</code> itself. They are copied and pinned in the same way, and nothing is fetched:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Adds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>doom add ui</code></td>
+<td><a href="ui">whole web pages</a>: tables, forms, dialogs, charts</td>
+</tr>
+<tr>
+<td><code>doom add ai --grant</code></td>
+<td><a href="ai">questions to the models of Anthropic</a>, with permission for this one server and key</td>
+</tr>
+<tr>
+<td><code>doom add chat</code></td>
+<td><a href="ai#other-services-and-models-on-your-own-machine">questions to every other model</a>, also on your own machine. It needs no permission</td>
+</tr>
+</tbody>
+</table></div>
+<p>If a module needs another one that is not in its folder, <code>doom add</code> says which, and you add that one first. A name can stand for one
+module only; <code>--as</code> names the module to use if the folder is called differently.
+<a href="https://github.com/doom-lang/doom/blob/main/examples/dependency"><code>examples/dependency</code></a> shows all of this, with a test that tries the module with a hundred lists of awkward
+texts.</p>
+<h2 id="approving-the-rules"><a class="anchor" href="#approving-the-rules">Approving the rules</a></h2>
+<p>If an agent writes the program, it can usually write the <code>Doomfile</code> too. <code>doom approve</code> lets a person sign what the
+<code>Doomfile</code> allows. After that, a build, a test and a run refuse any other rules, as long as they are told whose approval
+counts:</p>
+<div class="code"><pre tabindex="0"><code>doom approve --key me.doomkey                 # shows the rules and writes Doomfile.approval
+doom build --approver me.doomkey.pub          # or set DOOM_APPROVER on the build machine
+</code></pre></div>
+<p>Keep <code>me.doomkey</code> where the agent cannot read it.</p>
+<h2 id="signing"><a class="anchor" href="#signing">Signing</a></h2>
+<p>A signature shows that an artifact came from your build. Create a key pair once, keep <code>release.doomkey</code> secret and off
+the machines that only run programs, and give them <code>release.doomkey.pub</code>:</p>
+<div class="code"><pre tabindex="0"><code>doom keygen release
+doom build app.doom --sign release.doomkey --verdict app.verdict.json
+doom judge app.doomed --trust release.doomkey.pub --policy policy.toml
+doom run app.doomed --trust release.doomkey.pub
+</code></pre></div>
+<p>A <code>Doomfile</code> can require this for every run, with <code>keys = ["release.doomkey.pub"]</code> under <code>[trust]</code>. <code>app.verdict.json</code>
+lists the capabilities and every automatic repair for a pipeline or a reviewer. The signature covers the artifact and
+not that file, so let <code>doom judge</code> decide what may be deployed: <code>policy.toml</code> has a <code>[grants]</code> section like the one above.</p>
+<h2 id="deploying-on-a-server"><a class="anchor" href="#deploying-on-a-server">Deploying on a server</a></h2>
+<p>A server does not have to trust the build it is given. The developer packs source and program into one signed file:</p>
+<div class="code"><pre tabindex="0"><code>doom pack --sign ann.doomkey                             # writes app.doompack
+</code></pre></div>
+<p>The server has a <code>Deployfile</code> with its own rules, for example:</p>
+<div class="code"><pre tabindex="0"><code>[server]
+key = &quot;server.doomkey.pub&quot;
+
+[trust]
+keys = [&quot;ann.doomkey.pub&quot;]
+
+[grants]
+db = true
+&quot;http.serve&quot; = [&quot;8080&quot;]
+
+[limits]
+requests_per_minute = 120
+workers = 4
+
+[site]
+hosts = [&quot;www.example.com&quot;]
+https = true
+proxies = [&quot;127.0.0.1&quot;]
+
+[files]
+root = &quot;site&quot;
+database = &quot;app.db&quot;
+log = &quot;effects.log&quot;
+sessions = &quot;sessions&quot;
+</code></pre></div>
+<div class="code"><pre tabindex="0"><code>doom keygen server                                       # once
+doom deploy app.doompack --key server.doomkey            # builds again, checks, signs, writes app.deployed
+doom run app.deployed
+doom deploy app.doompack --key server.doomkey --check    # after an update of Doom: does it still pass?
+</code></pre></div>
+<p><code>doom deploy</code> refuses a program with a known flaw, with more permissions than the server grants, without the secrets it
+needs, or with a query that does not fit the real tables. It repairs nothing. <code>doom run</code> then accepts only what was deployed
+here, under the rules that are in the <code>Deployfile</code> now, and writes every effect to the log.</p>
+<p><code>sessions</code> keeps people signed in when the server is started again. <code>workers</code> is how many pages it makes at the same time, 1 to 8.
+<a href="web#many-visitors-at-once">Web programs</a> explains both.</p>
+<p>To try it with the examples (PowerShell on Windows, or with <code>cp</code> in place of <code>copy</code>):</p>
+<div class="code"><pre tabindex="0"><code>cd examples/package
+doom keygen ann
+doom pack --sign ann.doomkey -o ../server/directory.doompack
+copy ann.doomkey.pub ../server/
+cd ../server
+doom keygen server
+doom deploy directory.doompack --key server.doomkey
+doom run directory.deployed --input name=alice
+</code></pre></div>
+<p><code>effects.log</code> then shows what the program did. Change a number in the <code>Deployfile</code>, and the program does not start until it is
+deployed again.</p>
+<p>With <code>https = true</code> put a proxy in front that speaks HTTPS and sets <code>X-Forwarded-Proto</code> and <code>X-Forwarded-For</code> itself, and name it in
+<code>proxies</code>. <a href="running">Running a program for others</a> has the files for systemd, a container, Caddy and nginx, and shows how to
+ask whether the server is well, how to read its log and how to stop it.</p>
+</div>
+<aside class="after" aria-label="About this page"><div><p>Goes with this</p><ul><li><a href="tools">Tools</a></li><li><a href="security">Security model</a></li></ul></div><a class="edit" href="https://github.com/doom-lang/doom/edit/main/docs/packages.md"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16 4.500 19.500 8 8.500 19zM13.500 7l3.500 3.500"/></svg>Edit this page</a></aside><nav class="way" aria-label="Before and after this page"><a class="back" href="agents"><span>Before this</span><b>Coding agents</b></a><a class="on" href="running"><span>Read on</span><b>Running a program for others</b></a></nav>
+  </main>
+</div>
+<footer class="end">
+  <nav class="follow" aria-label="Follow Doom"><a href="https://github.com/doom-lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21v-3.500c-4 1-5-2-6-2.500M15 21v-4c0-1-.3-1.800-1-2.300 3.500-.4 6-1.800 6-6.200 0-1.300-.5-2.500-1.300-3.400.2-.6.2-1.700-.2-2.600-1.200 0-2.600.8-3.400 1.400a11 11 0 0 0-6.200 0C8 3.300 6.700 2.500 5.500 2.500c-.4.9-.4 2-.2 2.600A5 5 0 0 0 4 8.500c0 4.400 2.500 5.800 6 6.200-.7.500-1 1.300-1 2.300"/></svg><b>GitHub</b> <span>doom-lang</span></a><a href="https://www.youtube.com/@Doom-lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 5h19v14h-19zM10 9l5.500 3-5.500 3z"/></svg><b>YouTube</b> <span>@Doom-lang</span></a><a href="https://x.com/doom_lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 3.500h4l13 17h-4zM20 3.500l-7 7.500M4 20.500l7-7.500"/></svg><b>X</b> <span>@doom_lang</span></a><a href="https://www.instagram.com/doom.lang/" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 3.500h17v17h-17zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM17 7h.01"/></svg><b>Instagram</b> <span>@doom.lang</span></a></nav>
+  <p>Doom 0.2 is an early preview and has not been audited. Open source under the <a href="https://github.com/doom-lang/doom/blob/main/LICENSE">Apache License 2.0</a>. Made by <a href="https://github.com/AnahatM">Anahat Mudgal</a>. Found a hole? <a href="https://github.com/doom-lang/doom/security/advisories/new">Report it in private</a>.</p>
+  <p>The name is the old word for a judgment. This project is not affiliated with, sponsored by or endorsed by id Software, ZeniMax Media or Microsoft. DOOM is a registered trademark of its owner for video games.</p>
+</footer>
+</body>
+</html>

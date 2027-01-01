@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accounts in Doom: second factor and links by e-mail</title>
+<meta name="description" content="Give a web program accounts with one line: joining by e-mail, codes from an app, lost passwords, a list of sessions, and mail that cannot be abused.">
+<link rel="canonical" href="https://doom-lang.com/docs/accounts">
+<meta property="og:url" content="https://doom-lang.com/docs/accounts">
+<meta property="og:site_name" content="Doom">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Accounts in Doom: second factor and links by e-mail">
+<meta property="og:description" content="Give a web program accounts with one line: joining by e-mail, codes from an app, lost passwords, a list of sessions, and mail that cannot be abused.">
+<meta property="og:image" content="https://doom-lang.com/assets/social-preview.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Insecure code is doomed. Doom, the programming language with built-in security">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#b4ff00">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script type="module" src="../guide.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Accounts in Doom: second factor and links by e-mail","description":"Give a web program accounts with one line: joining by e-mail, codes from an app, lost passwords, a list of sessions, and mail that cannot be abused.","url":"https://doom-lang.com/docs/accounts","mainEntityOfPage":"https://doom-lang.com/docs/accounts","image":"https://doom-lang.com/assets/social-preview.jpg","inLanguage":"en","author":{"@type":"Person","name":"Anahat Mudgal","url":"https://github.com/AnahatM"},"isPartOf":{"@type":"WebSite","@id":"https://doom-lang.com/#site","name":"Doom","url":"https://doom-lang.com/"},"dateModified":"2027-01-01"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Doom","item":"https://doom-lang.com/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://doom-lang.com/docs/"},{"@type":"ListItem","position":3,"name":"Accounts and e-mail","item":"https://doom-lang.com/docs/accounts"}]}]}</script>
+</head>
+<body class="guide">
+<a class="skip" href="#text">Skip to the text</a>
+<header class="bar">
+  <a class="brand" href="../" aria-label="Doom"><svg viewBox="0 0 476 100" width="476" height="100" aria-hidden="true"><g transform="translate(0 0) scale(1.0)"><path d="M4 0L24 14V86L4 100z" fill="#b4ff00"/><path d="M29 17L58 0L100 50L58 100L29 83V62L52 72L72 50L52 28L29 38z" fill="#b4ff00"/><path d="M58 0L100 50H81z" fill="#e6ff94"/><path d="M58 100L100 50H81z" fill="#6fce0e"/></g><g transform="translate(118 30.00) scale(1.0000)" fill="#f4ffe0" fill-rule="evenodd"><path transform="translate(0 0)" d="M50-30L69-17V70H20L0 35L20 0H50zM50 17H31L21 35L31 53H50z"/><path transform="translate(79 0)" d="M0 35L20 0H58L78 35L58 70H20zM21 35L31 53H47L57 35L47 17H31z"/><path transform="translate(166 0)" d="M0 35L20 0H58L78 35L58 70H20zM21 35L31 53H47L57 35L47 17H31z"/><path transform="translate(254 0)" d="M0 0H40L52 13L64 0H88L104 19V70H85V26L78 17H71L61.500 28V70H42.500V28L33 17H19V70H0z"/></g></svg></a>
+  <button type="button" class="seek scripted" id="seek" aria-keyshortcuts="/ Control+K" aria-label="Search the documentation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 3.500a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM15.700 15.700L21 21"/></svg><span>Search</span><kbd>/</kbd></button>
+  <nav aria-label="Main"><i aria-hidden="true"></i><a href="../docs/" aria-current="true">Docs</a><a class="aside" href="../docs/cookbook">Cookbook</a><a class="aside" href="../docs/functions">Functions</a><a class="aside" href="../docs/errors">Error codes</a><a class="button" href="https://github.com/doom-lang/doom" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.530 15.590c.4.070.55-.170.55-.380l-.010-1.490c-2.010.370-2.530-.490-2.690-.940-.090-.230-.480-.940-.820-1.130-.280-.150-.680-.520-.010-.530.630-.010 1.080.580 1.230.820.720 1.210 1.870.870 2.330.660.070-.520.280-.870.510-1.070-1.780-.2-3.640-.890-3.640-3.950 0-.870.310-1.590.820-2.150-.080-.2-.360-1.020.080-2.120 0 0 .670-.210 2.200.820a7.420 7.420 0 0 1 4 0c1.530-1.040 2.200-.820 2.200-.820.440 1.100.160 1.920.080 2.120.510.560.820 1.270.820 2.150 0 3.070-1.870 3.750-3.650 3.950.290.250.540.730.540 1.480l-.010 2.200c0 .210.150.460.550.380A8 8 0 0 0 8 0"/></svg><span>GitHub</span></a></nav>
+  <span class="read" aria-hidden="true"></span>
+</header>
+
+<div class="shelf">
+  <nav class="contents" aria-label="Documentation"><details class="fold"><summary>All pages</summary><p id="menu-start">Start</p><ul aria-labelledby="menu-start"><li><a href="beginners-guide">Beginner's guide</a></li><li><a href="getting-started">Getting started</a></li></ul><p id="menu-learn">Learn</p><ul aria-labelledby="menu-learn"><li><a href="short">On one page</a></li><li><a href="language">The language</a></li><li><a href="contracts">Contracts</a></li><li><a href="cookbook">Cookbook</a></li></ul><p id="menu-make">Make</p><ul aria-labelledby="menu-make"><li><a href="web">Web programs</a></li><li><a href="ui">Pages with ui</a></li><li><a href="database">Databases</a></li><li><a href="accounts" aria-current=page>Accounts and e-mail</a></li><li><a href="api">APIs and agents</a></li><li><a href="ai">Asking AI models</a></li></ul><p id="menu-work">Work</p><ul aria-labelledby="menu-work"><li><a href="tools">Tools</a></li><li><a href="editors">Editors</a></li><li><a href="agents">Coding agents</a></li><li><a href="packages">Packages and deployment</a></li><li><a href="running">Running a program for others</a></li></ul><p id="menu-look-up">Look up</p><ul aria-labelledby="menu-look-up"><li><a href="functions">Built-in functions</a></li><li><a href="errors">Error codes</a></li><li><a href="spec">Specification</a></li><li><a href="lexicon">Lexicon</a></li></ul><p id="menu-understand">Understand</p><ul aria-labelledby="menu-understand"><li><a href="questions">Questions</a></li><li><a href="security">Security model</a></li><li><a href="architecture">Architecture</a></li><li><a href="performance">Performance</a></li><li><a href="compare">Comparison</a></li><li><a href="paper">The paper</a></li></ul><p id="menu-project">Project</p><ul aria-labelledby="menu-project"><li><a href="contributing">Contributing</a></li><li><a href="roadmap">Roadmap</a></li><li><a href="changelog">Changelog</a></li></ul></details></nav>
+  <nav class="here" aria-label="On this page"><details class="fold"><summary>On this page</summary><ul><li><a href="#the-words">The words</a></li><li><a href="#the-pages">The pages</a></li><li><a href="#functions">Functions</a></li><li><a href="#mail">Mail</a></li><li><a href="#what-doom-does-for-you">What Doom does for you</a></li><li><a href="#programs-of-version-01">Programs of version 0.1</a></li></ul></details></nav>
+  <main id="text">
+<header class="title"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Docs</a></li><li><a href="./#make">Make</a></li><li aria-current="page">Accounts and e-mail</li></ol></nav><h1>Accounts and e-mail</h1><div class="frieze" data-runes="Joining, a second factor, lost passwords and mail, in one line" aria-hidden="true"></div></header>
+<div class="prose">
+<p>After this page people can join your site, sign in with a second factor and choose a new password when they lost the old one, and your program can send
+mail. One line gives a program accounts, with everything that people expect of them:</p>
+<div class="code"><pre tabindex="0"><code>module diary
+needs db, http.serve(&quot;8080&quot;), mail(&quot;smtp.example.com&quot;)
+
+login &quot;/login&quot; accounts second_factor mail &quot;https://diary.example.com&quot; open =&gt; frame
+
+route GET &quot;/&quot; login =&gt; home
+route POST &quot;/leave&quot; login fresh &quot;5m&quot; =&gt; leave
+
+fn main() {}
+
+fn frame(title: Str, form: Html) -&gt; Html {
+    return html(&quot;&lt;title&gt;{title}&lt;/title&gt;&lt;h1&gt;{title}&lt;/h1&gt;{form}&quot;)
+}
+
+fn home(req: Request, user: Str) -&gt; Html {
+    return frame(&quot;Hello&quot;, html(&quot;&lt;p&gt;You are {user}.&lt;/p&gt;&lt;p&gt;&lt;a href=\&quot;/login/account\&quot;&gt;Your account&lt;/a&gt;&lt;/p&gt;&quot;))
+}
+
+fn leave(req: Request, user: Str) -&gt; Answer {
+    account.remove(user)
+    return redirect(&quot;/&quot;)
+}
+</code></pre></div>
+<p>People can join with a link by e-mail, sign in, use codes from an app, choose a new password, and see and end their sessions. Doom makes
+these pages, and <code>frame</code> puts them into the look of the program. The program never sees a password, a code, a link or a hash, so it cannot
+leak one. <code>doom new notes --login</code> makes a whole package of this kind.</p>
+<h2 id="the-words"><a class="anchor" href="#the-words">The words</a></h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>After <code>login "/login" accounts</code></th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nothing</td>
+<td>Doom keeps names and passwords in the database. The program makes accounts with <code>account.create</code></td>
+</tr>
+<tr>
+<td><code>second_factor</code></td>
+<td>people may set up codes from an app such as Aegis, Google Authenticator or 1Password</td>
+</tr>
+<tr>
+<td><code>second_factor required</code></td>
+<td>they have to. After the first log-in they get to no other page before</td>
+</tr>
+<tr>
+<td><code>mail "https://diary.example.com"</code></td>
+<td>names are e-mail addresses, and a link by e-mail sets a new password. The text is the address of the site, to which links lead</td>
+</tr>
+<tr>
+<td><code>open</code></td>
+<td>whoever asks for a link gets an account. Without it, only people who were invited or whose account the program made</td>
+</tr>
+</tbody>
+</table></div>
+<p>They stand in this order. The function after <code>=&gt;</code> takes a title and a form, <code>fn(title: Str, form: Html) -&gt; Html</code>.
+If a page needs something of its own, take <code>page: account.Page</code> as the first parameter: <code>if page == account.Page.SignIn { ... }</code>. The variants are
+<code>SignIn</code>, <code>Again</code>, <code>Account</code>, <code>Password</code>, <code>Factor</code>, <code>Mail</code> and <code>New</code>, for the pages below. Do not compare the title, which is a text for people.
+With <a href="ui"><code>ui</code></a> it is one line, and every page of the accounts has the look of the others: <code>return ui.door(site, title, form)</code>.</p>
+<p>A route that says <code>login fresh "5m"</code> asks for the password again if it was given longer than five minutes ago. Use it for what cannot be
+undone. The visitor comes back to the page with the form and sends it again.</p>
+<h2 id="the-pages"><a class="anchor" href="#the-pages">The pages</a></h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 2"><table>
+<thead>
+<tr>
+<th>Page</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/login</code>, <code>/logout</code></td>
+<td>signing in and out</td>
+</tr>
+<tr>
+<td><code>/login/account</code></td>
+<td>the own sessions, <em>Sign out everywhere</em>, and the ways to the next two. Put a link to it on your pages</td>
+</tr>
+<tr>
+<td><code>/login/password</code></td>
+<td>a new password for whoever knows the old one. All other sessions end</td>
+</tr>
+<tr>
+<td><code>/login/factor</code></td>
+<td>codes from an app: a picture to scan, the key as text, and ten recovery codes</td>
+</tr>
+<tr>
+<td><code>/login/mail</code>, <code>/login/new</code></td>
+<td>asking for a link, and choosing a password with it</td>
+</tr>
+<tr>
+<td><code>/login/again</code></td>
+<td>the question for the password before a <code>fresh</code> route</td>
+</tr>
+</tbody>
+</table></div>
+<p>A route of the program cannot have one of these paths (<a class="rule" href="errors#b005">B005</a>).</p>
+<h2 id="functions"><a class="anchor" href="#functions">Functions</a></h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 3"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>account.create(name, password)</code></td>
+<td>makes an account. Gives <code>some(name)</code>, as Doom writes the name, or <code>none</code> if it is taken or cannot be one. A password of less than 15 characters stops the request (<a class="rule" href="errors#r040">R040</a>)</td>
+</tr>
+<tr>
+<td><code>account.invite(address)</code></td>
+<td>sends a link with which somebody gets an account. It is good for three days. Gives <code>false</code> if there were too many, or if this is no address. It says to nobody whether there is an account already</td>
+</tr>
+<tr>
+<td><code>account.remove(name)</code></td>
+<td>ends an account and its sessions. Remove the records of the person yourself</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>account.create</code> hashes the password, which takes 30 ms, and other changes wait for it. On a page for everyone, count how many strangers may join in
+one minute. Links by e-mail need no such limit: a password is only hashed for whoever has a link, and beside the program.</p>
+<p>A name is kept without spaces around it and in small letters, so <code>Ann</code> cannot look like <code>ann</code>. It can be in any script, with its vowel signs, tones
+and points, such as <code>मुद्गल</code> or <code>ลิ้ม</code>. It does not mix letters that look alike, such as a Cyrillic <code>а</code> in <code>ann</code>, and marks stand in one order, so two
+names that look the same are one. This is also the <code>user</code> that the handlers get:
+use it as <code>owner</code> in your tables. An address cannot be changed later.</p>
+<h2 id="mail"><a class="anchor" href="#mail">Mail</a></h2>
+<div class="code"><pre tabindex="0"><code>module shop
+needs mail(&quot;smtp.example.com&quot;), log
+
+fn main() {
+    let order = input(&quot;order&quot;)
+    if !mail.send(&quot;office@example.com&quot;, &quot;An order&quot;, &quot;Somebody ordered {order}.&quot;) { log(&quot;too many mails&quot;) }
+}
+</code></pre></div>
+<p><code>mail.send(to, subject, body)</code> hands a mail over and goes on. It answers <code>false</code> if there was too much mail. The body is a text, or
+<code>html("...")</code> for a page. <code>needs mail("smtp.example.com")</code> names the one server that takes the mail of this module, and these variables say
+who the program is there:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 4"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DOOM_SECRET_MAIL_USER</code>, <code>DOOM_SECRET_MAIL_PASSWORD</code></td>
+<td>the user and password at the mail server</td>
+</tr>
+<tr>
+<td><code>DOOM_SECRET_MAIL_FROM</code></td>
+<td>who mail comes from, such as <code>Diary &lt;hello@example.com&gt;</code>. Without it, it is the user</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>"smtp.example.com"</code> is port 465, encrypted from the start. <code>"smtp.example.com:587"</code> begins in the clear and is encrypted before anything
+else is said; if the server does not offer that, nothing is sent. For other ports, write <code>"mail.example.com:2525 starttls"</code> or leave the
+word out. There is no way to send without encryption or to a server with a wrong certificate. For a server with a certificate of your own
+company there is <code>doom run --mail-roots company.pem</code>; if its address is a private one, write the address itself, such as <code>mail("10.0.0.5")</code>.</p>
+<p>To try things out on your own computer, add <code>--mail-folder mail</code>: each mail becomes a file in this folder, and nothing is sent. Links lead to
+<code>localhost</code> then.</p>
+<p><strong>Who gets what.</strong> A visitor never chooses who gets a mail (<a class="rule" href="errors#b031">B031</a>): otherwise your server would send whatever they want to anybody. On a page behind
+the log-in, <code>mail.send(user, ...)</code> writes to the person who is signed in, and what belongs to them goes to nobody else (<a class="rule" href="errors#b035">B035</a>). If somebody else may
+see a text, say so: <code>mail.send("office@example.com", "A question", personal.share(text))</code>. An address from the database or from <code>input</code> needs
+<code>expect(address, "[a-zA-Z0-9.@_+-]+")</code> first.</p>
+<p>People who got their account with a link have shown that the address is theirs. If the program makes accounts itself, or keeps them in a table of its
+own, somebody could join with the address of somebody else.</p>
+<p><strong>How much.</strong> Five mails in an hour and 20 in a day to one person, 1,000 in an hour and 140 waiting for all. Links that visitors ask for
+have limits of their own: 3 in an hour and 10 in a day for one address. Only what is really sent counts, so nobody can use up the links of
+somebody else with invented addresses, and a browser on which somebody signed in before can always ask. If a proxy stands in front of the server, say so with
+<code>https = true</code> and <code>proxies</code> in the Deployfile, or else all visitors look like one and there is no limit for each of them.</p>
+<p><strong>When it goes wrong.</strong> A request that stops sends nothing. If the mail server cannot be reached, Doom tries again after 2 seconds, 1 minute and 10
+minutes, and then gives up and writes a line into the log. Mail waits in memory only, because a link in it must not lie on a disk: what waits is lost
+when the server is killed, and people ask for a new link. <a href="running#stopping-and-starting"><code>doom stop</code></a> hands it in first. A program without routes
+waits until its mail is sent, and ends with <a class="rule" href="errors#r050">R050</a> if that fails.</p>
+<h2 id="what-doom-does-for-you"><a class="anchor" href="#what-doom-does-for-you">What Doom does for you</a></h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 5"><table>
+<thead>
+<tr>
+<th>Danger</th>
+<th>What Doom does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A password is found out</td>
+<td>A second factor stops whoever has only the password. Tries count together for the password and the code</td>
+</tr>
+<tr>
+<td>Somebody finds out which of the two was wrong</td>
+<td>Name, password and code are one form with one answer, and the same work</td>
+</tr>
+<tr>
+<td>A code is seen and used again</td>
+<td>Each code counts once, also in two requests at the same time and if the clock goes back</td>
+</tr>
+<tr>
+<td>The phone is lost</td>
+<td>Ten recovery codes, shown once and stored as digests, each good for one log-in</td>
+</tr>
+<tr>
+<td>Somebody finds out who has an account</td>
+<td>Asking for a link gives the same page for every address, at once. What follows happens after the answer</td>
+</tr>
+<tr>
+<td>A link is read by somebody else</td>
+<td>256 random bits, stored as a digest, good for one hour and once. It ends with each change of the account. The next page does not have it in its address</td>
+</tr>
+<tr>
+<td>A link leads to another server</td>
+<td>Its address comes from the program and never from the request</td>
+</tr>
+<tr>
+<td>A stolen link opens an account with a second factor</td>
+<td>It sets the password. Signing in still needs the code</td>
+</tr>
+<tr>
+<td>Somebody finds an open browser</td>
+<td>A new password needs the old one, and a change of the second factor a password of the last five minutes</td>
+</tr>
+<tr>
+<td>Somebody locks the owner out with wrong passwords</td>
+<td>A browser that is known has its own count, and so has the one on which a link was used</td>
+</tr>
+<tr>
+<td>Another site opens its own link while somebody types</td>
+<td>The password counts only for the link of the page</td>
+</tr>
+<tr>
+<td>Somebody changes an account and hopes that nobody sees it</td>
+<td>The owner gets a mail. Many changes are joined into one mail, and none is left out</td>
+</tr>
+<tr>
+<td>The page of the program takes the form apart</td>
+<td>The form must stand whole in the page. Doom refuses <code>{form}</code> inside of another <code>&lt;form&gt;</code>, a <code>&lt;select&gt;</code>, a <code>&lt;button&gt;</code> and the like</td>
+</tr>
+<tr>
+<td>The program reads the accounts by mistake</td>
+<td>They are in tables that begin with <code>_doom_</code>. No statement of a program reaches these (<a class="rule" href="errors#r050">R050</a>)</td>
+</tr>
+<tr>
+<td>Line breaks in a name or subject add a header</td>
+<td>They stop the request (<a class="rule" href="errors#r040">R040</a>), and text goes out encoded</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three things Doom cannot do. Somebody who reads the database file finds the secrets of the second factor, though no password: a server has to know
+them to check a code. A proxy in front of the server may write the address of a page, with the link, into its own log; the link counts only once
+and for a short time. And somebody who has your mailbox can choose a new password, so protect it well, and use a second factor.</p>
+<p>If somebody lost both the phone and the recovery codes, make sure that it is them, stop the server, and end their second factor:</p>
+<div class="code"><pre tabindex="0"><code class="language-sql">UPDATE _doom_accounts SET secret = NULL, step = NULL WHERE name = 'ann@example.com';
+</code></pre></div>
+<h2 id="programs-of-version-01"><a class="anchor" href="#programs-of-version-01">Programs of version 0.1</a></h2>
+<p><code>login "/login" =&gt; account, sign_in</code> goes on working, with a table of the program itself; <a href="web">Web programs</a> shows it. <code>fresh</code> works there
+too. The new pages need <code>accounts</code>. Doom does not read the hashes of an old table, so after such a change people need a link by e-mail for a new
+password.</p>
+</div>
+<aside class="after" aria-label="About this page"><div><p>Goes with this</p><ul><li><a href="web">Web programs</a></li><li><a href="security">Security model</a></li><li><a href="functions">Built-in functions</a></li></ul></div><a class="edit" href="https://github.com/doom-lang/doom/edit/main/docs/accounts.md"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16 4.500 19.500 8 8.500 19zM13.500 7l3.500 3.500"/></svg>Edit this page</a></aside><nav class="way" aria-label="Before and after this page"><a class="back" href="database"><span>Before this</span><b>Databases</b></a><a class="on" href="api"><span>Read on</span><b>APIs and agents</b></a></nav>
+  </main>
+</div>
+<footer class="end">
+  <nav class="follow" aria-label="Follow Doom"><a href="https://github.com/doom-lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21v-3.500c-4 1-5-2-6-2.500M15 21v-4c0-1-.3-1.800-1-2.300 3.500-.4 6-1.800 6-6.200 0-1.300-.5-2.500-1.300-3.400.2-.6.2-1.700-.2-2.600-1.200 0-2.600.8-3.400 1.400a11 11 0 0 0-6.200 0C8 3.300 6.700 2.500 5.500 2.500c-.4.9-.4 2-.2 2.600A5 5 0 0 0 4 8.500c0 4.400 2.500 5.800 6 6.200-.7.500-1 1.300-1 2.300"/></svg><b>GitHub</b> <span>doom-lang</span></a><a href="https://www.youtube.com/@Doom-lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 5h19v14h-19zM10 9l5.500 3-5.500 3z"/></svg><b>YouTube</b> <span>@Doom-lang</span></a><a href="https://x.com/doom_lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 3.500h4l13 17h-4zM20 3.500l-7 7.500M4 20.500l7-7.500"/></svg><b>X</b> <span>@doom_lang</span></a><a href="https://www.instagram.com/doom.lang/" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 3.500h17v17h-17zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM17 7h.01"/></svg><b>Instagram</b> <span>@doom.lang</span></a></nav>
+  <p>Doom 0.2 is an early preview and has not been audited. Open source under the <a href="https://github.com/doom-lang/doom/blob/main/LICENSE">Apache License 2.0</a>. Made by <a href="https://github.com/AnahatM">Anahat Mudgal</a>. Found a hole? <a href="https://github.com/doom-lang/doom/security/advisories/new">Report it in private</a>.</p>
+  <p>The name is the old word for a judgment. This project is not affiliated with, sponsored by or endorsed by id Software, ZeniMax Media or Microsoft. DOOM is a registered trademark of its owner for video games.</p>
+</footer>
+</body>
+</html>

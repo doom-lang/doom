@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doom cookbook: short, complete programs to copy</title>
+<meta name="description" content="Complete programs to copy: forms, accounts and private records, SQLite, JSON files, API keys, signed webhooks, tests and limits. Each one compiles as it is.">
+<link rel="canonical" href="https://doom-lang.com/docs/cookbook">
+<meta property="og:url" content="https://doom-lang.com/docs/cookbook">
+<meta property="og:site_name" content="Doom">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Doom cookbook: short, complete programs to copy">
+<meta property="og:description" content="Complete programs to copy: forms, accounts and private records, SQLite, JSON files, API keys, signed webhooks, tests and limits. Each one compiles as it is.">
+<meta property="og:image" content="https://doom-lang.com/assets/social-preview.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Insecure code is doomed. Doom, the programming language with built-in security">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#b4ff00">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script type="module" src="../guide.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Doom cookbook: short, complete programs to copy","description":"Complete programs to copy: forms, accounts and private records, SQLite, JSON files, API keys, signed webhooks, tests and limits. Each one compiles as it is.","url":"https://doom-lang.com/docs/cookbook","mainEntityOfPage":"https://doom-lang.com/docs/cookbook","image":"https://doom-lang.com/assets/social-preview.jpg","inLanguage":"en","author":{"@type":"Person","name":"Anahat Mudgal","url":"https://github.com/AnahatM"},"isPartOf":{"@type":"WebSite","@id":"https://doom-lang.com/#site","name":"Doom","url":"https://doom-lang.com/"},"dateModified":"2027-01-01"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Doom","item":"https://doom-lang.com/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://doom-lang.com/docs/"},{"@type":"ListItem","position":3,"name":"Cookbook","item":"https://doom-lang.com/docs/cookbook"}]}]}</script>
+</head>
+<body class="guide">
+<a class="skip" href="#text">Skip to the text</a>
+<header class="bar">
+  <a class="brand" href="../" aria-label="Doom"><svg viewBox="0 0 476 100" width="476" height="100" aria-hidden="true"><g transform="translate(0 0) scale(1.0)"><path d="M4 0L24 14V86L4 100z" fill="#b4ff00"/><path d="M29 17L58 0L100 50L58 100L29 83V62L52 72L72 50L52 28L29 38z" fill="#b4ff00"/><path d="M58 0L100 50H81z" fill="#e6ff94"/><path d="M58 100L100 50H81z" fill="#6fce0e"/></g><g transform="translate(118 30.00) scale(1.0000)" fill="#f4ffe0" fill-rule="evenodd"><path transform="translate(0 0)" d="M50-30L69-17V70H20L0 35L20 0H50zM50 17H31L21 35L31 53H50z"/><path transform="translate(79 0)" d="M0 35L20 0H58L78 35L58 70H20zM21 35L31 53H47L57 35L47 17H31z"/><path transform="translate(166 0)" d="M0 35L20 0H58L78 35L58 70H20zM21 35L31 53H47L57 35L47 17H31z"/><path transform="translate(254 0)" d="M0 0H40L52 13L64 0H88L104 19V70H85V26L78 17H71L61.500 28V70H42.500V28L33 17H19V70H0z"/></g></svg></a>
+  <button type="button" class="seek scripted" id="seek" aria-keyshortcuts="/ Control+K" aria-label="Search the documentation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 3.500a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM15.700 15.700L21 21"/></svg><span>Search</span><kbd>/</kbd></button>
+  <nav aria-label="Main"><i aria-hidden="true"></i><a href="../docs/">Docs</a><a class="aside" href="../docs/cookbook" aria-current="page">Cookbook</a><a class="aside" href="../docs/functions">Functions</a><a class="aside" href="../docs/errors">Error codes</a><a class="button" href="https://github.com/doom-lang/doom" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.530 15.590c.4.070.55-.170.55-.380l-.010-1.490c-2.010.370-2.530-.490-2.690-.940-.090-.230-.480-.940-.820-1.130-.280-.150-.680-.520-.010-.530.630-.010 1.080.580 1.230.820.720 1.210 1.870.870 2.330.660.070-.520.280-.870.510-1.070-1.780-.2-3.640-.890-3.640-3.950 0-.870.310-1.590.820-2.150-.080-.2-.360-1.020.080-2.120 0 0 .670-.210 2.200.820a7.420 7.420 0 0 1 4 0c1.530-1.040 2.200-.820 2.200-.820.440 1.100.160 1.920.080 2.120.510.560.820 1.270.820 2.150 0 3.070-1.870 3.750-3.650 3.950.290.250.540.730.540 1.480l-.010 2.200c0 .210.150.460.550.380A8 8 0 0 0 8 0"/></svg><span>GitHub</span></a></nav>
+  <span class="read" aria-hidden="true"></span>
+</header>
+
+<div class="shelf">
+  <nav class="contents" aria-label="Documentation"><details class="fold"><summary>All pages</summary><p id="menu-start">Start</p><ul aria-labelledby="menu-start"><li><a href="beginners-guide">Beginner's guide</a></li><li><a href="getting-started">Getting started</a></li></ul><p id="menu-learn">Learn</p><ul aria-labelledby="menu-learn"><li><a href="short">On one page</a></li><li><a href="language">The language</a></li><li><a href="contracts">Contracts</a></li><li><a href="cookbook" aria-current=page>Cookbook</a></li></ul><p id="menu-make">Make</p><ul aria-labelledby="menu-make"><li><a href="web">Web programs</a></li><li><a href="ui">Pages with ui</a></li><li><a href="database">Databases</a></li><li><a href="accounts">Accounts and e-mail</a></li><li><a href="api">APIs and agents</a></li><li><a href="ai">Asking AI models</a></li></ul><p id="menu-work">Work</p><ul aria-labelledby="menu-work"><li><a href="tools">Tools</a></li><li><a href="editors">Editors</a></li><li><a href="agents">Coding agents</a></li><li><a href="packages">Packages and deployment</a></li><li><a href="running">Running a program for others</a></li></ul><p id="menu-look-up">Look up</p><ul aria-labelledby="menu-look-up"><li><a href="functions">Built-in functions</a></li><li><a href="errors">Error codes</a></li><li><a href="spec">Specification</a></li><li><a href="lexicon">Lexicon</a></li></ul><p id="menu-understand">Understand</p><ul aria-labelledby="menu-understand"><li><a href="questions">Questions</a></li><li><a href="security">Security model</a></li><li><a href="architecture">Architecture</a></li><li><a href="performance">Performance</a></li><li><a href="compare">Comparison</a></li><li><a href="paper">The paper</a></li></ul><p id="menu-project">Project</p><ul aria-labelledby="menu-project"><li><a href="contributing">Contributing</a></li><li><a href="roadmap">Roadmap</a></li><li><a href="changelog">Changelog</a></li></ul></details></nav>
+  <nav class="here" aria-label="On this page"><details class="fold"><summary>On this page</summary><ul><li><a href="#read-a-json-file">Read a JSON file</a></li><li><a href="#store-records-and-find-them">Store records and find them</a></li><li><a href="#check-input-before-you-use-it">Check input before you use it</a></li><li><a href="#a-page-with-a-form">A page with a form</a></li><li><a href="#show-pictures-from-a-folder">Show pictures from a folder</a></li><li><a href="#accounts-and-private-records">Accounts and private records</a></li><li><a href="#reminders-by-e-mail">Reminders by e-mail</a></li><li><a href="#an-album-with-uploads">An album with uploads</a></li><li><a href="#an-invoice-with-dates">An invoice with dates</a></li><li><a href="#read-a-large-log">Read a large log</a></li><li><a href="#call-an-api-with-a-key">Call an API with a key</a></li><li><a href="#read-an-api-that-may-be-down">Read an API that may be down</a></li><li><a href="#take-json-from-other-programs">Take JSON from other programs</a></li><li><a href="#a-tool-for-ai-agents">A tool for AI agents</a></li><li><a href="#sort-letters-with-an-ai-model">Sort letters with an AI model</a></li><li><a href="#receive-a-signed-webhook">Receive a signed webhook</a></li><li><a href="#test-a-module">Test a module</a></li><li><a href="#give-a-program-more-or-less">Give a program more, or less</a></li></ul></details></nav>
+  <main id="text">
+<header class="title"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Docs</a></li><li><a href="./#learn">Learn</a></li><li aria-current="page">Cookbook</li></ol></nav><h1>Cookbook</h1><div class="frieze" data-runes="Short programs to copy" aria-hidden="true"></div></header>
+<div class="prose">
+<p>Short programs to copy, each for one task. Each one is complete and compiles as it stands. Save it as <code>app.doom</code>, then:</p>
+<div class="code"><pre tabindex="0"><code>doom build app.doom
+doom run app.doomed
+</code></pre></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Recipe</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#read-a-json-file">Read a JSON file</a></td>
+<td><code>fs.read</code>, <code>json.parse</code></td>
+</tr>
+<tr>
+<td><a href="#store-records-and-find-them">Store records and find them</a></td>
+<td><code>db</code>, <code>Id</code></td>
+</tr>
+<tr>
+<td><a href="#check-input-before-you-use-it">Check input before you use it</a></td>
+<td><code>expect</code>, <code>int</code></td>
+</tr>
+<tr>
+<td><a href="#a-page-with-a-form">A page with a form</a></td>
+<td>routes, <code>redirect</code></td>
+</tr>
+<tr>
+<td><a href="#show-pictures-from-a-folder">Show pictures from a folder</a></td>
+<td><code>file</code></td>
+</tr>
+<tr>
+<td><a href="#accounts-and-private-records">Accounts and private records</a></td>
+<td><code>accounts</code>, records of one person</td>
+</tr>
+<tr>
+<td><a href="#reminders-by-e-mail">Reminders by e-mail</a></td>
+<td><code>accounts</code>, <code>mail.send</code>, <code>daily</code></td>
+</tr>
+<tr>
+<td><a href="#an-album-with-uploads">An album with uploads</a></td>
+<td><code>upload</code>, <code>upload.save</code>, <code>file</code></td>
+</tr>
+<tr>
+<td><a href="#an-invoice-with-dates">An invoice with dates</a></td>
+<td><code>time.parse</code>, <code>time.format</code>, <code>time.add_months</code>, <code>text.pad</code></td>
+</tr>
+<tr>
+<td><a href="#read-a-large-log">Read a large log</a></td>
+<td><code>fs.lines</code>, <code>map</code></td>
+</tr>
+<tr>
+<td><a href="#call-an-api-with-a-key">Call an API with a key</a></td>
+<td><code>net</code>, <code>net.key</code>, <code>http.get</code></td>
+</tr>
+<tr>
+<td><a href="#read-an-api-that-may-be-down">Read an API that may be down</a></td>
+<td><code>http.try_get</code>, <code>json.read</code>, <code>text.decimal</code></td>
+</tr>
+<tr>
+<td><a href="#take-json-from-other-programs">Take JSON from other programs</a></td>
+<td><code>route ... json</code>, <code>json.answer</code>, <code>///</code></td>
+</tr>
+<tr>
+<td><a href="#a-tool-for-ai-agents">A tool for AI agents</a></td>
+<td><code>tools</code>, <code>tool</code>, <code>reads</code></td>
+</tr>
+<tr>
+<td><a href="#sort-letters-with-an-ai-model">Sort letters with an AI model</a></td>
+<td><code>doom add ai</code>, <code>json.schema</code>, <code>enum</code></td>
+</tr>
+<tr>
+<td><a href="#receive-a-signed-webhook">Receive a signed webhook</a></td>
+<td><code>hmac</code>, <code>json.parse</code></td>
+</tr>
+<tr>
+<td><a href="#test-a-module">Test a module</a></td>
+<td><code>doom test</code></td>
+</tr>
+<tr>
+<td><a href="#give-a-program-more-or-less">Give a program more, or less</a></td>
+<td>limits</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="read-a-json-file"><a class="anchor" href="#read-a-json-file">Read a JSON file</a></h2>
+<p>The type says what the file has to look like. A missing field, an unknown one or a text in the place of a number stops the
+program with <a class="rule" href="errors#r040">R040</a>, so nothing half-read goes further.</p>
+<div class="code"><pre tabindex="0"><code>module stock
+needs fs.read(&quot;data/&quot;)
+
+struct Item { name: Str, count: Int, note: Option[Str] }
+
+fn main() {
+    for item in json.parse[List[Item]](fs.read(&quot;data/stock.json&quot;)) {
+        let note = match item.note { some(text) =&gt; &quot; ({text})&quot;, none =&gt; &quot;&quot; }
+        print(&quot;{item.name}: {item.count}{note}&quot;)
+    }
+}
+</code></pre></div>
+<p>With this in <code>data/stock.json</code>, it prints <code>tea: 3</code> and <code>jam: 0 (more on Monday)</code>:</p>
+<div class="code"><pre tabindex="0"><code class="language-json">[{ &quot;name&quot;: &quot;tea&quot;, &quot;count&quot;: 3, &quot;note&quot;: null }, { &quot;name&quot;: &quot;jam&quot;, &quot;count&quot;: 0, &quot;note&quot;: &quot;more on Monday&quot; }]
+</code></pre></div>
+<h2 id="store-records-and-find-them"><a class="anchor" href="#store-records-and-find-them">Store records and find them</a></h2>
+<p>Values go into the statement in braces. The compiler binds them, so quotes in a value stay what they are. <code>id.new()</code> makes a
+reference that nobody can guess. A table that counts its rows does not compile.</p>
+<div class="code"><pre tabindex="0"><code>module contacts
+needs db
+
+struct Contact { id: Id, name: Str, city: Option[Str] }
+
+fn add(name: Str, city: Option[Str]) {
+    let id = id.new()
+    db.exec(&quot;INSERT INTO contacts (id, name) VALUES ({id}, {name})&quot;)
+    match city {
+        some(place) =&gt; { db.exec(&quot;UPDATE contacts SET city = {place} WHERE id = {id}&quot;) }
+        none =&gt; {}
+    }
+}
+
+fn main() {
+    db.exec(&quot;CREATE TABLE IF NOT EXISTS contacts (id TEXT PRIMARY KEY, name TEXT, city TEXT)&quot;)
+    add(&quot;Ann O'Neill&quot;, some(&quot;Cork&quot;))
+    add(&quot;Bob&quot;, none)
+
+    let part = input(&quot;name&quot;)
+    for contact in db.query[Contact](&quot;SELECT id, name, city FROM contacts WHERE instr(name, {part}) &gt; 0 ORDER BY name&quot;) {
+        let city = contact.city ?? &quot;no city&quot;
+        print(&quot;{contact.name}, {city}&quot;)
+    }
+}
+</code></pre></div>
+<p><code>doom run app.doomed --db contacts.db --input name=Ann</code> keeps the records in a file. Without <code>--db</code> they are gone afterwards.</p>
+<h2 id="check-input-before-you-use-it"><a class="anchor" href="#check-input-before-you-use-it">Check input before you use it</a></h2>
+<p><code>expect</code> stops the program if a text does not have the form you ask for, and <code>int</code> if it is no whole number. The pattern has to
+say which characters it allows: <code>.*</code> does not compile.</p>
+<div class="code"><pre tabindex="0"><code>module invoice
+needs fs.read(&quot;invoices/&quot;)
+
+fn main() {
+    let customer = expect(input(&quot;customer&quot;), &quot;[a-z][a-z0-9-]*&quot;)
+    let year = int(input(&quot;year&quot;))
+    if year &lt; 2000 || year &gt; 2100 {
+        print(&quot;The year has to be between 2000 and 2100.&quot;)
+        return
+    }
+    print(fs.read(&quot;invoices/{customer}/{year}.txt&quot;))
+}
+</code></pre></div>
+<p><code>--input customer=../../etc</code> ends with <code>DOOMED[R040]</code>. Without <code>expect</code> it would end with <code>DOOMED[R021]</code>, because a path never leaves
+the folder that <code>needs</code> names.</p>
+<h2 id="a-page-with-a-form"><a class="anchor" href="#a-page-with-a-form">A page with a form</a></h2>
+<p>A GET route cannot change anything, so the form is sent with POST. <code>redirect</code> keeps a reload from sending it again. Forms that
+another web site sends are refused before your code runs.</p>
+<div class="code"><pre tabindex="0"><code>module wishes
+needs db, http.serve(&quot;8080&quot;)
+
+route GET &quot;/&quot; public =&gt; list
+route POST &quot;/&quot; public =&gt; add
+
+struct Wish { text: Str }
+
+fn main() {
+    db.exec(&quot;CREATE TABLE IF NOT EXISTS wishes (text TEXT)&quot;)
+}
+
+const LONGEST = 200
+
+fn list(req: Request) -&gt; Html {
+    let wishes = db.query[Wish](&quot;SELECT text FROM wishes ORDER BY rowid DESC LIMIT 100&quot;)
+    let items = [html(&quot;&lt;li&gt;{wish.text}&lt;/li&gt;&quot;) for wish in wishes]
+    return html(&quot;&quot;&quot;
+        &lt;!DOCTYPE html&gt;
+        &lt;html lang=&quot;en&quot;&gt;
+        &lt;head&gt;&lt;title&gt;Wishes&lt;/title&gt;&lt;/head&gt;
+        &lt;body&gt;
+        &lt;h1&gt;Wishes&lt;/h1&gt;
+        &lt;form method=&quot;post&quot; action=&quot;/&quot;&gt;
+            &lt;label&gt;Your wish &lt;input name=&quot;text&quot; required maxlength=&quot;{LONGEST}&quot;&gt;&lt;/label&gt;
+            &lt;button&gt;Add&lt;/button&gt;
+        &lt;/form&gt;
+        &lt;ul&gt;{items}&lt;/ul&gt;
+        &lt;/body&gt;
+        &lt;/html&gt;
+        &quot;&quot;&quot;)
+}
+
+fn add(req: Request) -&gt; Answer {
+    let text = req.form[&quot;text&quot;] ?? &quot;&quot;
+    // The browser checks too, but anyone can send a request without one.
+    if text != &quot;&quot; &amp;&amp; len(text) &lt;= LONGEST {
+        db.exec(&quot;INSERT INTO wishes VALUES ({text})&quot;)
+    }
+    return redirect(&quot;/&quot;)
+}
+</code></pre></div>
+<p>Open <a href="http://localhost:8080/">http://localhost:8080/</a>.</p>
+<h2 id="show-pictures-from-a-folder"><a class="anchor" href="#show-pictures-from-a-folder">Show pictures from a folder</a></h2>
+<div class="code"><pre tabindex="0"><code>module gallery
+needs http.serve(&quot;8080&quot;), fs.read(&quot;pictures/&quot;)
+
+route GET &quot;/&quot; public =&gt; home
+route GET &quot;/pictures/{name}&quot; public =&gt; picture
+
+fn main() {}
+
+fn home(req: Request) -&gt; Html {
+    let pictures = [html(&quot;&lt;img src=\&quot;/pictures/{name}\&quot; alt=\&quot;\&quot;&gt;&quot;) for name in [&quot;green.jpg&quot;, &quot;black.jpg&quot;]]
+    return html(&quot;&lt;h1&gt;Tea&lt;/h1&gt;{pictures}&quot;)
+}
+
+fn picture(req: Request) -&gt; Answer {
+    let name = req.path[&quot;name&quot;] ?? &quot;&quot;
+    return file(&quot;pictures/{name}&quot;)
+}
+</code></pre></div>
+<p><code>file</code> sends pictures, films, documents and archives by the ending of their names, and answers 404 if there is no such file. Whatever a
+visitor writes into the address, nothing outside of <code>pictures/</code> is sent. For downloads of the person who is signed in, use the name of the
+person as the folder: <code>file("invoices/{user}/{name}")</code>. A name that would lead to the folder of somebody else is refused.</p>
+<h2 id="accounts-and-private-records"><a class="anchor" href="#accounts-and-private-records">Accounts and private records</a></h2>
+<p>Doom keeps the names and passwords, makes the pages for them, and slows down guesses. Take <code>owner = {user}</code> out of the query, and the program does
+not compile any more.</p>
+<div class="code"><pre tabindex="0"><code>module diary
+needs db, http.serve(&quot;8080&quot;)
+
+login &quot;/login&quot; accounts =&gt; frame
+
+route GET &quot;/&quot; login =&gt; mine
+route POST &quot;/&quot; login =&gt; write
+
+struct Entry { text: Str }
+
+migrate &quot;001 entries&quot; { db.exec(&quot;CREATE TABLE entries (owner TEXT NOT NULL, text TEXT NOT NULL)&quot;) }
+
+fn main() { account.create(input(&quot;name&quot;), input(&quot;password&quot;)) }
+
+fn frame(title: Str, form: Html) -&gt; Html { return html(&quot;&lt;title&gt;{title}&lt;/title&gt;&lt;h1&gt;{title}&lt;/h1&gt;{form}&quot;) }
+
+fn mine(req: Request, user: Str) -&gt; Html {
+    let entries = db.query[Entry](&quot;SELECT text FROM entries WHERE owner = {user}&quot;)
+    let items = [html(&quot;&lt;li&gt;{entry.text}&lt;/li&gt;&quot;) for entry in entries]
+    return frame(&quot;Diary of {user}&quot;, html(&quot;&quot;&quot;
+        &lt;ul&gt;{items}&lt;/ul&gt;
+        &lt;form method=&quot;post&quot; action=&quot;/&quot;&gt;
+            &lt;input name=&quot;text&quot; aria-label=&quot;New entry&quot; required&gt;
+            &lt;button&gt;Write&lt;/button&gt;
+        &lt;/form&gt;
+        &lt;p&gt;&lt;a href=&quot;/login/account&quot;&gt;Your account&lt;/a&gt;&lt;/p&gt;
+        &quot;&quot;&quot;))
+}
+
+fn write(req: Request, user: Str) -&gt; Answer {
+    let text = req.form[&quot;text&quot;] ?? &quot;&quot;
+    db.exec(&quot;INSERT INTO entries (owner, text) VALUES ({user}, {text})&quot;)
+    return redirect(&quot;/&quot;)
+}
+</code></pre></div>
+<p><code>doom run app.doomed --db diary.db --input name=ann --input "password=tea with a little milk"</code> makes the first account. A password has at least 15
+characters. To let people join by themselves, take the next recipe.</p>
+<h2 id="reminders-by-e-mail"><a class="anchor" href="#reminders-by-e-mail">Reminders by e-mail</a></h2>
+<p>People join with their address, and every morning they get what they wrote down for this day. Doom keeps the accounts and has all pages
+for them. A job sends the mail: addresses from the database pass <code>expect</code> first, because text from outside never chooses who gets a mail.</p>
+<div class="code"><pre tabindex="0"><code>module reminders
+needs db, http.serve(&quot;8080&quot;), mail(&quot;smtp.example.com&quot;), log
+
+login &quot;/login&quot; accounts second_factor mail &quot;https://reminders.example.com&quot; open =&gt; frame
+
+route GET &quot;/&quot; login =&gt; home
+route POST &quot;/&quot; login =&gt; add
+daily &quot;06:00&quot; =&gt; remind
+
+migrate &quot;001 reminders&quot; {
+    db.exec(&quot;CREATE TABLE reminders (owner TEXT NOT NULL, day TEXT NOT NULL, text TEXT NOT NULL)&quot;)
+}
+
+struct Reminder { owner: Str, text: Str }
+
+fn main() {}
+
+fn frame(title: Str, form: Html) -&gt; Html {
+    return html(&quot;&lt;title&gt;{title}&lt;/title&gt;&lt;h1&gt;{title}&lt;/h1&gt;{form}&quot;)
+}
+
+fn home(req: Request, user: Str) -&gt; Html {
+    return frame(&quot;Remind me&quot;, html(&quot;&quot;&quot;
+        &lt;form method=&quot;post&quot; action=&quot;/&quot;&gt;
+            &lt;p&gt;&lt;label&gt;On &lt;input name=&quot;day&quot; type=&quot;date&quot; required&gt;&lt;/label&gt;&lt;/p&gt;
+            &lt;p&gt;&lt;label&gt;Of &lt;input name=&quot;text&quot; required&gt;&lt;/label&gt;&lt;/p&gt;
+            &lt;p&gt;&lt;button&gt;Remember&lt;/button&gt;&lt;/p&gt;
+        &lt;/form&gt;
+        &lt;p&gt;&lt;a href=&quot;/login/account&quot;&gt;Your account&lt;/a&gt;&lt;/p&gt;
+        &quot;&quot;&quot;))
+}
+
+fn add(req: Request, user: Str) -&gt; Answer {
+    let day = req.form[&quot;day&quot;] ?? &quot;&quot;
+    let text = req.form[&quot;text&quot;] ?? &quot;&quot;
+    db.exec(&quot;INSERT INTO reminders (owner, day, text) VALUES ({user}, {day}, {text})&quot;)
+    return redirect(&quot;/&quot;)
+}
+
+fn remind() {
+    let today = time.day(time.now())
+    for r in db.query[Reminder](&quot;SELECT owner, text FROM reminders WHERE day = {today}&quot;) {
+        let to = expect(r.owner, &quot;[a-z0-9.@_+-]+&quot;)
+        if !mail.send(to, &quot;For today&quot;, r.text) { log(&quot;one reminder too many&quot;) }
+    }
+}
+</code></pre></div>
+<p>Try it with <code>doom run app.doomed --db app.db --mail-folder mail</code>, which writes each mail into a file. <a href="accounts">Accounts and e-mail</a> says
+what a real mail server needs.</p>
+<h2 id="an-album-with-uploads"><a class="anchor" href="#an-album-with-uploads">An album with uploads</a></h2>
+<p>Each person sends pictures and sees only their own. The route says <code>upload</code>, and the form <code>enctype="multipart/form-data"</code>. The program picks
+the name, and <code>upload.save</code> looks at the first bytes, so a page that calls itself <code>cat.png</code> is never stored.</p>
+<div class="code"><pre tabindex="0"><code>module album
+needs db, http.serve(&quot;8080&quot;), fs.read(&quot;pictures/&quot;), fs.write(&quot;pictures/&quot;)
+
+login &quot;/login&quot; accounts =&gt; frame
+
+route GET &quot;/&quot; login =&gt; mine
+route POST &quot;/&quot; login upload =&gt; add
+route GET &quot;/pictures/{id}&quot; login =&gt; show
+
+struct Picture { id: Id, kind: Str, title: Str }
+
+migrate &quot;001 pictures&quot; {
+    db.exec(&quot;CREATE TABLE pictures (id TEXT PRIMARY KEY, owner TEXT NOT NULL, kind TEXT NOT NULL, title TEXT NOT NULL)&quot;)
+}
+
+fn main() { account.create(input(&quot;name&quot;), input(&quot;password&quot;)) }
+
+fn frame(title: Str, form: Html) -&gt; Html { return html(&quot;&lt;title&gt;{title}&lt;/title&gt;&lt;h1&gt;{title}&lt;/h1&gt;{form}&quot;) }
+
+fn mine(req: Request, user: Str) -&gt; Html {
+    let found = db.query[Picture](&quot;SELECT id, kind, title FROM pictures WHERE owner = {user} ORDER BY title&quot;)
+    let pictures = [html(&quot;&lt;li&gt;&lt;img src=\&quot;/pictures/{p.id}\&quot; alt=\&quot;{p.title}\&quot; width=\&quot;300\&quot;&gt;&lt;/li&gt;&quot;) for p in found]
+    return html(&quot;&quot;&quot;
+        &lt;h1&gt;Pictures of {user}&lt;/h1&gt;
+        &lt;ul&gt;{pictures}&lt;/ul&gt;
+        &lt;form method=&quot;post&quot; action=&quot;/&quot; enctype=&quot;multipart/form-data&quot;&gt;
+            &lt;label&gt;Title &lt;input name=&quot;title&quot; required maxlength=&quot;100&quot;&gt;&lt;/label&gt;
+            &lt;label&gt;Picture &lt;input type=&quot;file&quot; name=&quot;photo&quot; accept=&quot;image/*&quot; required&gt;&lt;/label&gt;
+            &lt;button&gt;Send&lt;/button&gt;
+        &lt;/form&gt;
+        &quot;&quot;&quot;)
+}
+
+fn add(req: Request, user: Str, files: Map[Upload]) -&gt; Answer {
+    let photo = files[&quot;photo&quot;] else { return problem() }
+    let title = req.form[&quot;title&quot;] ?? &quot;&quot;
+    let id = id.new()
+    let kind = upload.kind(photo)
+    if !list.contains([&quot;png&quot;, &quot;jpg&quot;, &quot;gif&quot;, &quot;webp&quot;], kind) { return problem() }
+    // The same for one person, and never the beginning of the name of another.
+    let owner = hash(user)
+    if !upload.save(photo, &quot;pictures/{owner}-{id}.{kind}&quot;) { return problem() }
+    db.exec(&quot;INSERT INTO pictures VALUES ({id}, {user}, {kind}, {title})&quot;)
+    return redirect(&quot;/&quot;)
+}
+
+fn problem() -&gt; Answer {
+    return page(html(&quot;&lt;p&gt;Please choose a PNG, JPEG, GIF or WebP picture.&lt;/p&gt;&lt;p&gt;&lt;a href=\&quot;/\&quot;&gt;Back&lt;/a&gt;&lt;/p&gt;&quot;))
+}
+
+fn show(req: Request, user: Str) -&gt; Answer {
+    let missing = not_found(html(&quot;&lt;p&gt;There is no such picture.&lt;/p&gt;&quot;))
+    let id = id.parse(req.path[&quot;id&quot;] ?? &quot;&quot;) else { return missing }
+    let owner = hash(user)
+    for p in db.query[Picture](&quot;SELECT id, kind, title FROM pictures WHERE id = {id} AND owner = {user}&quot;) {
+        return file(&quot;pictures/{owner}-{p.id}.{p.kind}&quot;)
+    }
+    return missing
+}
+</code></pre></div>
+<p>Make the folder <code>pictures</code> first, and start it with <code>--db album.db --input name=ann --input "password=..."</code>, as the diary above. If the statement
+after <code>upload.save</code> fails, the picture is removed again, so files and records stay together.</p>
+<h2 id="an-invoice-with-dates"><a class="anchor" href="#an-invoice-with-dates">An invoice with dates</a></h2>
+<p><code>time.parse</code> reads the day, and <code>none</code> stands for one that does not exist. One month after January 31 is the last day of February.
+Amounts are counted in cents.</p>
+<div class="code"><pre tabindex="0"><code>module invoice
+
+struct Line { what: Str, cents: Int }
+
+fn euros(cents: Int) -&gt; Str {
+    let whole = cents / 100
+    let rest = text.pad(str(cents % 100), 2, &quot;0&quot;)
+    return text.pad(&quot;{whole}.{rest}&quot;, 10, &quot; &quot;)
+}
+
+fn main() {
+    let day = time.parse(input(&quot;day&quot;)) ?? time.now()
+    let number = time.format(day, &quot;YYYYMMDD&quot;)
+    let issued = time.format(day, &quot;DD MMM YYYY&quot;)
+    print(&quot;Invoice {number} of {issued}&quot;)
+    let lines = [Line { what: &quot;Tea for two&quot;, cents: 780 }, Line { what: &quot;Cake&quot;, cents: 1205 }]
+    for line in lines {
+        let amount = euros(line.cents)
+        print(&quot;{amount}  {line.what}&quot;)
+    }
+    let total = euros(list.sum([line.cents for line in lines]))
+    let due = time.format(time.add_months(day, 1), &quot;DD MMM YYYY&quot;)
+    print(&quot;{total}  to be paid by {due}&quot;)
+}
+</code></pre></div>
+<p><code>--input day=2027-01-31</code> prints:</p>
+<div class="code"><pre tabindex="0"><code class="language-text">Invoice 20270131 of 31 Jan 2027
+      7.80  Tea for two
+     12.05  Cake
+     19.85  to be paid by 28 Feb 2027
+</code></pre></div>
+<h2 id="read-a-large-log"><a class="anchor" href="#read-a-large-log">Read a large log</a></h2>
+<p><code>fs.read</code> stops at 1,000,000 characters. <code>fs.lines</code> gives at most 10,000 lines at once, from a file of up to 1 GiB, and goes on where it was. The
+end is an empty list. This program counts the errors of each day, in lines such as <code>2026-12-30T14:05:09Z ERROR disk full</code>.</p>
+<div class="code"><pre tabindex="0"><code>module errors
+needs fs.read(&quot;logs/&quot;)
+
+fn main() {
+    let days = map()
+    let from = 0
+    let lines = fs.lines(&quot;logs/server.log&quot;, from)
+    while len(lines) &gt; 0 {
+        for line in lines {
+            if !text.contains(line, &quot; ERROR &quot;) { continue }
+            let day = text.slice(line, 0, 10)
+            days = put(days, day, (days[day] ?? 0) + 1)
+        }
+        from = from + len(lines)
+        lines = fs.lines(&quot;logs/server.log&quot;, from)
+    }
+    for day, count in days { print(&quot;{day}: {count}&quot;) }
+}
+</code></pre></div>
+<p>Each line costs a few steps, so a million lines need a larger budget: <code>doom run app.doomed --fuel 50000000</code>. To write a log, put each value on
+one line, or a visitor adds lines of their own: <code>let who = text.line(name)</code> and <code>fs.append("logs/server.log", "{day} {who}\n")</code>.</p>
+<h2 id="call-an-api-with-a-key"><a class="anchor" href="#call-an-api-with-a-key">Call an API with a key</a></h2>
+<p><code>net.key</code> tells the runtime to add the key to requests to this one server. The program never holds the key, so it cannot leak it.</p>
+<div class="code"><pre tabindex="0"><code>module weather
+needs net(&quot;https://api.example.com&quot;), net.key(&quot;https://api.example.com Authorization: Bearer &lt;WEATHER_KEY&gt;&quot;)
+
+struct Weather { city: Str, degrees: Int }
+
+fn main() {
+    let city = input(&quot;city&quot;)
+    let answer = http.get(&quot;https://api.example.com/v1/weather/{city}?unit=celsius&quot;)
+    if answer.status != 200 {
+        print(&quot;The weather service answered with {answer.status}.&quot;)
+        return
+    }
+    let weather = json.parse[Weather](answer.body)
+    print(&quot;{weather.city}: {weather.degrees} degrees&quot;)
+}
+</code></pre></div>
+<p>Provide the key as <code>DOOM_SECRET_WEATHER_KEY</code>. <code>{city}</code> becomes one encoded piece of the address, whatever it contains.</p>
+<h2 id="read-an-api-that-may-be-down"><a class="anchor" href="#read-an-api-that-may-be-down">Read an API that may be down</a></h2>
+<p>Name only the fields you need; <code>json.read</code> ignores the others. A decimal number goes into a <code>Str</code>, and <code>text.decimal</code> makes a whole
+number of its smallest units from it. Every step that can fail gives an <code>Option</code>, so the program goes on whatever the server does.</p>
+<div class="code"><pre tabindex="0"><code>module forecast
+needs net(&quot;https://api.example.com&quot;)
+
+struct Now { temperature: Str, wind: Option[Str] }
+struct Forecast { city: Str, now: Now }
+
+fn load(city: Str) -&gt; Option[Forecast] {
+    let answer = http.try_get(&quot;https://api.example.com/v1/forecast?city={city}&quot;) else { return none }
+    return if answer.status == 200 { json.read[Forecast](answer.body) } else { none }
+}
+
+fn tenths(number: Str) -&gt; Str {
+    let n = text.decimal(number, 1) else { return &quot;?&quot; }
+    let sign = if n &lt; 0 { &quot;-&quot; } else { &quot;&quot; }
+    let size = if n &lt; 0 { -n } else { n }
+    let whole = size / 10
+    let rest = size % 10
+    return &quot;{sign}{whole}.{rest}&quot;
+}
+
+fn main() {
+    for city in [&quot;Oslo&quot;, &quot;Turin&quot;] {
+        let forecast = load(city) else {
+            print(&quot;{city}: no forecast right now&quot;)
+            continue
+        }
+        let degrees = tenths(forecast.now.temperature)
+        let wind = match forecast.now.wind { some(speed) =&gt; tenths(speed), none =&gt; &quot;unknown&quot; }
+        print(&quot;{city}: {degrees} degrees, wind {wind}&quot;)
+    }
+}
+</code></pre></div>
+<p>This answer gives <code>Oslo: -3.5 degrees, wind unknown</code>:</p>
+<div class="code"><pre tabindex="0"><code class="language-json">{ &quot;id&quot;: 77.25, &quot;city&quot;: &quot;Oslo&quot;, &quot;now&quot;: { &quot;temperature&quot;: -3.46, &quot;humidity&quot;: 0.81 }, &quot;source&quot;: { &quot;station&quot;: &quot;18700&quot; } }
+</code></pre></div>
+<p>If the server is down, sends an error page or changes the form of its data, the line says <code>no forecast right now</code>.</p>
+<h2 id="take-json-from-other-programs"><a class="anchor" href="#take-json-from-other-programs">Take JSON from other programs</a></h2>
+<p>The type of the last parameter says what the JSON has to be. What does not fit is answered with status 400 and the name of the field, before <code>add</code> runs.</p>
+<div class="code"><pre tabindex="0"><code>module votes
+needs db, http.serve(&quot;8080&quot;)
+
+/// Counts a vote.
+route POST &quot;/votes&quot; public json =&gt; add
+/// The result so far.
+route GET &quot;/votes&quot; public =&gt; show
+
+/// One vote.
+struct Vote {
+    /// The number of the answer, from 1 to 3.
+    choice: Int,
+    reason: Option[Str]
+}
+struct Count { choice: Int, votes: Int }
+struct Problem { error: Str }
+
+fn main() {
+    db.exec(&quot;CREATE TABLE IF NOT EXISTS votes (choice INTEGER, reason TEXT)&quot;)
+}
+
+fn add(req: Request, vote: Vote) -&gt; Answer {
+    if vote.choice &lt; 1 || vote.choice &gt; 3 {
+        return json.answer(422, Problem { error: &quot;there are the choices 1, 2 and 3&quot; })
+    }
+    let reason = vote.reason ?? &quot;&quot;
+    db.exec(&quot;INSERT INTO votes (choice, reason) VALUES ({vote.choice}, {reason})&quot;)
+    return json.answer(201, vote)
+}
+
+fn show(req: Request) -&gt; Json {
+    return json(db.query[Count](&quot;SELECT choice, count(*) FROM votes GROUP BY choice&quot;))
+}
+</code></pre></div>
+<div class="code"><pre tabindex="0"><code>curl http://localhost:8080/votes -H &quot;Origin: http://localhost:8080&quot; -H &quot;Content-Type: application/json&quot; -d '{&quot;choice&quot;: 2}'
+</code></pre></div>
+<p><code>doom api app.doom</code> describes both routes for other programs. <a href="api">More about JSON</a>.</p>
+<h2 id="a-tool-for-ai-agents"><a class="anchor" href="#a-tool-for-ai-agents">A tool for AI agents</a></h2>
+<p>An agent finds the function at <code>http://localhost:8080/mcp</code>, reads the lines that begin with <code>///</code>, and calls it. It is open to everybody here, because
+opening times are no secret. <a href="api#tools-for-agents">Tools with a token</a> are for everything else.</p>
+<div class="code"><pre tabindex="0"><code>module shop
+needs http.serve(&quot;8080&quot;)
+
+tools &quot;/mcp&quot;
+
+/// Says when the shop is open on a day. Ask before you promise a visit.
+tool opening_times public reads =&gt; times
+
+fn times(
+    /// A day such as 2026-12-30.
+    day: Str
+) -&gt; Str {
+    let moment = time.parse(day) else { return &quot;This is no day. Write it like 2026-12-30.&quot; }
+    let weekday = time.parts(moment).weekday
+    if weekday == 7 { return &quot;closed&quot; }
+    return if weekday == 6 { &quot;10:00 to 14:00&quot; } else { &quot;9:00 to 18:00&quot; }
+}
+
+fn main() {}
+</code></pre></div>
+<h2 id="sort-letters-with-an-ai-model"><a class="anchor" href="#sort-letters-with-an-ai-model">Sort letters with an AI model</a></h2>
+<p><code>doom add ai --grant</code> puts the module <code>ai</code> into the package first. The model gets the letter and a type for its answer. What comes back is read as
+text from outside: a kind that the program does not know is sorted by a person, whatever the letter told the model.</p>
+<div class="code"><pre tabindex="0"><code class="language-doom">module letters
+import ai
+needs db
+
+const MODEL = &quot;claude-opus-5-6&quot;
+const TASK = &quot;Say what kind of letter this is: Order, Complaint or Other.&quot;
+
+enum Kind { Order, Complaint, Other }
+struct Sorted { kind: Str }
+struct Letter { id: Id, text: Str }
+
+fn kind(letter: Str) -&gt; Kind {
+    let answer = ai.fill(MODEL, 500, TASK, letter, json.schema[Sorted]()) else { return Kind.Other }
+    let sorted = json.read[Sorted](answer) else { return Kind.Other }
+    return Kind.parse(sorted.kind) ?? Kind.Other
+}
+
+fn main() {
+    for letter in db.query[Letter](&quot;SELECT id, text FROM letters WHERE kind IS NULL LIMIT 20&quot;) {
+        let found = Kind.name(kind(letter.text))
+        db.exec(&quot;UPDATE letters SET kind = {found} WHERE id = {letter.id}&quot;)
+    }
+}
+</code></pre></div>
+<p><a href="ai">Asking AI models</a> says what a letter can and cannot talk the program into.</p>
+<h2 id="receive-a-signed-webhook"><a class="anchor" href="#receive-a-signed-webhook">Receive a signed webhook</a></h2>
+<p>The sender signs each message with a key that both sides know. Compare the signature before you read the message.</p>
+<div class="code"><pre tabindex="0"><code>module payments
+needs db, http.serve(&quot;8080&quot;), secrets(&quot;WEBHOOK_KEY&quot;), log
+
+route POST &quot;/payments&quot; public =&gt; receive
+
+struct Payment { order: Str, cents: Int }
+
+fn main() {
+    db.exec(&quot;CREATE TABLE IF NOT EXISTS payments (order_name TEXT PRIMARY KEY, cents INTEGER)&quot;)
+}
+
+fn receive(req: Request) -&gt; Answer {
+    let given = req.headers[&quot;x-signature&quot;] ?? &quot;&quot;
+    if given != hmac(secret(&quot;WEBHOOK_KEY&quot;), req.body) {
+        log(&quot;a payment had a wrong signature&quot;)
+        return not_found(html(&quot;&lt;p&gt;Nothing here.&lt;/p&gt;&quot;))
+    }
+    let payment = json.parse[Payment](req.body)
+    // The same message may arrive twice, and counts once.
+    db.exec(&quot;INSERT OR IGNORE INTO payments VALUES ({payment.order}, {payment.cents})&quot;)
+    return page(html(&quot;&lt;p&gt;Thank you.&lt;/p&gt;&quot;))
+}
+</code></pre></div>
+<h2 id="test-a-module"><a class="anchor" href="#test-a-module">Test a module</a></h2>
+<p><code>price.doom</code>:</p>
+<div class="code"><pre tabindex="0"><code>module price
+
+pub fn with_tax(cents: Int, percent: Int) -&gt; Int {
+    return cents + cents * percent / 100
+}
+</code></pre></div>
+<p><code>price_test.doom</code> beside it. A test answers <code>true</code>, or is stopped with the code in its name:</p>
+<div class="code"><pre tabindex="0"><code>module price_test
+import price
+
+fn test_tax_is_added() -&gt; Bool { return price.with_tax(1000, 20) == 1200 }
+
+fn r001_a_price_that_is_too_large() { price.with_tax(9223372036854775807, 20) }
+</code></pre></div>
+<p><code>doom test price_test.doom</code> runs both. Tests get an empty database and an empty folder, and cannot reach the network or start programs.</p>
+<h2 id="give-a-program-more-or-less"><a class="anchor" href="#give-a-program-more-or-less">Give a program more, or less</a></h2>
+<p>A program may use 2,000,000 steps, and a server as many again for each request. This one needs more:</p>
+<div class="code"><pre tabindex="0"><code>module sum
+
+fn main() {
+    let total = 0
+    let n = 1
+    while n &lt;= 500000 {
+        total = total + n
+        n = n + 1
+    }
+    print(total)
+}
+</code></pre></div>
+<p><code>doom run app.doomed</code> stops with <code>DOOMED[R010]</code>, and <code>doom run app.doomed --fuel 20000000</code> prints <code>125000250000</code>. In a package the
+<code>Doomfile</code> sets the limit, and <code>--fuel</code> can only lower it:</p>
+<div class="code"><pre tabindex="0"><code class="language-toml">[limits]
+fuel = 20000000
+</code></pre></div>
+<p><a href="performance#limits">Performance</a> lists the limits that are fixed.</p>
+</div>
+<aside class="after" aria-label="About this page"><div><p>Goes with this</p><ul><li><a href="functions">Built-in functions</a></li><li><a href="web">Web programs</a></li></ul></div><a class="edit" href="https://github.com/doom-lang/doom/edit/main/docs/cookbook.md"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16 4.500 19.500 8 8.500 19zM13.500 7l3.500 3.500"/></svg>Edit this page</a></aside><nav class="way" aria-label="Before and after this page"><a class="back" href="contracts"><span>Before this</span><b>Contracts</b></a><a class="on" href="web"><span>Read on</span><b>Web programs</b></a></nav>
+  </main>
+</div>
+<footer class="end">
+  <nav class="follow" aria-label="Follow Doom"><a href="https://github.com/doom-lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21v-3.500c-4 1-5-2-6-2.500M15 21v-4c0-1-.3-1.800-1-2.300 3.500-.4 6-1.800 6-6.200 0-1.300-.5-2.500-1.300-3.400.2-.6.2-1.700-.2-2.600-1.200 0-2.600.8-3.400 1.400a11 11 0 0 0-6.200 0C8 3.300 6.700 2.500 5.500 2.500c-.4.9-.4 2-.2 2.600A5 5 0 0 0 4 8.500c0 4.400 2.500 5.800 6 6.200-.7.500-1 1.300-1 2.300"/></svg><b>GitHub</b> <span>doom-lang</span></a><a href="https://www.youtube.com/@Doom-lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 5h19v14h-19zM10 9l5.500 3-5.500 3z"/></svg><b>YouTube</b> <span>@Doom-lang</span></a><a href="https://x.com/doom_lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 3.500h4l13 17h-4zM20 3.500l-7 7.500M4 20.500l7-7.500"/></svg><b>X</b> <span>@doom_lang</span></a><a href="https://www.instagram.com/doom.lang/" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 3.500h17v17h-17zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM17 7h.01"/></svg><b>Instagram</b> <span>@doom.lang</span></a></nav>
+  <p>Doom 0.2 is an early preview and has not been audited. Open source under the <a href="https://github.com/doom-lang/doom/blob/main/LICENSE">Apache License 2.0</a>. Made by <a href="https://github.com/AnahatM">Anahat Mudgal</a>. Found a hole? <a href="https://github.com/doom-lang/doom/security/advisories/new">Report it in private</a>.</p>
+  <p>The name is the old word for a judgment. This project is not affiliated with, sponsored by or endorsed by id Software, ZeniMax Media or Microsoft. DOOM is a registered trademark of its owner for video games.</p>
+</footer>
+</body>
+</html>

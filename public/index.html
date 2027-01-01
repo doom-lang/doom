@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doom: a secure programming language for people and AI agents</title>
+<meta name="description" content="A secure programming language that looks like Rust: SQL injection, leaked keys and broken access control do not compile. With accounts, live pages and AI tools.">
+<link rel="canonical" href="https://doom-lang.com/">
+<meta property="og:url" content="https://doom-lang.com/">
+<meta property="og:site_name" content="Doom">
+<meta property="og:title" content="Doom: the programming language with built-in security">
+<meta property="og:description" content="Security enforced at the machine level. Accounts, live pages and tools for AI agents are part of the language. Try to break it in your browser.">
+<meta property="og:image" content="https://doom-lang.com/assets/social-preview.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Insecure code is doomed. Doom, the programming language with built-in security">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#b4ff00">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script type="module" src="page.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://doom-lang.com/#site","url":"https://doom-lang.com/","name":"Doom","description":"A secure programming language that looks like Rust: SQL injection, leaked keys and broken access control do not compile. With accounts, live pages and AI tools.","inLanguage":"en","author":{"@type":"Person","name":"Anahat Mudgal","url":"https://github.com/AnahatM"},"publisher":{"@id":"https://doom-lang.com/#doom"}},{"@type":"Organization","@id":"https://doom-lang.com/#doom","name":"Doom","url":"https://doom-lang.com/","logo":"https://doom-lang.com/assets/logo.svg","founder":{"@type":"Person","name":"Anahat Mudgal","url":"https://github.com/AnahatM"},"sameAs":["https://github.com/doom-lang","https://www.youtube.com/@Doom-lang","https://x.com/doom_lang","https://www.instagram.com/doom.lang/"]},{"@type":"SoftwareSourceCode","name":"Doom","description":"A secure programming language that looks like Rust: SQL injection, leaked keys and broken access control do not compile. With accounts, live pages and AI tools.","url":"https://doom-lang.com/","codeRepository":"https://github.com/doom-lang/doom","version":"0.2.0","image":"https://doom-lang.com/assets/social-preview.jpg","programmingLanguage":"Rust","license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@type":"Person","name":"Anahat Mudgal","url":"https://github.com/AnahatM"},"about":{"@type":"ComputerLanguage","name":"Doom","url":"https://doom-lang.com/"}}]}</script>
+</head>
+<body class="home">
+<a class="skip" href="#try">Skip to the compiler</a>
+<canvas id="light" aria-hidden="true"></canvas>
+<header class="bar">
+  <a class="brand" href="./" aria-label="Doom"><svg viewBox="0 0 476 100" width="476" height="100" aria-hidden="true"><g transform="translate(0 0) scale(1.0)"><path d="M4 0L24 14V86L4 100z" fill="#b4ff00"/><path d="M29 17L58 0L100 50L58 100L29 83V62L52 72L72 50L52 28L29 38z" fill="#b4ff00"/><path d="M58 0L100 50H81z" fill="#e6ff94"/><path d="M58 100L100 50H81z" fill="#6fce0e"/></g><g transform="translate(118 30.00) scale(1.0000)" fill="#f4ffe0" fill-rule="evenodd"><path transform="translate(0 0)" d="M50-30L69-17V70H20L0 35L20 0H50zM50 17H31L21 35L31 53H50z"/><path transform="translate(79 0)" d="M0 35L20 0H58L78 35L58 70H20zM21 35L31 53H47L57 35L47 17H31z"/><path transform="translate(166 0)" d="M0 35L20 0H58L78 35L58 70H20zM21 35L31 53H47L57 35L47 17H31z"/><path transform="translate(254 0)" d="M0 0H40L52 13L64 0H88L104 19V70H85V26L78 17H71L61.500 28V70H42.500V28L33 17H19V70H0z"/></g></svg></a>
+  <nav aria-label="Main"><i aria-hidden="true"></i><a class="aside" href="#try">Try it</a><a class="aside" href="#machine">Machine</a><a class="aside" href="#attacks">Attacks</a><a class="aside" href="#examples">Arsenal</a><a class="aside" href="#lexicon">Lexicon</a><a href="docs/">Docs</a><a class="button" href="https://github.com/doom-lang/doom"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.530 15.590c.4.070.55-.170.55-.380l-.010-1.490c-2.010.370-2.530-.490-2.690-.940-.090-.230-.480-.940-.820-1.130-.280-.150-.680-.520-.010-.530.630-.010 1.080.580 1.230.820.720 1.210 1.870.870 2.330.660.070-.520.280-.870.510-1.070-1.780-.2-3.640-.890-3.640-3.950 0-.870.310-1.590.820-2.150-.080-.2-.360-1.020.080-2.120 0 0 .670-.210 2.200.820a7.420 7.420 0 0 1 4 0c1.530-1.040 2.200-.820 2.200-.820.440 1.100.160 1.920.080 2.120.510.560.820 1.270.820 2.150 0 3.070-1.870 3.750-3.650 3.950.290.250.540.730.540 1.480l-.010 2.200c0 .210.150.460.550.380A8 8 0 0 0 8 0"/></svg>GitHub</a></nav>
+  <span class="read" aria-hidden="true"></span>
+</header>
+<main>
+<div class="top">
+  <div class="spell" aria-hidden="true"><svg class="sigil" viewBox="0 0 640 640" aria-hidden="true"><g class="ring a"><circle cx="320" cy="320" r="312" fill="none" stroke-width="2"/><circle cx="320" cy="320" r="270" fill="none" stroke-width="1"/><path id="outer" d="M320 37a283 283 0 1 1-.1 0" fill="none" stroke="none"/><text font-size="25" stroke="none"><textPath href="#outer" textLength="1768">judge { label { check { seal { refuse { stop { doom { </textPath></text></g><g class="ring b"><path d="M320.0 72.0L320.0 54.9" stroke-width="1.6"/><path d="M337.3 72.6L337.9 63.6" stroke-width="1.6"/><path d="M354.5 74.4L355.8 65.5" stroke-width="1.6"/><path d="M371.6 77.4L373.4 68.6" stroke-width="1.6"/><path d="M388.4 81.6L390.8 73.0" stroke-width="1.6"/><path d="M404.8 87.0L410.7 70.9" stroke-width="1.6"/><path d="M420.9 93.4L424.5 85.2" stroke-width="1.6"/><path d="M436.4 101.0L440.7 93.1" stroke-width="1.6"/><path d="M451.4 109.7L456.2 102.1" stroke-width="1.6"/><path d="M465.8 119.4L471.1 112.1" stroke-width="1.6"/><path d="M479.4 130.0L490.4 116.9" stroke-width="1.6"/><path d="M492.3 141.6L498.5 135.1" stroke-width="1.6"/><path d="M504.3 154.1L511.0 148.0" stroke-width="1.6"/><path d="M515.4 167.3L522.5 161.8" stroke-width="1.6"/><path d="M525.6 181.3L533.1 176.3" stroke-width="1.6"/><path d="M534.8 196.0L549.6 187.5" stroke-width="1.6"/><path d="M542.9 211.3L551.0 207.3" stroke-width="1.6"/><path d="M549.9 227.1L558.3 223.7" stroke-width="1.6"/><path d="M555.9 243.4L564.4 240.6" stroke-width="1.6"/><path d="M560.6 260.0L569.4 257.8" stroke-width="1.6"/><path d="M564.2 276.9L581.1 274.0" stroke-width="1.6"/><path d="M566.6 294.1L575.6 293.1" stroke-width="1.6"/><path d="M567.8 311.3L576.8 311.0" stroke-width="1.6"/><path d="M567.8 328.7L576.8 329.0" stroke-width="1.6"/><path d="M566.6 345.9L575.6 346.9" stroke-width="1.6"/><path d="M564.2 363.1L581.1 366.0" stroke-width="1.6"/><path d="M560.6 380.0L569.4 382.2" stroke-width="1.6"/><path d="M555.9 396.6L564.4 399.4" stroke-width="1.6"/><path d="M549.9 412.9L558.3 416.3" stroke-width="1.6"/><path d="M542.9 428.7L551.0 432.7" stroke-width="1.6"/><path d="M534.8 444.0L549.6 452.5" stroke-width="1.6"/><path d="M525.6 458.7L533.1 463.7" stroke-width="1.6"/><path d="M515.4 472.7L522.5 478.2" stroke-width="1.6"/><path d="M504.3 485.9L511.0 492.0" stroke-width="1.6"/><path d="M492.3 498.4L498.5 504.9" stroke-width="1.6"/><path d="M479.4 510.0L490.4 523.1" stroke-width="1.6"/><path d="M465.8 520.6L471.1 527.9" stroke-width="1.6"/><path d="M451.4 530.3L456.2 537.9" stroke-width="1.6"/><path d="M436.4 539.0L440.7 546.9" stroke-width="1.6"/><path d="M420.9 546.6L424.5 554.8" stroke-width="1.6"/><path d="M404.8 553.0L410.7 569.1" stroke-width="1.6"/><path d="M388.4 558.4L390.8 567.0" stroke-width="1.6"/><path d="M371.6 562.6L373.4 571.4" stroke-width="1.6"/><path d="M354.5 565.6L355.8 574.5" stroke-width="1.6"/><path d="M337.3 567.4L337.9 576.4" stroke-width="1.6"/><path d="M320.0 568.0L320.0 585.1" stroke-width="1.6"/><path d="M302.7 567.4L302.1 576.4" stroke-width="1.6"/><path d="M285.5 565.6L284.2 574.5" stroke-width="1.6"/><path d="M268.4 562.6L266.6 571.4" stroke-width="1.6"/><path d="M251.6 558.4L249.2 567.0" stroke-width="1.6"/><path d="M235.2 553.0L229.3 569.1" stroke-width="1.6"/><path d="M219.1 546.6L215.5 554.8" stroke-width="1.6"/><path d="M203.6 539.0L199.3 546.9" stroke-width="1.6"/><path d="M188.6 530.3L183.8 537.9" stroke-width="1.6"/><path d="M174.2 520.6L168.9 527.9" stroke-width="1.6"/><path d="M160.6 510.0L149.6 523.1" stroke-width="1.6"/><path d="M147.7 498.4L141.5 504.9" stroke-width="1.6"/><path d="M135.7 485.9L129.0 492.0" stroke-width="1.6"/><path d="M124.6 472.7L117.5 478.2" stroke-width="1.6"/><path d="M114.4 458.7L106.9 463.7" stroke-width="1.6"/><path d="M105.2 444.0L90.4 452.5" stroke-width="1.6"/><path d="M97.1 428.7L89.0 432.7" stroke-width="1.6"/><path d="M90.1 412.9L81.7 416.3" stroke-width="1.6"/><path d="M84.1 396.6L75.6 399.4" stroke-width="1.6"/><path d="M79.4 380.0L70.6 382.2" stroke-width="1.6"/><path d="M75.8 363.1L58.9 366.0" stroke-width="1.6"/><path d="M73.4 345.9L64.4 346.9" stroke-width="1.6"/><path d="M72.2 328.7L63.2 329.0" stroke-width="1.6"/><path d="M72.2 311.3L63.2 311.0" stroke-width="1.6"/><path d="M73.4 294.1L64.4 293.1" stroke-width="1.6"/><path d="M75.8 276.9L58.9 274.0" stroke-width="1.6"/><path d="M79.4 260.0L70.6 257.8" stroke-width="1.6"/><path d="M84.1 243.4L75.6 240.6" stroke-width="1.6"/><path d="M90.1 227.1L81.7 223.7" stroke-width="1.6"/><path d="M97.1 211.3L89.0 207.3" stroke-width="1.6"/><path d="M105.2 196.0L90.4 187.4" stroke-width="1.6"/><path d="M114.4 181.3L106.9 176.3" stroke-width="1.6"/><path d="M124.6 167.3L117.5 161.8" stroke-width="1.6"/><path d="M135.7 154.1L129.0 148.0" stroke-width="1.6"/><path d="M147.7 141.6L141.5 135.1" stroke-width="1.6"/><path d="M160.6 130.0L149.6 116.9" stroke-width="1.6"/><path d="M174.2 119.4L168.9 112.1" stroke-width="1.6"/><path d="M188.6 109.7L183.8 102.1" stroke-width="1.6"/><path d="M203.6 101.0L199.3 93.1" stroke-width="1.6"/><path d="M219.1 93.4L215.5 85.2" stroke-width="1.6"/><path d="M235.2 87.0L229.3 70.9" stroke-width="1.6"/><path d="M251.6 81.6L249.2 73.0" stroke-width="1.6"/><path d="M268.4 77.4L266.6 68.6" stroke-width="1.6"/><path d="M285.5 74.4L284.2 65.5" stroke-width="1.6"/><path d="M302.7 72.6L302.1 63.6" stroke-width="1.6"/><circle cx="320" cy="320" r="246" fill="none" stroke-width="1.4"/></g><g class="ring c"><path d="M320.0 88.0L420.7 529.0L138.6 175.4L546.2 371.6L93.8 371.6L501.4 175.4L219.3 529.0z" fill="none" stroke-width="1.6"/><circle cx="320" cy="320" r="232" fill="none" stroke-width="1"/><g transform="translate(320.0 88.0)"><circle r="21" stroke-width="2" class="knot"/><text text-anchor="middle" dominant-baseline="central" font-size="17" stroke="none">db</text></g><g transform="translate(501.4 175.4)"><circle r="21" stroke-width="2" class="knot"/><text text-anchor="middle" dominant-baseline="central" font-size="17" stroke="none">fs</text></g><g transform="translate(546.2 371.6)"><circle r="21" stroke-width="2" class="knot"/><text text-anchor="middle" dominant-baseline="central" font-size="17" stroke="none">net</text></g><g transform="translate(420.7 529.0)"><circle r="21" stroke-width="2" class="knot"/><text text-anchor="middle" dominant-baseline="central" font-size="17" stroke="none">log</text></g><g transform="translate(219.3 529.0)"><circle r="21" stroke-width="2" class="knot"/><text text-anchor="middle" dominant-baseline="central" font-size="17" stroke="none">key</text></g><g transform="translate(93.8 371.6)"><circle r="21" stroke-width="2" class="knot"/><text text-anchor="middle" dominant-baseline="central" font-size="17" stroke="none">web</text></g><g transform="translate(138.6 175.4)"><circle r="21" stroke-width="2" class="knot"/><text text-anchor="middle" dominant-baseline="central" font-size="17" stroke="none">run</text></g></g><g class="ring d"><circle cx="320" cy="320" r="150" fill="none" stroke-width="1.4"/><circle cx="320" cy="320" r="118" fill="none" stroke-width="1" stroke-dasharray="3 9"/><path id="inner" d="M320 191a129 129 0 1 1-.1 0" fill="none" stroke="none"/><text font-size="17" stroke="none"><textPath href="#inner" textLength="805">untrusted + secret + personal + </textPath></text></g></svg><img src="assets/blade.svg" alt="" width="640" height="640"></div>
+  <div class="hero">
+    <h1><span>Insecure code</span> <span>is doomed.</span></h1>
+    <p class="pitch">Doom is a programming language with <b>built-in security</b>, enforced at the <b>machine level</b>. Injection, leaked keys and broken access control never run.</p>
+    <div class="get">
+      <div class="tabs" role="tablist" aria-label="How to install">
+        <button type="button" role="tab" id="tab-agent" aria-controls="get-agent" aria-selected="true">Agent</button>
+        <button type="button" role="tab" id="tab-terminal" aria-controls="get-terminal" aria-selected="false" tabindex="-1">macOS and Linux</button>
+        <button type="button" role="tab" id="tab-windows" aria-controls="get-windows" aria-selected="false" tabindex="-1">Windows</button>
+      </div>
+      <div class="ask pane" role="tabpanel" id="get-agent" aria-labelledby="tab-agent"><code id="ask">Set up Doom from https://github.com/doom-lang/doom and read its skill.</code><button type="button" class="press" data-copy="ask">Copy</button></div>
+      <div class="ask pane" role="tabpanel" id="get-terminal" aria-labelledby="tab-terminal" hidden><code id="shell">curl -fsSL https://raw.githubusercontent.com/doom-lang/doom/main/install.sh | sh</code><button type="button" class="press" data-copy="shell">Copy</button></div>
+      <div class="ask pane" role="tabpanel" id="get-windows" aria-labelledby="tab-windows" hidden><code id="power">irm https://raw.githubusercontent.com/doom-lang/doom/main/install.ps1 | iex</code><button type="button" class="press" data-copy="power">Copy</button></div>
+    </div>
+    <p class="actions"><a class="button" href="docs/getting-started">Get started</a><a class="button dark" href="docs/">Read the docs</a></p>
+  </div>
+</div>
+
+<ul class="band">
+  <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3M12.500 15H17"/></svg><b>Injection</b><span>doomed</span></li>
+  <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 11a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9zM10.700 12.300L20 3M15.500 7.500l3 3M18 5l2.500 2.500"/></svg><b>Leaked keys</b><span>doomed</span></li>
+  <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9zM3.500 21c0-8 17-8 17 0"/></svg><b>Other people's data</b><span>doomed</span></li>
+  <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5M9.500 13h6M9.500 17h6"/></svg><b>Undeclared access</b><span>doomed</span></li>
+</ul>
+
+<section class="row " id="try" aria-labelledby="try-title">
+  <header class="rail"><h2 id="try-title">Threats meet their doom</h2><p>Pick one, or bring your own. This is the real compiler, live in your browser.</p></header>
+  <div class="stage">
+<div class="tabs attempts" role="group" aria-label="Threats to start from"><button type="button" data-attempt="0" aria-pressed="true">Leaked key</button><button type="button" data-attempt="1" aria-pressed="false">SQL injection</button><button type="button" data-attempt="2" aria-pressed="false">Someone&#x27;s order</button><button type="button" data-attempt="3" aria-pressed="false">Counting ids</button><button type="button" data-attempt="4" aria-pressed="false">Joined name</button><button type="button" data-attempt="5" aria-pressed="false">Shell</button><button type="button" data-attempt="6" aria-pressed="false">Guessing a PIN</button><button type="button" data-attempt="7" aria-pressed="false">Tool for agents</button></div>
+  <div class="bench pane">
+    <div class="editor">
+      <div class="paper"><pre aria-hidden="true"><code id="paint">module report
+needs secrets(&quot;API_KEY&quot;), net(&quot;api.example.com&quot;)
+
+fn wrap(x: Str) -&gt; Str { return &quot;daily report {x}&quot; }
+
+fn main() {
+    let key = secret(&quot;API_KEY&quot;)
+    net.send(&quot;api.example.com&quot;, wrap(key))
+    net.send(input(&quot;host&quot;), &quot;ping&quot;)
+}</code></pre><textarea id="code" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Program in Doom" aria-describedby="where">module report
+needs secrets(&quot;API_KEY&quot;), net(&quot;api.example.com&quot;)
+
+fn wrap(x: Str) -&gt; Str { return &quot;daily report {x}&quot; }
+
+fn main() {
+    let key = secret(&quot;API_KEY&quot;)
+    net.send(&quot;api.example.com&quot;, wrap(key))
+    net.send(input(&quot;host&quot;), &quot;ping&quot;)
+}</textarea></div>
+    </div>
+    <div class="verdict" id="verdict" aria-live="polite"><p class="word refused" data-word="Refused">Refused</p><p>It never runs.</p><ul><li><a href="#code" data-line="8">Line 8</a> <a class="rule" href="docs/errors#b030">B030</a> secret value flows into net.send(); secrets may only be printed (redacted) or hashed</li><li><a href="#code" data-line="9">Line 9</a> <a class="rule" href="docs/errors#b031">B031</a> untrusted value chooses the network destination in net.send()</li></ul></div>
+  </div>
+  <p id="where"><b id="count">0</b> <span>doomed by you so far</span></p>
+  </div>
+</section>
+
+<section class="oath "><p>Trust nobody.<br>Not even the compiler.</p></section>
+
+<section class="row chart" data-runes="judged by the compiler judged by the judge judged by the machine" id="judgment" aria-labelledby="judgment-title">
+  <header class="rail"><h2 id="judgment-title">Judged three times</h2><p>The compiler. The judge. The machine. None of them takes the word of the one before.</p></header>
+  <div class="stage">
+  <ol>
+    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M13.500 4l-3 16"/></svg><b>Your code</b><span>app.doom</span></li>
+    <li class="gated"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21h14M6 17h12v-4h-4V8.500a3.500 3.500 0 1 0-4 0V13H6z"/></svg><b>Compiler</b><span>doom build</span><em><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.500h8l5.500 5.500v8L16 21.500H8L2.500 16V8zM8.500 8.500l7 7M15.500 8.500l-7 7"/></svg>refused</em></li>
+    <li class="gated"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M6 21h12M4 7h16M4.500 7l-3 7h6zM19.500 7l-3 7h6z"/></svg><b>Judge</b><span>app.doomed</span><em><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.500h8l5.500 5.500v8L16 21.500H8L2.500 16V8zM8.500 8.500l7 7M15.500 8.500l-7 7"/></svg>rejected</em></li>
+    <li class="gated"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6zM10 10h4v4h-4zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><b>Machine</b><span>doom run</span><em><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.500h8l5.500 5.500v8L16 21.500H8L2.500 16V8zM8.500 8.500l7 7M15.500 8.500l-7 7"/></svg>stopped</em></li>
+    <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c4 4 4 14 0 18M12 3c-4 4-4 14 0 18"/></svg><b>The world</b><span>data, pages, network</span></li>
+  </ol>
+  </div>
+</section>
+
+<section class="oath "><p>Every value has a past.<br>The machine remembers.</p></section>
+
+<section class="row " id="machine" aria-labelledby="machine-title">
+  <header class="rail"><h2 id="machine-title">Enforced at the machine level</h2><p>Point at a value and see how far it gets.</p></header>
+  <div class="stage">
+<div class="flow pane" id="flow">
+    <canvas aria-hidden="true"></canvas>
+    <div class="from" role="group" aria-label="Choose a value">
+      <button type="button" data-from="[&quot;blocked&quot;, &quot;bound as a value&quot;, &quot;escaped&quot;, &quot;blocked&quot;, &quot;escaped&quot;]" aria-pressed="true"><b>A stranger's text</b><span>untrusted</span></button>
+      <button type="button" data-from="[&quot;blocked&quot;, &quot;blocked&quot;, &quot;blocked&quot;, &quot;blocked&quot;, &quot;[REDACTED]&quot;]" aria-pressed="false"><b>Your API key</b><span>secret</span></button>
+      <button type="button" data-from="[&quot;runs&quot;, &quot;stored&quot;, &quot;shown&quot;, &quot;connects&quot;, &quot;written&quot;]" aria-pressed="false"><b>Your own code</b><span>trusted</span></button>
+    </div>
+    <div class="gate" aria-hidden="true"><img src="assets/logo.svg" alt="" width="128" height="128"></div>
+    <ul class="to" aria-live="polite">
+      <li data-to><span>SQL statement</span><b>blocked</b></li>
+      <li data-to><span>SQL value</span><b>bound as a value</b></li>
+      <li data-to><span>Web page</span><b>escaped</b></li>
+      <li data-to><span>Choice of a server</span><b>blocked</b></li>
+      <li data-to><span>Log</span><b>escaped</b></li>
+    </ul>
+  </div>
+<ul class="laws">
+    <li class="pane"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8.500L21 12.500 12.500 21 3 11.500zM7.500 6.500a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg><b>Every value labelled</b></li>
+    <li class="pane"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5.500-3.500 9-8 11-4.500-2-8-5.500-8-11V5zM8.500 11.500l2.500 2.500 4.500-5"/></svg><b>Every effect checked</b></li>
+    <li class="pane"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM8 16l-1.500 6L12 19.500 17.500 22 16 16M9 10l2.200 2.200L15 8"/></svg><b>Every program sealed</b></li>
+    <li class="pane"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 0 10H7A5 5 0 0 1 7 7zM17 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z"/></svg><b>No off switch</b></li>
+  </ul>
+  </div>
+</section>
+
+<pre class="tide" data-rows="7" aria-hidden="true"></pre>
+<section class="row " id="forged" aria-labelledby="forged-title">
+  <header class="rail"><h2 id="forged-title">Forged? Doomed anyway</h2><p>Skip the compiler. Write the bytecode by hand. Seal it yourself. It still ends here.</p></header>
+  <div class="stage">
+<div class="rig pane" id="rig">
+    <ol class="tape" aria-label="Bytecode written by hand">
+      <li><code>CONST "q"</code><span>a text from the program</span></li>
+      <li><code>CALLB input</code><span>a text from a stranger</span></li>
+      <li><code>MKLIST 0</code><span>no parameters</span></li>
+      <li class="hit"><code>CALLB db.query</code><span>run the text as SQL</span></li>
+      <li class="never"><code>RET</code><span>never reached</span></li>
+    </ol>
+    <div class="core">
+      <p>Stack</p>
+      <ul class="stack" aria-live="polite"><li><code>[ ]</code><b>trusted</b></li><li class="foreign"><code>"SELECT * FROM users"</code><b>untrusted</b></li></ul>
+      <button type="button" id="replay" class="press">Run it again</button>
+    </div>
+    <div class="stop"><p class="word refused" data-word="Stopped">Stopped</p><p><code>DOOMED[R031]</code> A stranger's text was about to run as code. The machine stopped it before the database saw it.</p></div>
+  </div>
+  </div>
+</section>
+
+<section class="row matrix" data-runes="twenty attacks came and the machine did not move" id="attacks" aria-labelledby="attacks-title">
+  <header class="rail"><h2 id="attacks-title">Twenty attacks. Twenty doomed</h2><p>The same flaws in seven languages, with default settings.</p><a href="docs/compare">Run it yourself</a></header>
+  <div class="stage">
+  <ul class="waffle" aria-label="Attacks stopped, of twenty"><li><div class="squares" aria-hidden="true"><i data-flaw="sql" data-said="SQL built from strings: refused" class=held></i><i data-flaw="page" data-said="A visitor&#x27;s script in a page: safe" class=held></i><i data-flaw="command" data-said="A visitor&#x27;s text in a shell command: refused" class=held></i><i data-flaw="path" data-said="../ in a file name: stopped" class=held></i><i data-flaw="key" data-said="A key in the source: refused" class=held></i><i data-flaw="literal" data-said="A password in the source: refused" class=held></i><i data-flaw="log" data-said="A key written to the output: safe" class=held></i><i data-flaw="host" data-said="The visitor chooses the server: refused" class=held></i><i data-flaw="fast" data-said="A password under a fast hash: refused" class=held></i><i data-flaw="ignored" data-said="A password check nobody reads: refused" class=held></i><i data-flaw="missing" data-said="A value that is not there: refused" class=held></i><i data-flaw="outside" data-said="An index out of bounds: stopped" class=held></i><i data-flaw="overflow" data-said="A number that is too large: stopped" class=held></i><i data-flaw="freed" data-said="Memory used after it was freed: not possible" class=held></i><i data-flaw="race" data-said="Two threads, one counter: not possible" class=held></i><i data-flaw="library" data-said="A helper that reads private files: refused" class=held></i><i data-flaw="record" data-said="Somebody else&#x27;s record: refused" class=held></i><i data-flaw="endless" data-said="A loop without an end: stopped" class=held></i><i data-flaw="forged" data-said="A forged line of output: safe" class=held></i><i data-flaw="clear" data-said="A password stored as it is: refused" class=held></i></div><b>20</b><span>Doom</span></li><li><div class="squares" aria-hidden="true"><i data-flaw="missing" data-said="A value that is not there: stopped" class=held></i><i data-flaw="sql" data-said="SQL built from strings: through"></i><i data-flaw="page" data-said="A visitor&#x27;s script in a page: through"></i><i data-flaw="command" data-said="A visitor&#x27;s text in a shell command: through"></i><i data-flaw="path" data-said="../ in a file name: through"></i><i data-flaw="key" data-said="A key in the source: through"></i><i data-flaw="literal" data-said="A password in the source: through"></i><i data-flaw="log" data-said="A key written to the output: through"></i><i data-flaw="host" data-said="The visitor chooses the server: through"></i><i data-flaw="fast" data-said="A password under a fast hash: through"></i><i data-flaw="ignored" data-said="A password check nobody reads: through"></i><i data-flaw="outside" data-said="An index out of bounds: through"></i><i data-flaw="overflow" data-said="A number that is too large: through"></i><i data-flaw="freed" data-said="Memory used after it was freed: through"></i><i data-flaw="race" data-said="Two threads, one counter: through"></i><i data-flaw="library" data-said="A helper that reads private files: through"></i><i data-flaw="record" data-said="Somebody else&#x27;s record: through"></i><i data-flaw="endless" data-said="A loop without an end: through"></i><i data-flaw="forged" data-said="A forged line of output: through"></i><i data-flaw="clear" data-said="A password stored as it is: through"></i></div><b>1</b><span>C</span></li><li><div class="squares" aria-hidden="true"><i data-flaw="sql" data-said="SQL built from strings: through"></i><i data-flaw="page" data-said="A visitor&#x27;s script in a page: through"></i><i data-flaw="command" data-said="A visitor&#x27;s text in a shell command: through"></i><i data-flaw="path" data-said="../ in a file name: through"></i><i data-flaw="key" data-said="A key in the source: through"></i><i data-flaw="literal" data-said="A password in the source: through"></i><i data-flaw="log" data-said="A key written to the output: through"></i><i data-flaw="host" data-said="The visitor chooses the server: through"></i><i data-flaw="fast" data-said="A password under a fast hash: through"></i><i data-flaw="ignored" data-said="A password check nobody reads: through"></i><i data-flaw="missing" data-said="A value that is not there: through"></i><i data-flaw="outside" data-said="An index out of bounds: through"></i><i data-flaw="overflow" data-said="A number that is too large: through"></i><i data-flaw="freed" data-said="Memory used after it was freed: through"></i><i data-flaw="race" data-said="Two threads, one counter: through"></i><i data-flaw="library" data-said="A helper that reads private files: through"></i><i data-flaw="record" data-said="Somebody else&#x27;s record: through"></i><i data-flaw="endless" data-said="A loop without an end: through"></i><i data-flaw="forged" data-said="A forged line of output: through"></i><i data-flaw="clear" data-said="A password stored as it is: through"></i></div><b>0</b><span>C++</span></li><li><div class="squares" aria-hidden="true"><i data-flaw="missing" data-said="A value that is not there: refused" class=held></i><i data-flaw="outside" data-said="An index out of bounds: stopped" class=held></i><i data-flaw="freed" data-said="Memory used after it was freed: refused" class=held></i><i data-flaw="race" data-said="Two threads, one counter: refused" class=held></i><i data-flaw="sql" data-said="SQL built from strings: through"></i><i data-flaw="page" data-said="A visitor&#x27;s script in a page: through"></i><i data-flaw="command" data-said="A visitor&#x27;s text in a shell command: through"></i><i data-flaw="path" data-said="../ in a file name: through"></i><i data-flaw="key" data-said="A key in the source: through"></i><i data-flaw="literal" data-said="A password in the source: through"></i><i data-flaw="log" data-said="A key written to the output: through"></i><i data-flaw="host" data-said="The visitor chooses the server: through"></i><i data-flaw="fast" data-said="A password under a fast hash: through"></i><i data-flaw="ignored" data-said="A password check nobody reads: through"></i><i data-flaw="overflow" data-said="A number that is too large: through"></i><i data-flaw="library" data-said="A helper that reads private files: through"></i><i data-flaw="record" data-said="Somebody else&#x27;s record: through"></i><i data-flaw="endless" data-said="A loop without an end: through"></i><i data-flaw="forged" data-said="A forged line of output: through"></i><i data-flaw="clear" data-said="A password stored as it is: through"></i></div><b>4</b><span>Rust</span></li><li><div class="squares" aria-hidden="true"><i data-flaw="missing" data-said="A value that is not there: stopped" class=held></i><i data-flaw="outside" data-said="An index out of bounds: stopped" class=held></i><i data-flaw="overflow" data-said="A number that is too large: safe" class=held></i><i data-flaw="freed" data-said="Memory used after it was freed: safe" class=held></i><i data-flaw="race" data-said="Two threads, one counter: safe" class=held></i><i data-flaw="sql" data-said="SQL built from strings: through"></i><i data-flaw="page" data-said="A visitor&#x27;s script in a page: through"></i><i data-flaw="command" data-said="A visitor&#x27;s text in a shell command: through"></i><i data-flaw="path" data-said="../ in a file name: through"></i><i data-flaw="key" data-said="A key in the source: through"></i><i data-flaw="literal" data-said="A password in the source: through"></i><i data-flaw="log" data-said="A key written to the output: through"></i><i data-flaw="host" data-said="The visitor chooses the server: through"></i><i data-flaw="fast" data-said="A password under a fast hash: through"></i><i data-flaw="ignored" data-said="A password check nobody reads: through"></i><i data-flaw="library" data-said="A helper that reads private files: through"></i><i data-flaw="record" data-said="Somebody else&#x27;s record: through"></i><i data-flaw="endless" data-said="A loop without an end: through"></i><i data-flaw="forged" data-said="A forged line of output: through"></i><i data-flaw="clear" data-said="A password stored as it is: through"></i></div><b>5</b><span>Python</span></li><li><div class="squares" aria-hidden="true"><i data-flaw="missing" data-said="A value that is not there: stopped" class=held></i><i data-flaw="outside" data-said="An index out of bounds: stopped" class=held></i><i data-flaw="freed" data-said="Memory used after it was freed: safe" class=held></i><i data-flaw="sql" data-said="SQL built from strings: through"></i><i data-flaw="page" data-said="A visitor&#x27;s script in a page: through"></i><i data-flaw="command" data-said="A visitor&#x27;s text in a shell command: through"></i><i data-flaw="path" data-said="../ in a file name: through"></i><i data-flaw="key" data-said="A key in the source: through"></i><i data-flaw="literal" data-said="A password in the source: through"></i><i data-flaw="log" data-said="A key written to the output: through"></i><i data-flaw="host" data-said="The visitor chooses the server: through"></i><i data-flaw="fast" data-said="A password under a fast hash: through"></i><i data-flaw="ignored" data-said="A password check nobody reads: through"></i><i data-flaw="overflow" data-said="A number that is too large: through"></i><i data-flaw="race" data-said="Two threads, one counter: through"></i><i data-flaw="library" data-said="A helper that reads private files: through"></i><i data-flaw="record" data-said="Somebody else&#x27;s record: through"></i><i data-flaw="endless" data-said="A loop without an end: through"></i><i data-flaw="forged" data-said="A forged line of output: through"></i><i data-flaw="clear" data-said="A password stored as it is: through"></i></div><b>3</b><span>Java</span></li><li><div class="squares" aria-hidden="true"><i data-flaw="missing" data-said="A value that is not there: stopped" class=held></i><i data-flaw="outside" data-said="An index out of bounds: stopped" class=held></i><i data-flaw="freed" data-said="Memory used after it was freed: safe" class=held></i><i data-flaw="sql" data-said="SQL built from strings: through"></i><i data-flaw="page" data-said="A visitor&#x27;s script in a page: through"></i><i data-flaw="command" data-said="A visitor&#x27;s text in a shell command: through"></i><i data-flaw="path" data-said="../ in a file name: through"></i><i data-flaw="key" data-said="A key in the source: through"></i><i data-flaw="literal" data-said="A password in the source: through"></i><i data-flaw="log" data-said="A key written to the output: through"></i><i data-flaw="host" data-said="The visitor chooses the server: through"></i><i data-flaw="fast" data-said="A password under a fast hash: through"></i><i data-flaw="ignored" data-said="A password check nobody reads: through"></i><i data-flaw="overflow" data-said="A number that is too large: through"></i><i data-flaw="race" data-said="Two threads, one counter: through"></i><i data-flaw="library" data-said="A helper that reads private files: through"></i><i data-flaw="record" data-said="Somebody else&#x27;s record: through"></i><i data-flaw="endless" data-said="A loop without an end: through"></i><i data-flaw="forged" data-said="A forged line of output: through"></i><i data-flaw="clear" data-said="A password stored as it is: through"></i></div><b>3</b><span>C#</span></li></ul>
+  <p class="said" aria-live="polite">Point at a square to see the attack.</p>
+  <details><summary>Every attack, every language</summary><div class="scroll" tabindex="0" role="region" aria-labelledby="attacks-title"><table><thead><tr><th scope="col">Mistake</th><th scope="col">Doom</th><th scope="col">C</th><th scope="col">C++</th><th scope="col">Rust</th><th scope="col">Python</th><th scope="col">Java</th><th scope="col">C#</th></tr></thead><tbody><tr><th scope="row">SQL built from strings</th><td class="caught">refused</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td></tr><tr><th scope="row">A visitor&#x27;s script in a page</th><td class="caught">safe</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td></tr><tr><th scope="row">A visitor&#x27;s text in a shell command</th><td class="caught">refused</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td></tr><tr><th scope="row">../ in a file name</th><td class="caught">stopped</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td></tr><tr><th scope="row">A key in the source</th><td class="caught">refused</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td></tr><tr><th scope="row">A password in the source</th><td class="caught">refused</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td></tr><tr><th scope="row">A key written to the output</th><td class="caught">safe</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td></tr><tr><th scope="row">The visitor chooses the server</th><td class="caught">refused</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td></tr><tr><th scope="row">A password under a fast hash</th><td class="caught">refused</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td></tr><tr><th scope="row">A password check nobody reads</th><td class="caught">refused</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td></tr><tr><th scope="row">A value that is not there</th><td class="caught">refused</td><td class="caught">stopped</td><td class="through">through</td><td class="caught">refused</td><td class="caught">stopped</td><td class="caught">stopped</td><td class="caught">stopped</td></tr><tr><th scope="row">An index out of bounds</th><td class="caught">stopped</td><td class="through">through</td><td class="through">through</td><td class="caught">stopped</td><td class="caught">stopped</td><td class="caught">stopped</td><td class="caught">stopped</td></tr><tr><th scope="row">A number that is too large</th><td class="caught">stopped</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="caught">safe</td><td class="through">through</td><td class="through">through</td></tr><tr><th scope="row">Memory used after it was freed</th><td class="caught">cannot be written</td><td class="through">through</td><td class="through">through</td><td class="caught">refused</td><td class="caught">safe</td><td class="caught">safe</td><td class="caught">safe</td></tr><tr><th scope="row">Two threads, one counter</th><td class="caught">cannot be written</td><td class="through">through</td><td class="through">through</td><td class="caught">refused</td><td class="caught">safe</td><td class="through">through</td><td class="through">through</td></tr><tr><th scope="row">A helper that reads private files</th><td class="caught">refused</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td></tr><tr><th scope="row">Somebody else&#x27;s record</th><td class="caught">refused</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td></tr><tr><th scope="row">A loop without an end</th><td class="caught">stopped</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td></tr><tr><th scope="row">A forged line of output</th><td class="caught">safe</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td></tr><tr><th scope="row">A password stored as it is</th><td class="caught">refused</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td><td class="through">through</td></tr></tbody><tfoot><tr><th scope="row">Got through</th><td>0</td><td>19</td><td>20</td><td>16</td><td>15</td><td>17</td><td>17</td></tr></tfoot></table></div></details>
+  </div>
+</section>
+
+<section class="row kit" data-runes="take what you need and ship it sealed" id="examples" aria-labelledby="examples-title">
+  <header class="rail"><h2 id="examples-title">The arsenal</h2><p>Looks like Rust. No borrow checker. Web server, accounts, SQLite, HTTPS, JSON and signing are part of the language.</p><a href="docs/cookbook">More in the cookbook</a></header>
+  <div class="stage">
+  <div class="tabs" role="tablist" aria-label="Examples"><button type="button" role="tab" id="sample-0" aria-controls="panel-0" aria-selected="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4M12 15v2.500"/></svg>Accounts</button><button type="button" role="tab" id="sample-1" aria-controls="panel-1" aria-selected="false" tabindex=-1><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 8.500h18M6 6.300h.01M8.500 6.300h.01M7 12.500h10M7 16h6"/></svg>Live page</button><button type="button" role="tab" id="sample-2" aria-controls="panel-2" aria-selected="false" tabindex=-1><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v7H3zM3 13h18v7H3zM6.500 7.500h.01M6.500 16.500h.01M10 7.500h7M10 16.500h7"/></svg>Web API</button><button type="button" role="tab" id="sample-3" aria-controls="panel-3" aria-selected="false" tabindex=-1><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6zM10 10h4v4h-4zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>Tool for agents</button><button type="button" role="tab" id="sample-4" aria-controls="panel-4" aria-selected="false" tabindex=-1><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 11a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9zM10.700 12.300L20 3M15.500 7.500l3 3M18 5l2.500 2.500"/></svg>API keys</button><button type="button" role="tab" id="sample-5" aria-controls="panel-5" aria-selected="false" tabindex=-1><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5M9.500 13h6M9.500 17h6"/></svg>Files</button><button type="button" role="tab" id="sample-6" aria-controls="panel-6" aria-selected="false" tabindex=-1><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M6 21h12M4 7h16M4.500 7l-3 7h6zM19.500 7l-3 7h6z"/></svg>Contracts</button></div>
+  <div role="tabpanel" id="panel-0" aria-labelledby="sample-0"><p>One line. People join by e-mail, set up a second factor and see their sessions. Your program never sees a password.</p><pre class="sheet pane" tabindex="0"><code class="doom">module club
+needs db, http.serve(&quot;8080&quot;), mail(&quot;smtp.example.com&quot;)
+
+login &quot;/login&quot; accounts second_factor mail &quot;https://club.example.com&quot; open =&gt; frame
+route GET &quot;/&quot; login =&gt; home
+
+// The look around the pages that Doom makes.
+fn frame(title: Str, form: Html) -&gt; Html {
+    return html(&quot;&lt;main&gt;&lt;h1&gt;{title}&lt;/h1&gt;{form}&lt;/main&gt;&quot;)
+}
+
+fn home(req: Request, user: Str) -&gt; Html {
+    return html(&quot;&lt;h1&gt;Hello, {user}&lt;/h1&gt;&lt;a href=\&quot;/login/account\&quot;&gt;Your account&lt;/a&gt;&quot;)
+}
+
+fn main() {}</code></pre></div><div role="tabpanel" id="panel-1" aria-labelledby="sample-1" hidden><p>One word on the route, and the page follows what happens. You write no script, and nobody else gets one in.</p><pre class="sheet pane" tabindex="0"><code class="doom">module board
+needs db, http.serve(&quot;8080&quot;)
+
+route GET &quot;/&quot; public live &quot;10s&quot; =&gt; home
+route POST &quot;/notes&quot; public live =&gt; add
+
+struct Note { id: Id, text: Str }
+
+fn home(req: Request) -&gt; Html {
+    let notes = db.query[Note](&quot;SELECT id, text FROM notes ORDER BY rowid DESC LIMIT 50&quot;)
+    let rows = [html(&quot;&lt;li id=\&quot;note-{n.id}\&quot;&gt;{n.text}&lt;/li&gt;&quot;) for n in notes]
+    return html(&quot;&quot;&quot;
+        &lt;form method=&quot;post&quot; action=&quot;/notes&quot;&gt;
+        &lt;input name=&quot;text&quot; aria-label=&quot;Note&quot;&gt;&lt;button&gt;Pin it&lt;/button&gt;&lt;/form&gt;
+        &lt;ul&gt;{rows}&lt;/ul&gt;
+        &quot;&quot;&quot;)
+}
+
+fn add(req: Request) -&gt; Answer {
+    let id = id.new()
+    let text = req.form[&quot;text&quot;] ?? &quot;&quot;
+    db.exec(&quot;INSERT INTO notes (id, text) VALUES ({id}, {text})&quot;)
+    return redirect(&quot;/&quot;)
+}
+
+fn main() {
+    db.exec(&quot;CREATE TABLE IF NOT EXISTS notes (id TEXT PRIMARY KEY, text TEXT NOT NULL)&quot;)
+}</code></pre></div><div role="tabpanel" id="panel-2" aria-labelledby="sample-2" hidden><p>Every route says who may call it. A query that forgets whose data it wants does not compile.</p><pre class="sheet pane" tabindex="0"><code class="doom">module tasks
+needs db, http.serve(&quot;8080&quot;), secrets(&quot;TOKEN&quot;)
+
+route GET &quot;/tasks&quot; guard(caller) =&gt; list
+
+struct Task { id: Id, text: Str, done: Bool }
+
+fn caller(req: Request) -&gt; Option[Str] {
+    let given = req.headers[&quot;authorization&quot;] ?? &quot;&quot;
+    if secret.equals(given, &quot;Bearer &quot; + secret(&quot;TOKEN&quot;)) { return some(&quot;ann&quot;) }
+    return none
+}
+
+fn list(req: Request, user: Str) -&gt; Json {
+    let tasks = db.query[Task](&quot;SELECT id, text, done FROM tasks WHERE owner = {user}&quot;)
+    return json(tasks)
+}
+
+fn main() {
+    db.exec(&quot;CREATE TABLE tasks (id TEXT PRIMARY KEY, owner TEXT, text TEXT, done INT)&quot;)
+}</code></pre></div><div role="tabpanel" id="panel-3" aria-labelledby="sample-3" hidden><p>Agents call it over the Model Context Protocol. It says that it only reads, and the compiler holds it to that.</p><pre class="sheet pane" tabindex="0"><code class="doom">module notes
+needs db, http.serve(&quot;8080&quot;), secrets(&quot;TOKEN&quot;)
+
+tools &quot;/mcp&quot;
+
+/// Finds the notes of a person that hold a word.
+tool find_notes guard(caller) reads =&gt; find_notes
+
+struct Note { text: Str }
+
+fn caller(req: Request) -&gt; Option[Str] {
+    let given = req.headers[&quot;authorization&quot;] ?? &quot;&quot;
+    return if secret.equals(given, &quot;Bearer &quot; + secret(&quot;TOKEN&quot;)) { some(&quot;ann&quot;) } else { none }
+}
+
+fn find_notes(
+    user: Str,
+    /// The word to look for.
+    word: Str
+) -&gt; Json {
+    let part = &quot;%{word}%&quot;
+    return json(db.query[Note](&quot;SELECT text FROM notes WHERE owner = {user} AND text LIKE {part}&quot;))
+}
+
+fn main() {
+    db.exec(&quot;CREATE TABLE IF NOT EXISTS notes (owner TEXT NOT NULL, text TEXT NOT NULL)&quot;)
+}</code></pre></div><div role="tabpanel" id="panel-4" aria-labelledby="sample-4" hidden><p>The machine adds the key to requests for one server. The program never holds it, so it cannot leak it.</p><pre class="sheet pane" tabindex="0"><code class="doom">module weather
+needs net(&quot;https://api.example.com&quot;)
+needs net.key(&quot;https://api.example.com Authorization: Bearer &lt;WEATHER_KEY&gt;&quot;)
+
+struct Report { city: Str, degrees: Int }
+
+fn main() {
+    let city = input(&quot;city&quot;)
+    let answer = http.get(&quot;https://api.example.com/today/{city}&quot;)
+    if answer.status == 200 {
+        let report = json.parse[Report](answer.body)
+        let degrees = report.degrees
+        print(&quot;{city}: {degrees} degrees&quot;)
+    }
+}</code></pre></div><div role="tabpanel" id="panel-5" aria-labelledby="sample-5" hidden><p>A program opens the folders it names. No path, link or trick leads out of them.</p><pre class="sheet pane" tabindex="0"><code class="doom">module report
+needs fs.read(&quot;data/&quot;), fs.write(&quot;out/&quot;)
+
+struct Sale { region: Str, cents: Int }
+
+fn main() {
+    let file = input(&quot;file&quot;)
+    let total = 0
+    for sale in json.parse[List[Sale]](fs.read(&quot;data/{file}&quot;)) {
+        total = total + sale.cents
+    }
+    fs.write(&quot;out/total.html&quot;, html(&quot;&lt;p&gt;Total: {total}&lt;/p&gt;&quot;))
+}</code></pre></div><div role="tabpanel" id="panel-6" aria-labelledby="sample-6" hidden><p>Say what must hold. Doom proves it while it builds, or the machine checks it on every call.</p><pre class="sheet pane" tabindex="0"><code class="doom">module bank
+
+fn withdraw(balance: Int, amount: Int) -&gt; Int
+    requires amount &gt; 0
+    requires amount &lt;= balance
+    ensures result &gt;= 0
+{
+    return balance - amount
+}
+
+fn main() {
+    let left = withdraw(100, 30)
+    print(&quot;left: {left}&quot;)
+}</code></pre></div>
+  </div>
+</section>
+
+<section class="row built" id="built" aria-labelledby="built-title">
+  <header class="rail"><h2 id="built-title">Three apps. No&nbsp;script of&nbsp;yours</h2><p>Pages, forms, tables and charts come with Doom. So do the parts where apps usually break.</p><a href="docs/ui">The library for pages</a></header>
+  <div class="stage">
+  <div class="deck"><picture data-at="0"><source media="(max-width: 52rem)" srcset="apps/ledger-phone.webp" width="480" height="935"><img src="apps/ledger.webp" alt="An invoice in Ledger, with its lines, the tax and the amount to pay" width="1280" height="824" loading="lazy" decoding="async"></picture><picture data-at="1"><source media="(max-width: 52rem)" srcset="apps/helpdesk-phone.webp" width="480" height="935"><img src="apps/helpdesk.webp" alt="A ticket in Helpdesk, with a picture that a visitor sent and the answer" width="1280" height="824" loading="lazy" decoding="async"></picture><picture data-at="2"><source media="(max-width: 52rem)" srcset="apps/watchtower-phone.webp" width="480" height="935"><img src="apps/watchtower.webp" alt="Watchtower: six suspects, the attacks of each hour and what they tried" width="1280" height="824" loading="lazy" decoding="async"></picture></div>
+  <ul class="powers">
+    <li><button type="button" class="pane" data-window="0" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4M12 15v2.500"/></svg><b>Accounts in one line</b><span>Second factor, a way back in, all sessions.</span><code class="doom">login "/login" accounts second_factor => frame</code></button></li>
+    <li><button type="button" class="pane" data-window="1" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 8.500h18M6 6.300h.01M8.500 6.300h.01M7 12.500h10M7 16h6"/></svg><b>Live pages</b><span>Somebody answers, and every screen knows.</span><code class="doom">route GET "/desk/{ticket}" login shared live "10s" => work</code></button></li>
+    <li><button type="button" class="pane" data-window="2" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6zM10 10h4v4h-4zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><b>Tools for AI agents</b><span>“reads” is a promise. A DELETE does not compile.</span><code class="doom">tool find_suspects guard(client) shared reads => find_suspects</code></button></li>
+  </ul>
+  </div>
+</section>
+
+<section class="row reasons" data-runes="ask the judge and the judge gives a reason" id="reasons" aria-labelledby="reasons-title">
+  <header class="rail"><h2 id="reasons-title">It tells you why</h2><p>Which value breaks a promise. What a program may do that it could not do yesterday.</p><a href="docs/contracts">Contracts and proofs</a></header>
+  <div class="stage">
+  <div class="cases">
+    <div class="case pane"><p class="asked"><code>doom prove</code><span>before anybody runs it</span></p><pre tabindex="0"><code class="doom">fn size(asked: Int) -&gt; Int
+    ensures result &gt;= 1 &amp;&amp; result &lt;= 100
+{
+    if asked &gt; 100 { return 100 }
+    return asked
+}</code></pre><ul class="finds"><li><b>checked</b><span><code>result &gt;= 1 &amp;&amp; result &lt;= 100</code></span></li></ul><p class="because">this does not hold with <code>asked = 0</code></p></div>
+    <div class="case pane"><p class="asked"><code>doom review</code><span>before you say yes</span></p><ul class="finds"><li class="wider"><b>WIDER</b><span>GET /orders/all is new, for login, and everyone who is signed in shares its data</span></li><li class="wider"><b>WIDER</b><span>GET /invoices/{name} is new and open to everyone</span></li><li class="wider"><b>WIDER</b><span>module shop may now use fs.read(&quot;invoices/&quot;), in invoice</span></li><li class="look"><b>LOOK</b><span>shop.everything() runs SQL that is new: SELECT id, item FROM orders</span></li></ul></div>
+  </div>
+  </div>
+</section>
+
+<section class="row fast" aria-labelledby="fast-title"><header class="rail"><h2 id="fast-title">Swift judgment</h2><p>Every label and every effect checked, and still faster than Python in four of five tasks.</p><a href="docs/performance">All measurements</a></header><div class="stage"><ul class="race"><li><span>Start and print</span><i style="--part:0.299"><u></u></i><b>3.4× faster</b><span>6 ms, Python 20 ms</span></li><li><span>7 million calls</span><i style="--part:0.834"><u></u></i><b>1.2× faster</b><span>152 ms, Python 182 ms</span></li><li><span>Arithmetic in loops</span><i style="--part:0.364"><u></u></i><b>2.7× faster</b><span>164 ms, Python 449 ms</span></li><li><span>200 pages of HTML</span><i style="--part:1.000"><u></u></i><b class="slower">10% slower</b><span>91 ms, Python 82 ms</span></li><li><span>20,000 SQL statements</span><i style="--part:0.649"><u></u></i><b>1.5× faster</b><span>38 ms, Python 59 ms</span></li></ul></div></section>
+<section class="row best" data-runes="the best of all worlds enforced by one machine" id="lineage" aria-labelledby="lineage-title">
+  <header class="rail"><h2 id="lineage-title">Lineage</h2><p>The best ideas of seven languages. One machine to enforce them.</p></header>
+  <div class="stage">
+  <ul>
+    <li><b>Rust</b><span>Familiar syntax. No null, no memory bugs.</span></li>
+    <li><b>Rattle</b><span>Contracts, proved or checked.</span></li>
+    <li><b>Blood</b><span>Tests that find their own values.</span></li>
+    <li><b>Ur/Web</b><span>Safe queries and pages.</span></li>
+    <li><b>Pony</b><span>No power without permission.</span></li>
+    <li><b>Jif</b><span>Data that knows its owner.</span></li>
+    <li><b>Erlang</b><span>One request fails. The server stays up.</span></li>
+    <li><b>Doom</b><span>All of it, enforced by the machine.</span></li>
+  </ul>
+  </div>
+</section>
+
+<section class="oath deep" data-runes="no appeal no override no off switch"><p>No appeal.<br>No override.<br>No off switch.</p></section>
+
+<section class="row speak" id="lexicon" aria-labelledby="lexicon-title">
+  <header class="rail"><h2 id="lexicon-title">Speak Doom</h2><p>Seven words. Then you are one of us.</p><a href="docs/lexicon">The whole lexicon</a></header>
+  <div class="stage">
+  <div class="tabs" role="tablist" aria-label="Words" id="words"><button type="button" role="tab" id="word-0" aria-controls="word-panel-0" aria-selected="true">doom</button><button type="button" role="tab" id="word-1" aria-controls="word-panel-1" aria-selected="false" tabindex="-1">judge</button><button type="button" role="tab" id="word-2" aria-controls="word-panel-2" aria-selected="false" tabindex="-1">verdict</button><button type="button" role="tab" id="word-3" aria-controls="word-panel-3" aria-selected="false" tabindex="-1">sealed</button><button type="button" role="tab" id="word-4" aria-controls="word-panel-4" aria-selected="false" tabindex="-1">doomed</button><button type="button" role="tab" id="word-5" aria-controls="word-panel-5" aria-selected="false" tabindex="-1">Doomfile</button><button type="button" role="tab" id="word-6" aria-controls="word-panel-6" aria-selected="false" tabindex="-1">forged</button></div>
+  <div class="leaf"><div class="plate"><pre id="carved" aria-hidden="true"></pre><canvas id="relic" aria-hidden="true" hidden></canvas></div><div class="entries"><div role="tabpanel" id="word-panel-0" aria-labelledby="word-0" data-scene="-1"><p class="entry"><b>doom</b> <span>/duːm/</span> <em>noun</em></p><p class="means">A judgment. From the Old English <i lang="ang">dōm</i>: a law, a sentence, a decision.</p><p class="use">“Every program meets its doom before it meets your data.”</p></div><div role="tabpanel" id="word-panel-1" aria-labelledby="word-1" data-scene="0" hidden><p class="entry"><b>judge</b> <span>/dʒʌdʒ/</span> <em>noun, verb</em></p><p class="means">The part of Doom that checks a program nobody vouched for. Also what you do with <code>doom judge</code>.</p><p class="use">“Don’t trust the build. Judge it.”</p></div><div role="tabpanel" id="word-panel-2" aria-labelledby="word-2" data-scene="1" hidden><p class="entry"><b>verdict</b> <span>/ˈvɜːdɪkt/</span> <em>noun</em></p><p class="means">What the compiler found and repaired, line by line, kept inside the program.</p><p class="use">“What’s the verdict?” “Three repairs, no secrets out.”</p></div><div role="tabpanel" id="word-panel-3" aria-labelledby="word-3" data-scene="2" hidden><p class="entry"><b>sealed</b> <span>/siːld/</span> <em>adjective</em></p><p class="means">Judged, and closed. Change one byte and it never runs again.</p><p class="use">“Ship it sealed.”</p></div><div role="tabpanel" id="word-panel-4" aria-labelledby="word-4" data-scene="3" hidden><p class="entry"><b>doomed</b> <span>/duːmd/</span> <em>adjective</em></p><p class="means">Stopped by the machine, in the middle of the forbidden instruction.</p><p class="use">“Somebody tried an injection last night. Doomed.”</p></div><div role="tabpanel" id="word-panel-5" aria-labelledby="word-5" data-scene="4" hidden><p class="entry"><b>Doomfile</b> <span>/ˈduːmfaɪl/</span> <em>noun</em></p><p class="means">The short list of what a program may touch. Everything else is out of reach.</p><p class="use">“It’s not in the Doomfile, so it can’t.”</p></div><div role="tabpanel" id="word-panel-6" aria-labelledby="word-6" data-scene="5" hidden><p class="entry"><b>forged</b> <span>/fɔːdʒd/</span> <em>adjective</em></p><p class="means">Bytecode that no compiler made. It gets the same treatment as everybody else.</p><p class="use">“Forged? Doomed anyway.”</p></div></div></div>
+  </div>
+</section>
+
+<section class="row scrolls" data-runes="who can read this speaks doom" id="read" aria-labelledby="read-title">
+  <header class="rail"><h2 id="read-title">The scrolls</h2><p>One teaches you to write Doom. The other tells you why it exists.</p></header>
+  <div class="stage">
+  <ul>
+    <li class="pane">
+      <pre aria-hidden="true"><code class="doom">fn share(total: Int, people: Int) -> Int
+    requires total >= 0
+    requires people > 0
+    ensures result <= total
+{
+    return total / people
+}</code></pre>
+      <h3><a href="docs/beginners-guide">Your first five programs</a></h3>
+      <p>Five small programs, from splitting a bill to a message board on the web. You need no security knowledge.</p>
+      <p class="where"><span>18 minutes</span><a href="pdf/beginners-guide.pdf" aria-label="Your first five programs as a PDF">PDF</a></p>
+    </li>
+    <li class="pane">
+      <img src="assets/paper-flaws.png" alt="" width="1344" height="678" loading="lazy">
+      <h3><a href="docs/paper">Flaws are syntax errors</a></h3>
+      <p>Why a known flaw should be treated like a syntax error, how Doom does it, and how it was attacked.</p>
+      <p class="where"><span>57 minutes</span><a href="pdf/doom-paper.pdf" aria-label="Flaws are syntax errors as a PDF">PDF</a></p>
+    </li>
+  </ul>
+  </div>
+</section>
+
+<section class="row wear" data-runes="you were judged and you passed" id="wear" aria-labelledby="wear-title">
+  <header class="rail"><h2 id="wear-title">Wear the verdict</h2><p>You were judged, and you passed. Let them know.</p></header>
+  <div class="stage">
+  <div class="badges"><img src="assets/judged.svg" alt="Judged by Doom" width="168" height="28"><img src="assets/sealed.svg" alt="Sealed with Doom" width="168" height="28"></div>
+  <div class="ask pane"><code id="badge">[![Judged by Doom](https://doom-lang.com/assets/judged.svg)](https://doom-lang.com/)</code><button type="button" class="press" data-copy="badge">Copy</button></div>
+  </div>
+</section>
+</main>
+
+<section class="start" aria-labelledby="start-title" data-pool>
+  <pre class="tide ink" data-rows="34" aria-hidden="true"></pre>
+  <h2 id="start-title">Meet your doom</h2>
+  <p class="year">The definitive language for 2027</p>
+  <div class="split">
+    <div class="box"><pre tabindex="0"><code id="install">doom new shop
+cd shop
+doom test
+doom build
+doom run shop.doomed --input name=Ann</code></pre><button type="button" class="press" data-copy="install">Copy</button></div>
+    <ul class="guides"><li><a href="docs/getting-started"><b>Getting started</b><span>Install it, write a first program with a test, choose what to make</span></a></li><li><a href="docs/language"><b>The language</b><span>Types, capabilities, templates and secrets</span></a></li><li><a href="docs/contracts"><b>Contracts</b><span>Promises that the machine checks, and proofs</span></a></li><li><a href="docs/cookbook"><b>Cookbook</b><span>Short programs to copy</span></a></li><li><a href="docs/web"><b>Web programs</b><span>Pages, forms, uploads, pages that change without a reload, jobs</span></a></li><li><a href="docs/security"><b>Security model</b><span>Guarantees, and known limits</span></a></li></ul>
+  </div>
+</section>
+<footer class="end">
+  <nav class="follow" aria-label="Follow Doom"><a href="https://github.com/doom-lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21v-3.500c-4 1-5-2-6-2.500M15 21v-4c0-1-.3-1.800-1-2.300 3.500-.4 6-1.800 6-6.200 0-1.300-.5-2.500-1.300-3.400.2-.6.2-1.700-.2-2.600-1.200 0-2.600.8-3.400 1.400a11 11 0 0 0-6.200 0C8 3.300 6.700 2.500 5.500 2.500c-.4.9-.4 2-.2 2.600A5 5 0 0 0 4 8.500c0 4.400 2.500 5.800 6 6.200-.7.500-1 1.300-1 2.300"/></svg><b>GitHub</b> <span>doom-lang</span></a><a href="https://www.youtube.com/@Doom-lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 5h19v14h-19zM10 9l5.500 3-5.500 3z"/></svg><b>YouTube</b> <span>@Doom-lang</span></a><a href="https://x.com/doom_lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 3.500h4l13 17h-4zM20 3.500l-7 7.500M4 20.500l7-7.500"/></svg><b>X</b> <span>@doom_lang</span></a><a href="https://www.instagram.com/doom.lang/" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 3.500h17v17h-17zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM17 7h.01"/></svg><b>Instagram</b> <span>@doom.lang</span></a></nav>
+  <p>Doom 0.2 is an early preview and has not been audited. Open source under the <a href="https://github.com/doom-lang/doom/blob/main/LICENSE">Apache License 2.0</a>. Made by <a href="https://github.com/AnahatM">Anahat Mudgal</a>. Found a hole? <a href="https://github.com/doom-lang/doom/security/advisories/new">Report it in private</a>.</p>
+  <p>The name is the old word for a judgment. This project is not affiliated with, sponsored by or endorsed by id Software, ZeniMax Media or Microsoft. DOOM is a registered trademark of its owner for video games.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn Doom: a beginner&#x27;s guide in five programs</title>
+<meta name="description" content="Learn the Doom programming language with five small programs, from splitting a bill to a message board on the web. You need no security knowledge.">
+<link rel="canonical" href="https://doom-lang.com/docs/beginners-guide">
+<meta property="og:url" content="https://doom-lang.com/docs/beginners-guide">
+<meta property="og:site_name" content="Doom">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Learn Doom: a beginner&#x27;s guide in five programs">
+<meta property="og:description" content="Learn the Doom programming language with five small programs, from splitting a bill to a message board on the web. You need no security knowledge.">
+<meta property="og:image" content="https://doom-lang.com/assets/social-preview.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Insecure code is doomed. Doom, the programming language with built-in security">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#b4ff00">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script type="module" src="../guide.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Learn Doom: a beginner's guide in five programs","description":"Learn the Doom programming language with five small programs, from splitting a bill to a message board on the web. You need no security knowledge.","url":"https://doom-lang.com/docs/beginners-guide","mainEntityOfPage":"https://doom-lang.com/docs/beginners-guide","image":"https://doom-lang.com/assets/social-preview.jpg","inLanguage":"en","author":{"@type":"Person","name":"Anahat Mudgal","url":"https://github.com/AnahatM"},"isPartOf":{"@type":"WebSite","@id":"https://doom-lang.com/#site","name":"Doom","url":"https://doom-lang.com/"},"dateModified":"2027-01-01"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Doom","item":"https://doom-lang.com/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://doom-lang.com/docs/"},{"@type":"ListItem","position":3,"name":"Beginner's guide","item":"https://doom-lang.com/docs/beginners-guide"}]}]}</script>
+</head>
+<body class="guide article">
+<a class="skip" href="#text">Skip to the text</a>
+<header class="bar">
+  <a class="brand" href="../" aria-label="Doom"><svg viewBox="0 0 476 100" width="476" height="100" aria-hidden="true"><g transform="translate(0 0) scale(1.0)"><path d="M4 0L24 14V86L4 100z" fill="#b4ff00"/><path d="M29 17L58 0L100 50L58 100L29 83V62L52 72L72 50L52 28L29 38z" fill="#b4ff00"/><path d="M58 0L100 50H81z" fill="#e6ff94"/><path d="M58 100L100 50H81z" fill="#6fce0e"/></g><g transform="translate(118 30.00) scale(1.0000)" fill="#f4ffe0" fill-rule="evenodd"><path transform="translate(0 0)" d="M50-30L69-17V70H20L0 35L20 0H50zM50 17H31L21 35L31 53H50z"/><path transform="translate(79 0)" d="M0 35L20 0H58L78 35L58 70H20zM21 35L31 53H47L57 35L47 17H31z"/><path transform="translate(166 0)" d="M0 35L20 0H58L78 35L58 70H20zM21 35L31 53H47L57 35L47 17H31z"/><path transform="translate(254 0)" d="M0 0H40L52 13L64 0H88L104 19V70H85V26L78 17H71L61.500 28V70H42.500V28L33 17H19V70H0z"/></g></svg></a>
+  <button type="button" class="seek scripted" id="seek" aria-keyshortcuts="/ Control+K" aria-label="Search the documentation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 3.500a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM15.700 15.700L21 21"/></svg><span>Search</span><kbd>/</kbd></button>
+  <nav aria-label="Main"><i aria-hidden="true"></i><a href="../docs/" aria-current="true">Docs</a><a class="aside" href="../docs/cookbook">Cookbook</a><a class="aside" href="../docs/functions">Functions</a><a class="aside" href="../docs/errors">Error codes</a><a class="button" href="https://github.com/doom-lang/doom" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.530 15.590c.4.070.55-.170.55-.380l-.010-1.490c-2.010.370-2.530-.490-2.690-.940-.090-.230-.480-.940-.820-1.130-.280-.150-.680-.520-.010-.530.630-.010 1.080.580 1.230.820.720 1.210 1.870.870 2.330.660.070-.520.280-.870.510-1.070-1.780-.2-3.640-.890-3.640-3.950 0-.870.310-1.590.820-2.150-.080-.2-.360-1.020.080-2.120 0 0 .670-.210 2.200.820a7.420 7.420 0 0 1 4 0c1.530-1.040 2.200-.820 2.200-.820.440 1.100.160 1.920.080 2.120.510.560.820 1.270.820 2.150 0 3.070-1.870 3.750-3.650 3.950.290.250.540.730.540 1.480l-.010 2.200c0 .210.150.460.550.380A8 8 0 0 0 8 0"/></svg><span>GitHub</span></a></nav>
+  <span class="read" aria-hidden="true"></span>
+</header>
+<section class="lead" aria-labelledby="title" data-pool data-runes="who can read this speaks doom">
+  <pre class="tide ink" data-rows="22" aria-hidden="true"></pre>
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Docs</a></li><li><a href="./#start">Start</a></li><li aria-current="page">Beginner's guide</li></ol></nav>
+  <h1 id="title">How to write programs in Doom: a beginner’s guide in five examples</h1>
+  <p>Anahat Mudgal · Version 0.2.0 · January 2027 · 18 minutes to read</p>
+  <a class="button dark" href="../pdf/beginners-guide.pdf">Read it as a PDF</a>
+</section>
+
+<div class="shelf">
+  <nav class="contents" aria-label="Documentation"><details class="fold"><summary>All pages</summary><p id="menu-start">Start</p><ul aria-labelledby="menu-start"><li><a href="beginners-guide" aria-current=page>Beginner's guide</a></li><li><a href="getting-started">Getting started</a></li></ul><p id="menu-learn">Learn</p><ul aria-labelledby="menu-learn"><li><a href="short">On one page</a></li><li><a href="language">The language</a></li><li><a href="contracts">Contracts</a></li><li><a href="cookbook">Cookbook</a></li></ul><p id="menu-make">Make</p><ul aria-labelledby="menu-make"><li><a href="web">Web programs</a></li><li><a href="ui">Pages with ui</a></li><li><a href="database">Databases</a></li><li><a href="accounts">Accounts and e-mail</a></li><li><a href="api">APIs and agents</a></li><li><a href="ai">Asking AI models</a></li></ul><p id="menu-work">Work</p><ul aria-labelledby="menu-work"><li><a href="tools">Tools</a></li><li><a href="editors">Editors</a></li><li><a href="agents">Coding agents</a></li><li><a href="packages">Packages and deployment</a></li><li><a href="running">Running a program for others</a></li></ul><p id="menu-look-up">Look up</p><ul aria-labelledby="menu-look-up"><li><a href="functions">Built-in functions</a></li><li><a href="errors">Error codes</a></li><li><a href="spec">Specification</a></li><li><a href="lexicon">Lexicon</a></li></ul><p id="menu-understand">Understand</p><ul aria-labelledby="menu-understand"><li><a href="questions">Questions</a></li><li><a href="security">Security model</a></li><li><a href="architecture">Architecture</a></li><li><a href="performance">Performance</a></li><li><a href="compare">Comparison</a></li><li><a href="paper">The paper</a></li></ul><p id="menu-project">Project</p><ul aria-labelledby="menu-project"><li><a href="contributing">Contributing</a></li><li><a href="roadmap">Roadmap</a></li><li><a href="changelog">Changelog</a></li></ul></details></nav>
+  <nav class="here" aria-label="On this page"><details class="fold"><summary>On this page</summary><ul><li><a href="#before-you-start">Before you start</a></li><li><a href="#example-1-split-a-bill">Example 1: split a bill</a><ul><li><a href="#the-syntax">The syntax</a></li><li><a href="#make-a-mistake-on-purpose">Make a mistake on purpose</a></li><li><a href="#make-it-keep-a-promise">Make it keep a promise</a></li></ul></li><li><a href="#example-2-a-shopping-list">Example 2: a shopping list</a><ul><li><a href="#the-syntax_1">The syntax</a></li><li><a href="#make-a-mistake-on-purpose_1">Make a mistake on purpose</a></li></ul></li><li><a href="#example-3-a-diary-in-files">Example 3: a diary in files</a><ul><li><a href="#the-syntax_2">The syntax</a></li><li><a href="#make-a-mistake-on-purpose_2">Make a mistake on purpose</a></li></ul></li><li><a href="#example-4-a-contact-book-in-a-database">Example 4: a contact book in a database</a><ul><li><a href="#the-syntax_3">The syntax</a></li><li><a href="#try-to-break-in">Try to break in</a></li><li><a href="#make-a-mistake-on-purpose_3">Make a mistake on purpose</a></li></ul></li><li><a href="#example-5-a-message-board-on-the-web">Example 5: a message board on the web</a><ul><li><a href="#the-syntax_4">The syntax</a></li><li><a href="#try-to-break-in_1">Try to break in</a></li><li><a href="#make-a-mistake-on-purpose_4">Make a mistake on purpose</a></li><li><a href="#a-nicer-one-and-one-with-accounts">A nicer one, and one with accounts</a></li></ul></li><li><a href="#syntax-on-one-page">Syntax on one page</a></li><li><a href="#when-doom-says-no">When Doom says no</a></li><li><a href="#where-to-go-next">Where to go next</a></li></ul></details></nav>
+  <main id="text">
+
+<div class="prose">
+<p>Doom is a programming language with built-in security. You write ordinary code, and a program with a known security flaw does not build. This guide
+teaches the basics with five small programs. After it you can write one of your own that keeps data, reads files or answers a browser. You need no
+security knowledge to follow it.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Example</th>
+<th>What the program does</th>
+<th>What you learn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Split a bill</td>
+<td>Divides a bill between friends</td>
+<td>Variables, numbers, functions, <code>if</code>, promises</td>
+</tr>
+<tr>
+<td>2. Shopping list</td>
+<td>Adds up prices and finds things</td>
+<td>Structs, lists, loops, maps, <code>match</code></td>
+</tr>
+<tr>
+<td>3. Diary</td>
+<td>Keeps notes in files</td>
+<td>Files, and asking for permission with <code>needs</code></td>
+</tr>
+<tr>
+<td>4. Contact book</td>
+<td>Stores phone numbers</td>
+<td>Databases</td>
+</tr>
+<tr>
+<td>5. Message board</td>
+<td>Shows a web page with a form</td>
+<td>Web pages, and a way to accounts</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="before-you-start"><a class="anchor" href="#before-you-start">Before you start</a></h2>
+<p>One command installs Doom. On Windows, in PowerShell:</p>
+<div class="code"><pre tabindex="0"><code>irm https://raw.githubusercontent.com/doom-lang/doom/main/install.ps1 | iex
+</code></pre></div>
+<p>On macOS and Linux:</p>
+<div class="code"><pre tabindex="0"><code>curl -fsSL https://raw.githubusercontent.com/doom-lang/doom/main/install.sh | sh
+</code></pre></div>
+<p>You can also try Doom first without installing anything: <a href="https://doom-lang.com/">the web site</a> has the whole compiler in it. The commands in
+this guide are the same on every system. Writing and running a program takes three steps:</p>
+<ol>
+<li>Write the program in a text file whose name ends in <code>.doom</code>, such as <code>bill.doom</code>.</li>
+<li>Build it with <code>doom build bill.doom</code>. Doom checks the program and, if all is well, writes <code>bill.doomed</code>.</li>
+<li>Run the built file with <code>doom run bill.doomed</code>.</li>
+</ol>
+<p><code>doom check bill.doom</code> looks for mistakes and writes nothing. In VS Code, Neovim and Sublime Text you see them while you type; <code>doom guide editors</code> says how.</p>
+<p>Doom is an early preview: good for learning and experiments, and not yet for real services.</p>
+<h2 id="example-1-split-a-bill"><a class="anchor" href="#example-1-split-a-bill">Example 1: split a bill</a></h2>
+<p>This program divides a bill between friends and says what is left over. Save it as <code>bill.doom</code>.</p>
+<div class="code"><pre tabindex="0"><code>module bill
+
+// Divides the bill. Whole numbers only, so 100 / 3 is 33.
+fn share(total: Int, people: Int) -&gt; Int {
+    return total / people
+}
+
+fn main() {
+    let total = int(input(&quot;total&quot;))
+    let people = int(input(&quot;people&quot;))
+    if people &lt; 1 {
+        print(&quot;Somebody has to pay.&quot;)
+        return
+    }
+    let each = share(total, people)
+    let rest = total % people
+    print(&quot;Each person pays {each}.&quot;)
+    if rest &gt; 0 {
+        print(&quot;{rest} is left over.&quot;)
+    }
+}
+</code></pre></div>
+<p>Build it, then run it. Each <code>--input</code> gives the program one value:</p>
+<div class="code"><pre tabindex="0"><code>doom build bill.doom
+doom run bill.doomed --input total=100 --input people=3
+</code></pre></div>
+<p>It prints:</p>
+<div class="code"><pre tabindex="0"><code>Each person pays 33.
+1 is left over.
+</code></pre></div>
+<h3 id="the-syntax"><a class="anchor" href="#the-syntax">The syntax</a></h3>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 2"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>module bill</code></td>
+<td>Every program starts with its name. Use the name of the file.</td>
+</tr>
+<tr>
+<td><code>// Divides the bill.</code></td>
+<td>A comment. Doom ignores the rest of the line.</td>
+</tr>
+<tr>
+<td><code>fn share(total: Int, people: Int) -&gt; Int</code></td>
+<td>A function called <code>share</code>. It takes two whole numbers, and <code>-&gt; Int</code> says that it gives one back.</td>
+</tr>
+<tr>
+<td><code>return total / people</code></td>
+<td>Ends the function and gives back the result.</td>
+</tr>
+<tr>
+<td><code>fn main()</code></td>
+<td>The program starts here. Every program has one <code>main</code>.</td>
+</tr>
+<tr>
+<td><code>let total = ...</code></td>
+<td>Makes a variable. Doom works out its type. To change it later, write <code>total = 5</code> without <code>let</code>.</td>
+</tr>
+<tr>
+<td><code>input("total")</code></td>
+<td>Reads the value given with <code>--input</code>. It is always text.</td>
+</tr>
+<tr>
+<td><code>int(...)</code></td>
+<td>Turns text into a whole number.</td>
+</tr>
+<tr>
+<td><code>if people &lt; 1 { ... }</code></td>
+<td>Runs the block only if the condition is true. The braces are required.</td>
+</tr>
+<tr>
+<td><code>%</code></td>
+<td>The remainder of a division: <code>100 % 3</code> is 1.</td>
+</tr>
+<tr>
+<td><code>"Each person pays {each}."</code></td>
+<td>Puts the value of <code>each</code> into the text. The name of a variable can stand in the braces, or a field of it. Give anything else a name first, as <code>each</code> here.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Doom has whole numbers only, so count money in cents if you need them.</p>
+<h3 id="make-a-mistake-on-purpose"><a class="anchor" href="#make-a-mistake-on-purpose">Make a mistake on purpose</a></h3>
+<p>Forget the first <code>int(...)</code> and write <code>let total = input("total")</code>. Doom does not build the program, and it says where to look:</p>
+<div class="code"><pre tabindex="0"><code>bill.doom:15: error[B040]: argument 1 of 'share' is Int, found Str; read it with int(x), which stops if it is no number, or with text.decimal(x, 0), which gives an Option
+bill.doom:16: error[B040]: '%' needs Int, found Str; read it with int(x), which stops if it is no number, or with text.decimal(x, 0), which gives an Option
+build refused: no artifact was produced
+</code></pre></div>
+<p><code>Str</code> is the type of text. The number after the file name is the line, and behind the semicolon stands what to do.</p>
+<p>Wrong input is caught while the program runs. With <code>--input total=abc</code> it stops instead of guessing:</p>
+<div class="code"><pre tabindex="0"><code>DOOMED[R040]: input is not an integer (execution stopped, fail-closed)
+    at bill.doom:9 in main
+</code></pre></div>
+<p><strong>Your turn:</strong> add a tip in percent. One way is to read the bill into <code>bill</code>, and then write <code>let tip = bill * int(input("tip")) / 100</code> and <code>let total = bill + tip</code>.</p>
+<h3 id="make-it-keep-a-promise"><a class="anchor" href="#make-it-keep-a-promise">Make it keep a promise</a></h3>
+<p>A function can say what it needs and what it promises. Write three more lines between the head of <code>share</code> and its body:</p>
+<div class="code"><pre tabindex="0"><code>fn share(total: Int, people: Int) -&gt; Int
+    requires total &gt;= 0
+    requires people &gt; 0
+    ensures result &lt;= total
+{
+    return total / people
+}
+</code></pre></div>
+<p><code>requires</code> is what the caller has to see to, and <code>ensures</code> is what the function gives in return. <code>result</code> is the value it returns. Now ask Doom which
+of these can never go wrong:</p>
+<div class="code"><pre tabindex="0"><code>doom prove bill.doom
+</code></pre></div>
+<p>It answers:</p>
+<div class="code"><pre tabindex="0"><code>bill.doom:5: checked  requires  total &gt;= 0
+    the call in line 19, in 'main', does not show it: too little is known about 'total'
+    write around line 19:
+        if total &gt;= 0 { ... }
+bill.doom:6: proved   requires  people &gt; 0
+bill.doom:7: proved   ensures   result &lt;= total
+bill.doom:9: proved   division  total / people
+bill.doom:20: proved   division  total % people
+4 proved, 1 checked at run time
+</code></pre></div>
+<p><code>people &gt; 0</code> is proved, because <code>main</code> returns early if nobody pays. <code>total &gt;= 0</code> is up to whoever types the number, so the machine checks it in every
+call. With <code>--input total=-5</code> the program stops:</p>
+<div class="code"><pre tabindex="0"><code>DOOMED[R042]: a function was called in a way that its contract forbids (execution stopped, fail-closed)
+    at bill.doom:5 in share
+    called at bill.doom:19 in main
+</code></pre></div>
+<p><strong>Your turn:</strong> make it impossible to call <code>share</code> with a negative total. The answer says how. <code>if total &lt; 0 { return }</code> in <code>main</code> does the same, and
+then <code>doom prove</code> finds nothing left to check.</p>
+<h2 id="example-2-a-shopping-list"><a class="anchor" href="#example-2-a-shopping-list">Example 2: a shopping list</a></h2>
+<p>This program adds up a shopping list and tells you where to find something. Save it as <code>shopping.doom</code>.</p>
+<div class="code"><pre tabindex="0"><code>module shopping
+
+struct Item { name: Str, price: Int, count: Int }
+
+fn cost(item: Item) -&gt; Int {
+    return item.price * item.count
+}
+
+fn main() {
+    let items = [
+        Item { name: &quot;bread&quot;, price: 3, count: 2 },
+        Item { name: &quot;milk&quot;, price: 2, count: 4 },
+    ]
+    items = push(items, Item { name: &quot;cake&quot;, price: 15, count: 1 })
+
+    let total = 0
+    for item in items {
+        let price = cost(item)
+        print(&quot;{item.name}: {price}&quot;)
+        total = total + price
+    }
+    print(&quot;Total: {total}&quot;)
+
+    let shelves = put(put(map(), &quot;bread&quot;, &quot;shelf 1&quot;), &quot;milk&quot;, &quot;the fridge&quot;)
+    let wanted = input(&quot;find&quot;)
+    match shelves[wanted] {
+        some(place) =&gt; print(&quot;{wanted} is in {place}.&quot;),
+        none =&gt; print(&quot;No idea where {wanted} is.&quot;)
+    }
+}
+</code></pre></div>
+<p>Build it and run it:</p>
+<div class="code"><pre tabindex="0"><code>doom build shopping.doom
+doom run shopping.doomed --input find=milk
+</code></pre></div>
+<p>It prints:</p>
+<div class="code"><pre tabindex="0"><code>bread: 6
+milk: 8
+cake: 15
+Total: 29
+milk is in the fridge.
+</code></pre></div>
+<p>With <code>--input find=soap</code> the last line is <code>No idea where soap is.</code></p>
+<h3 id="the-syntax_1"><a class="anchor" href="#the-syntax_1">The syntax</a></h3>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 3"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>struct Item { name: Str, ... }</code></td>
+<td>Describes a thing with named parts, called fields. Here an item has a name, a price and a count.</td>
+</tr>
+<tr>
+<td><code>Item { name: "bread", price: 3, count: 2 }</code></td>
+<td>Makes one item. Every field needs a value.</td>
+</tr>
+<tr>
+<td><code>item.price</code></td>
+<td>Reads one field.</td>
+</tr>
+<tr>
+<td><code>[ ..., ... ]</code></td>
+<td>A list. All its items here have the type <code>Item</code>.</td>
+</tr>
+<tr>
+<td><code>items = push(items, ...)</code></td>
+<td><code>push</code> makes a new list with one more item. Store it in the variable to keep it.</td>
+</tr>
+<tr>
+<td><code>for item in items { ... }</code></td>
+<td>Runs the block once for each item.</td>
+</tr>
+<tr>
+<td><code>"{item.name}: {price}"</code></td>
+<td>Puts a field of the item and a variable into a text.</td>
+</tr>
+<tr>
+<td><code>map()</code></td>
+<td>An empty map. A map finds a value by its name, like a phone book.</td>
+</tr>
+<tr>
+<td><code>put(m, "bread", "shelf 1")</code></td>
+<td>Makes a new map with one more entry.</td>
+</tr>
+<tr>
+<td><code>shelves[wanted]</code></td>
+<td>Looks something up. The answer is <code>some(...)</code> if it is there and <code>none</code> if it is not.</td>
+</tr>
+<tr>
+<td><code>match ... { some(place) =&gt; ..., none =&gt; ... }</code></td>
+<td>Says what to do in each of the two cases.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="make-a-mistake-on-purpose_1"><a class="anchor" href="#make-a-mistake-on-purpose_1">Make a mistake on purpose</a></h3>
+<p>Delete the <code>none</code> line. In many languages the program would run, and fail on the day somebody looks for soap. Doom asks for the missing case now:</p>
+<div class="code"><pre tabindex="0"><code>shopping.doom:26: error[B001]: a match on an Option needs a 'some(name)' arm and a 'none' arm and no other, and a match on an enum needs an arm for each variant
+build refused: no artifact was produced
+</code></pre></div>
+<p>If you have an answer for that case, there is a shorter way. <code>let place = shelves[wanted] ?? "nowhere"</code> gives the text behind <code>??</code> where nothing was found.</p>
+<p><strong>Your turn:</strong> print <code>Over budget!</code> if the total is more than 20.</p>
+<h2 id="example-3-a-diary-in-files"><a class="anchor" href="#example-3-a-diary-in-files">Example 3: a diary in files</a></h2>
+<p>This program writes a note for a day into a file and reads it back. Save it as <code>diary.doom</code>.</p>
+<div class="code"><pre tabindex="0"><code>module diary
+needs fs.read(&quot;diary/&quot;), fs.write(&quot;diary/&quot;)
+
+fn main() {
+    let day = input(&quot;day&quot;)
+    let text = input(&quot;text&quot;)
+    if text != &quot;&quot; {
+        fs.write(&quot;diary/{day}.txt&quot;, text)
+        print(&quot;Saved.&quot;)
+    }
+    print(fs.read(&quot;diary/{day}.txt&quot;))
+}
+</code></pre></div>
+<p>Make the folder <code>diary</code> first, because the program doesn’t create it:</p>
+<div class="code"><pre tabindex="0"><code>mkdir diary
+doom build diary.doom
+doom run diary.doomed --input day=monday --input &quot;text=Planted tomatoes.&quot;
+</code></pre></div>
+<p>The build tells you what Doom protected on its own, in lines that say <code>hardened</code>:</p>
+<div class="code"><pre tabindex="0"><code>diary.doom:8: hardened: fs.write(): dynamic path is confined to the declared roots at run time
+diary.doom:11: hardened: fs.read(): dynamic path is confined to the declared roots at run time
+built diary.doomed  signed=no  capabilities: fs.read(&quot;diary/&quot;), fs.write(&quot;diary/&quot;)
+</code></pre></div>
+<p>The run prints:</p>
+<div class="code"><pre tabindex="0"><code>Saved.
+Planted tomatoes.
+</code></pre></div>
+<p>Run it again with only <code>--input day=monday</code>, and it reads the note from the file.</p>
+<h3 id="the-syntax_2"><a class="anchor" href="#the-syntax_2">The syntax</a></h3>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 4"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>needs fs.read("diary/"), fs.write("diary/")</code></td>
+<td>Asks for permission to read and write files, in this folder only. A program can’t touch any file without it.</td>
+</tr>
+<tr>
+<td><code>input("text")</code></td>
+<td>Gives empty text, <code>""</code>, if there is no <code>--input</code> with that name.</td>
+</tr>
+<tr>
+<td><code>text != ""</code></td>
+<td>True if the text is not empty. <code>!=</code> means “is different from” and <code>==</code> means “is the same as”.</td>
+</tr>
+<tr>
+<td><code>fs.write("diary/{day}.txt", text)</code></td>
+<td>Writes the text into the file. What was in the file before is replaced.</td>
+</tr>
+<tr>
+<td><code>fs.read(...)</code></td>
+<td>Reads the whole file as text.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <code>needs</code> line tells every reader what the program can do before they read the rest. The first two examples have no such line, so they can only calculate and print.</p>
+<h3 id="make-a-mistake-on-purpose_2"><a class="anchor" href="#make-a-mistake-on-purpose_2">Make a mistake on purpose</a></h3>
+<p>Delete the <code>needs</code> line and build again:</p>
+<div class="code"><pre tabindex="0"><code>diary.doom:7: error[B010]: 'fs.write' needs capability 'fs.write', which this module does not declare
+diary.doom:10: error[B010]: 'fs.read' needs capability 'fs.read', which this module does not declare
+build refused: no artifact was produced
+</code></pre></div>
+<p>Now put the line back, build, and try to get out of the folder with <code>--input day=../contacts</code>. In file names <code>..</code> means “one folder up”, and attackers
+use it to read files they shouldn’t see. The program has no check for this, and doesn’t need one:</p>
+<div class="code"><pre tabindex="0"><code>DOOMED[R021]: path escapes the granted roots (execution stopped, fail-closed)
+    at diary.doom:11 in main
+</code></pre></div>
+<p><strong>Your turn:</strong> allow only small letters in the name of the day. Write <code>let day = expect(input("day"), "[a-z]+")</code>. <code>expect</code> stops the program if the
+text doesn’t fit the pattern.</p>
+<h2 id="example-4-a-contact-book-in-a-database"><a class="anchor" href="#example-4-a-contact-book-in-a-database">Example 4: a contact book in a database</a></h2>
+<p>This program saves phone numbers in a database and finds them again. Doom has the SQLite database built in, so there is nothing to install. Save it as <code>contacts.doom</code>.</p>
+<div class="code"><pre tabindex="0"><code>module contacts
+needs db
+
+migrate &quot;001 contacts&quot; {
+    db.exec(&quot;CREATE TABLE contacts (id TEXT PRIMARY KEY, name TEXT NOT NULL, phone TEXT NOT NULL)&quot;)
+}
+
+struct Contact { name: Str, phone: Str }
+
+fn add(name: Str, phone: Str) {
+    let id = id.new()
+    db.exec(&quot;INSERT INTO contacts (id, name, phone) VALUES ({id}, {name}, {phone})&quot;)
+}
+
+fn find(name: Str) -&gt; List[Contact] {
+    return db.query[Contact](&quot;SELECT name, phone FROM contacts WHERE name = {name}&quot;)
+}
+
+fn main() {
+    let name = input(&quot;name&quot;)
+    let phone = input(&quot;phone&quot;)
+    if phone != &quot;&quot; {
+        add(name, phone)
+    }
+    let found = find(name)
+    let count = len(found)
+    print(&quot;Found: {count}&quot;)
+    for contact in found {
+        print(&quot;{contact.name}: {contact.phone}&quot;)
+    }
+}
+</code></pre></div>
+<p>Save a number first, then look it up:</p>
+<div class="code"><pre tabindex="0"><code>doom build contacts.doom
+doom run contacts.doomed --db contacts.db --input name=Ann --input phone=555-0101
+doom run contacts.doomed --db contacts.db --input name=Ann
+</code></pre></div>
+<p>Both runs print:</p>
+<div class="code"><pre tabindex="0"><code>Found: 1
+Ann: 555-0101
+</code></pre></div>
+<p><code>--db contacts.db</code> names the file that keeps the data. Without it, the database is empty at each start and gone at the end.</p>
+<h3 id="the-syntax_3"><a class="anchor" href="#the-syntax_3">The syntax</a></h3>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 5"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>needs db</code></td>
+<td>Asks for permission to use the database.</td>
+</tr>
+<tr>
+<td><code>migrate "001 contacts" { ... }</code></td>
+<td>Makes the table. It runs once for each database, before <code>main</code>. To change the table later, write a second one below it.</td>
+</tr>
+<tr>
+<td><code>fn add(name: Str, phone: Str)</code></td>
+<td>A function without <code>-&gt;</code> gives nothing back.</td>
+</tr>
+<tr>
+<td><code>id.new()</code></td>
+<td>Makes a random id for the new contact. Nobody can guess it.</td>
+</tr>
+<tr>
+<td><code>db.exec("...")</code></td>
+<td>Runs a database command that changes something. The commands are in SQL, the usual language of databases.</td>
+</tr>
+<tr>
+<td><code>db.query[Contact]("...")</code></td>
+<td>Asks the database for data and gives back a list of <code>Contact</code>.</td>
+</tr>
+<tr>
+<td><code>SELECT name, phone</code></td>
+<td>The columns, in the same order as the fields of the struct.</td>
+</tr>
+<tr>
+<td><code>WHERE name = {name}</code></td>
+<td>Puts the value into the query safely. It needs no quotes around it.</td>
+</tr>
+<tr>
+<td><code>List[Contact]</code></td>
+<td>The type “list of contacts”.</td>
+</tr>
+<tr>
+<td><code>len(found)</code></td>
+<td>How many items the list has. It also gives the length of a text.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="try-to-break-in"><a class="anchor" href="#try-to-break-in">Try to break in</a></h3>
+<p>The best-known attack on databases is SQL injection: somebody types a piece of SQL where a name should be. In a careless program, this one shows every contact:</p>
+<div class="code"><pre tabindex="0"><code>doom run contacts.doomed --db contacts.db --input &quot;name=x' OR '1'='1&quot;
+</code></pre></div>
+<p>In Doom it prints <code>Found: 0</code>. Whatever people type stays a value and never becomes part of the command, so Doom looks for a person with this strange
+name. A real name such as O’Brien works for the same reason.</p>
+<h3 id="make-a-mistake-on-purpose_3"><a class="anchor" href="#make-a-mistake-on-purpose_3">Make a mistake on purpose</a></h3>
+<p>Many tutorials number their records 1, 2, 3 with <code>id INTEGER PRIMARY KEY</code>. Whoever sees number 17 then knows that 16 exists. Doom refuses it and names the solution:</p>
+<div class="code"><pre tabindex="0"><code>contacts.doom:5: error[B042]: the column 'id' numbers the records, so anyone can guess the others; make it 'TEXT PRIMARY KEY' or 'TEXT', and fill it with id.new()
+build refused: no artifact was produced
+</code></pre></div>
+<p><strong>Your turn:</strong> delete a contact if somebody runs the program with <code>--input delete=yes</code>. The command is <code>db.exec("DELETE FROM contacts WHERE name = {name}")</code>.</p>
+<h2 id="example-5-a-message-board-on-the-web"><a class="anchor" href="#example-5-a-message-board-on-the-web">Example 5: a message board on the web</a></h2>
+<p>This program is a small web site: a page with messages and a form to add one. The web server is part of Doom. Save it as <code>board.doom</code>.</p>
+<div class="code"><pre tabindex="0"><code>module board
+needs db, http.serve(&quot;8080&quot;)
+
+route GET &quot;/&quot; public =&gt; show
+route POST &quot;/&quot; public =&gt; add
+
+migrate &quot;001 messages&quot; {
+    db.exec(&quot;CREATE TABLE messages (name TEXT NOT NULL, text TEXT NOT NULL)&quot;)
+}
+
+struct Message { name: Str, text: Str }
+
+fn main() {}
+
+fn show(req: Request) -&gt; Html {
+    let messages = db.query[Message](&quot;SELECT name, text FROM messages&quot;)
+    let items = [html(&quot;&lt;li&gt;&lt;b&gt;{m.name}&lt;/b&gt;: {m.text}&lt;/li&gt;&quot;) for m in messages]
+    return html(&quot;&quot;&quot;
+        &lt;!DOCTYPE html&gt;
+        &lt;html lang=&quot;en&quot;&gt;
+        &lt;head&gt;&lt;title&gt;Message board&lt;/title&gt;&lt;/head&gt;
+        &lt;body&gt;
+        &lt;h1&gt;Message board&lt;/h1&gt;
+        &lt;ul&gt;{items}&lt;/ul&gt;
+        &lt;form method=&quot;post&quot; action=&quot;/&quot;&gt;
+            &lt;input name=&quot;name&quot; placeholder=&quot;Name&quot;&gt;
+            &lt;input name=&quot;text&quot; placeholder=&quot;Message&quot;&gt;
+            &lt;button&gt;Send&lt;/button&gt;
+        &lt;/form&gt;
+        &lt;/body&gt;
+        &lt;/html&gt;
+        &quot;&quot;&quot;)
+}
+
+fn add(req: Request) -&gt; Answer {
+    let name = req.form[&quot;name&quot;] ?? &quot;&quot;
+    let text = req.form[&quot;text&quot;] ?? &quot;&quot;
+    db.exec(&quot;INSERT INTO messages (name, text) VALUES ({name}, {text})&quot;)
+    return redirect(&quot;/&quot;)
+}
+</code></pre></div>
+<p>Build it and run it:</p>
+<div class="code"><pre tabindex="0"><code>doom build board.doom
+doom run board.doomed --db board.db
+</code></pre></div>
+<p>It prints <code>serving http://127.0.0.1:8080</code> and keeps running. Open <code>http://localhost:8080/</code> in your browser and send a message. Only your own computer
+can reach the page. Press Ctrl+C to stop the server.</p>
+<h3 id="the-syntax_4"><a class="anchor" href="#the-syntax_4">The syntax</a></h3>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 6"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>needs http.serve("8080")</code></td>
+<td>Asks for permission to be a web server on port 8080.</td>
+</tr>
+<tr>
+<td><code>route GET "/" public =&gt; show</code></td>
+<td>When a browser opens the page <code>/</code>, the function <code>show</code> answers.</td>
+</tr>
+<tr>
+<td><code>route POST "/" public =&gt; add</code></td>
+<td>When somebody sends the form, the function <code>add</code> answers.</td>
+</tr>
+<tr>
+<td><code>public</code></td>
+<td>Everybody may use this route. You always have to say who may, so no page is open by accident.</td>
+</tr>
+<tr>
+<td><code>fn main() {}</code></td>
+<td>Runs once, before the server starts. Here it has nothing to do.</td>
+</tr>
+<tr>
+<td><code>req: Request</code></td>
+<td>What the browser sent. <code>req.form</code> is a map with the fields of the form.</td>
+</tr>
+<tr>
+<td><code>req.form["name"] ?? ""</code></td>
+<td>The field with this name, or empty text if it is missing.</td>
+</tr>
+<tr>
+<td><code>[html("&lt;li&gt;...") for m in messages]</code></td>
+<td>A list with one piece of a page for each message.</td>
+</tr>
+<tr>
+<td><code>html("...")</code></td>
+<td>Makes a piece of a web page. Pieces can go into other pieces, as <code>{items}</code> does.</td>
+</tr>
+<tr>
+<td><code>"""</code></td>
+<td>Begins and ends a text of several lines. Quotation marks can stand in it as they are.</td>
+</tr>
+<tr>
+<td><code>redirect("/")</code></td>
+<td>Sends the browser back to the page. Its type is <code>Answer</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="try-to-break-in_1"><a class="anchor" href="#try-to-break-in_1">Try to break in</a></h3>
+<p>Send this as a message:</p>
+<div class="code"><pre tabindex="0"><code>&lt;script&gt;alert('hi')&lt;/script&gt;
+</code></pre></div>
+<p>On a careless site this would run as code in the browser of every visitor. Here it appears on the page as plain text, because <code>html</code> makes every value
+safe for the place where it stands.</p>
+<p>A form that another web site sends to your board is refused too, with the answer 403. You wrote no code for either.</p>
+<h3 id="make-a-mistake-on-purpose_4"><a class="anchor" href="#make-a-mistake-on-purpose_4">Make a mistake on purpose</a></h3>
+<p>Opening a page should never change anything. Put <code>db.exec("DELETE FROM messages")</code> on a new first line of <code>show</code>, and Doom refuses the program:</p>
+<div class="code"><pre tabindex="0"><code>board.doom:16: error[B012]: GET / runs db.exec(), but any web site can make a visitor's browser send a GET request; use a POST route for what changes something
+build refused: no artifact was produced
+</code></pre></div>
+<p><strong>Your turn:</strong> sort the messages by name. Add <code>ORDER BY name</code> at the end of the <code>SELECT</code> query.</p>
+<h3 id="a-nicer-one-and-one-with-accounts"><a class="anchor" href="#a-nicer-one-and-one-with-accounts">A nicer one, and one with accounts</a></h3>
+<p>You do not have to write pages by hand. This makes a folder with the same kind of board, which looks like a finished site, on a telephone too:</p>
+<div class="code"><pre tabindex="0"><code>doom new board --web
+cd board
+doom dev --db board.sqlite
+</code></pre></div>
+<p><code>doom dev</code> runs the program and starts it again whenever you save a file. The pages come from a library called <code>ui</code>: <code>doom guide ui</code> shows every table, form
+and chart that it has, each with its code.</p>
+<p>And this one lets people join with their e-mail address, sign in, and keep notes that nobody else can read:</p>
+<div class="code"><pre tabindex="0"><code>doom new notes --login
+cd notes
+doom dev --db notes.sqlite --sessions notes.sessions --mail-folder mail
+</code></pre></div>
+<p>Choose <em>Join</em> and look into the folder <code>mail</code>. The mail with the link is there, because <code>--mail-folder</code> writes mail into files instead of sending it. One line in
+<code>src/main.doom</code>, which begins with <code>login</code>, is all that the program says about accounts. Doom has the pages for passwords, lost passwords and codes from an app.
+Take <code>owner = {user}</code> out of a query in <code>src/notes.doom</code>, and Doom refuses the program: it would show people the notes of others.</p>
+<h2 id="syntax-on-one-page"><a class="anchor" href="#syntax-on-one-page">Syntax on one page</a></h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 7"><table>
+<thead>
+<tr>
+<th>You want to</th>
+<th>Write</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start a program</td>
+<td><code>module name</code>, then <code>fn main() { ... }</code></td>
+</tr>
+<tr>
+<td>Ask for permissions</td>
+<td><code>needs db, fs.read("diary/")</code></td>
+</tr>
+<tr>
+<td>Make a variable</td>
+<td><code>let count = 5</code></td>
+</tr>
+<tr>
+<td>Change it</td>
+<td><code>count = count + 1</code></td>
+</tr>
+<tr>
+<td>Put a value into a text</td>
+<td><code>"Hello {name}"</code></td>
+</tr>
+<tr>
+<td>Join two texts</td>
+<td><code>"code " + code</code></td>
+</tr>
+<tr>
+<td>Cut a text into parts</td>
+<td><code>text.split(line, ",")</code></td>
+</tr>
+<tr>
+<td>Look for something in a text</td>
+<td><code>text.contains(line, "milk")</code></td>
+</tr>
+<tr>
+<td>Decide</td>
+<td><code>if count &gt; 3 { ... } else { ... }</code></td>
+</tr>
+<tr>
+<td>Repeat while something is true</td>
+<td><code>while count &gt; 0 { ... }</code></td>
+</tr>
+<tr>
+<td>Go through a list</td>
+<td><code>for name in names { ... }</code></td>
+</tr>
+<tr>
+<td>Count from 0 to 9</td>
+<td><code>for i in list.range(0, 10) { ... }</code></td>
+</tr>
+<tr>
+<td>Go through a map</td>
+<td><code>for name, age in ages { ... }</code></td>
+</tr>
+<tr>
+<td>Sort a list</td>
+<td><code>list.sort(names)</code></td>
+</tr>
+<tr>
+<td>Take the first item of a list</td>
+<td><code>names[0]</code></td>
+</tr>
+<tr>
+<td>Write a function</td>
+<td><code>fn double(n: Int) -&gt; Int { return n * 2 }</code></td>
+</tr>
+<tr>
+<td>Describe a thing</td>
+<td><code>struct Pet { name: Str, age: Int }</code></td>
+</tr>
+<tr>
+<td>Copy a thing with one change</td>
+<td><code>pet with { age: 4 }</code></td>
+</tr>
+<tr>
+<td>Use a value that may be missing</td>
+<td><code>x ?? 0</code>, or <code>match x { some(v) =&gt; v, none =&gt; 0 }</code></td>
+</tr>
+<tr>
+<td>Make a list from another list</td>
+<td><code>[name for name in names if name != ""]</code></td>
+</tr>
+<tr>
+<td>Check the form of a text</td>
+<td><code>expect(input("code"), "[a-z]+")</code></td>
+</tr>
+<tr>
+<td>Say what a function needs</td>
+<td><code>requires people &gt; 0</code></td>
+</tr>
+<tr>
+<td>Say what a function promises</td>
+<td><code>ensures result &gt;= 0</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>In a condition, <code>&amp;&amp;</code> means “and”, <code>||</code> means “or”, and <code>!</code> means “not”. The types you met are <code>Int</code> (whole number), <code>Str</code> (text), <code>Bool</code> (<code>true</code> or
+<code>false</code>), <code>List[...]</code>, <code>Map[...]</code>, <code>Option[...]</code> (a value or <code>none</code>), <code>Id</code>, <code>Html</code> and your own structs.</p>
+<h2 id="when-doom-says-no"><a class="anchor" href="#when-doom-says-no">When Doom says no</a></h2>
+<p>A code that starts with B comes from the build, and a code that starts with R comes from a running program. These are the ones that beginners are likely to meet:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 8"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>What happened</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="rule" href="errors#b001">B001</a></td>
+<td>Doom can’t read the line</td>
+<td>Look for a missing bracket, comma or <code>none</code></td>
+</tr>
+<tr>
+<td><a class="rule" href="errors#b002">B002</a></td>
+<td>A variable has no value yet</td>
+<td>Write <code>let</code> first</td>
+</tr>
+<tr>
+<td><a class="rule" href="errors#b010">B010</a></td>
+<td>The program does something it didn’t ask for</td>
+<td>Add it to <code>needs</code></td>
+</tr>
+<tr>
+<td><a class="rule" href="errors#b013">B013</a></td>
+<td>The program asks for something it doesn’t use</td>
+<td>Remove it from <code>needs</code></td>
+</tr>
+<tr>
+<td><a class="rule" href="errors#b020">B020</a></td>
+<td>SQL was glued together with <code>+</code></td>
+<td>Write one text with <code>{name}</code> in it</td>
+</tr>
+<tr>
+<td><a class="rule" href="errors#b033">B033</a></td>
+<td>A password is written in the program</td>
+<td>Read it with <code>secret("NAME")</code></td>
+</tr>
+<tr>
+<td><a class="rule" href="errors#b040">B040</a></td>
+<td>The types don’t fit</td>
+<td>Convert with <code>int(...)</code> or <code>str(...)</code>, or use <code>match</code></td>
+</tr>
+<tr>
+<td><a class="rule" href="errors#b043">B043</a></td>
+<td>A call always breaks a promise</td>
+<td>Look at the values in the message</td>
+</tr>
+<tr>
+<td><a class="rule" href="errors#r002">R002</a></td>
+<td>A position outside of a list</td>
+<td>Compare with <code>len(...)</code> first</td>
+</tr>
+<tr>
+<td><a class="rule" href="errors#r003">R003</a></td>
+<td>Division by zero</td>
+<td>Check with <code>if</code> first</td>
+</tr>
+<tr>
+<td><a class="rule" href="errors#r010">R010</a></td>
+<td>The program ran too long</td>
+<td>Look for a <code>while</code> that never ends</td>
+</tr>
+<tr>
+<td><a class="rule" href="errors#r040">R040</a></td>
+<td>Input has the wrong form</td>
+<td>Run it again with input that fits</td>
+</tr>
+<tr>
+<td><a class="rule" href="errors#r042">R042</a>, <a class="rule" href="errors#r043">R043</a></td>
+<td>A <code>requires</code> or an <code>ensures</code> did not hold</td>
+<td>Check the value before the call, or correct the function</td>
+</tr>
+<tr>
+<td><a class="rule" href="errors#r050">R050</a></td>
+<td>A file or the database didn’t work</td>
+<td>Check that the folder and the file exist</td>
+</tr>
+</tbody>
+</table></div>
+<p>For more about any code, ask Doom. For a build error it also shows a wrong and a right program:</p>
+<div class="code"><pre tabindex="0"><code>doom explain B042
+</code></pre></div>
+<p>All guides are part of the command, so you can read them without a network. <code>doom guide</code> lists them, and this prints one:</p>
+<div class="code"><pre tabindex="0"><code>doom guide language
+</code></pre></div>
+<h2 id="where-to-go-next"><a class="anchor" href="#where-to-go-next">Where to go next</a></h2>
+<ul>
+<li>Start a project of your own with <code>doom new shop</code>. It makes a folder with a program and a test, and the other kinds are <code>--web</code>, <code>--login</code>, <code>--api</code> and <code>--tool</code>.</li>
+<li>Write tests for your functions with <code>doom test</code>. It also makes up values of its own and looks for one that breaks a promise.
+  <code>examples/notes_test.doom</code> has some tests.</li>
+<li>Prove more: every sum, limit and position in <code>examples/bank.doom</code> is proved.</li>
+<li>Split a larger program into several files. The folder <code>examples/package</code> shows how.</li>
+<li>Look up a rule in <code>SPEC.md</code>, the full description of the language.</li>
+</ul>
+</div>
+<aside class="after" aria-label="About this page"><div><p>Goes with this</p><ul><li><a href="getting-started">Getting started</a></li><li><a href="cookbook">Cookbook</a></li></ul></div><a class="edit" href="https://github.com/doom-lang/doom/edit/main/docs/beginners-guide.md"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16 4.500 19.500 8 8.500 19zM13.500 7l3.500 3.500"/></svg>Edit this page</a></aside><nav class="way" aria-label="Before and after this page"><a class="on" href="getting-started"><span>Read on</span><b>Getting started</b></a></nav>
+  </main>
+</div>
+<footer class="end">
+  <nav class="follow" aria-label="Follow Doom"><a href="https://github.com/doom-lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21v-3.500c-4 1-5-2-6-2.500M15 21v-4c0-1-.3-1.800-1-2.300 3.500-.4 6-1.800 6-6.200 0-1.300-.5-2.500-1.300-3.400.2-.6.2-1.700-.2-2.600-1.200 0-2.600.8-3.400 1.400a11 11 0 0 0-6.200 0C8 3.300 6.700 2.500 5.500 2.500c-.4.9-.4 2-.2 2.600A5 5 0 0 0 4 8.500c0 4.400 2.500 5.800 6 6.200-.7.500-1 1.300-1 2.300"/></svg><b>GitHub</b> <span>doom-lang</span></a><a href="https://www.youtube.com/@Doom-lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 5h19v14h-19zM10 9l5.500 3-5.500 3z"/></svg><b>YouTube</b> <span>@Doom-lang</span></a><a href="https://x.com/doom_lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 3.500h4l13 17h-4zM20 3.500l-7 7.500M4 20.500l7-7.500"/></svg><b>X</b> <span>@doom_lang</span></a><a href="https://www.instagram.com/doom.lang/" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 3.500h17v17h-17zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM17 7h.01"/></svg><b>Instagram</b> <span>@doom.lang</span></a></nav>
+  <p>Doom 0.2 is an early preview and has not been audited. Open source under the <a href="https://github.com/doom-lang/doom/blob/main/LICENSE">Apache License 2.0</a>. Made by <a href="https://github.com/AnahatM">Anahat Mudgal</a>. Found a hole? <a href="https://github.com/doom-lang/doom/security/advisories/new">Report it in private</a>.</p>
+  <p>The name is the old word for a judgment. This project is not affiliated with, sponsored by or endorsed by id Software, ZeniMax Media or Microsoft. DOOM is a registered trademark of its owner for video games.</p>
+</footer>
+</body>
+</html>

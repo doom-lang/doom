@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture of Doom: compiler, judge and runtime</title>
+<meta name="description" content="How Doom is built in Rust: the crates, the sealed artifact, the stack machine that checks labels before each effect, and which part has to be trusted.">
+<link rel="canonical" href="https://doom-lang.com/docs/architecture">
+<meta property="og:url" content="https://doom-lang.com/docs/architecture">
+<meta property="og:site_name" content="Doom">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Architecture of Doom: compiler, judge and runtime">
+<meta property="og:description" content="How Doom is built in Rust: the crates, the sealed artifact, the stack machine that checks labels before each effect, and which part has to be trusted.">
+<meta property="og:image" content="https://doom-lang.com/assets/social-preview.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Insecure code is doomed. Doom, the programming language with built-in security">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#b4ff00">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../docs.css">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script type="module" src="../guide.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Architecture of Doom: compiler, judge and runtime","description":"How Doom is built in Rust: the crates, the sealed artifact, the stack machine that checks labels before each effect, and which part has to be trusted.","url":"https://doom-lang.com/docs/architecture","mainEntityOfPage":"https://doom-lang.com/docs/architecture","image":"https://doom-lang.com/assets/social-preview.jpg","inLanguage":"en","author":{"@type":"Person","name":"Anahat Mudgal","url":"https://github.com/AnahatM"},"isPartOf":{"@type":"WebSite","@id":"https://doom-lang.com/#site","name":"Doom","url":"https://doom-lang.com/"},"dateModified":"2027-01-01"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Doom","item":"https://doom-lang.com/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://doom-lang.com/docs/"},{"@type":"ListItem","position":3,"name":"Architecture","item":"https://doom-lang.com/docs/architecture"}]}]}</script>
+</head>
+<body class="guide">
+<a class="skip" href="#text">Skip to the text</a>
+<header class="bar">
+  <a class="brand" href="../" aria-label="Doom"><svg viewBox="0 0 476 100" width="476" height="100" aria-hidden="true"><g transform="translate(0 0) scale(1.0)"><path d="M4 0L24 14V86L4 100z" fill="#b4ff00"/><path d="M29 17L58 0L100 50L58 100L29 83V62L52 72L72 50L52 28L29 38z" fill="#b4ff00"/><path d="M58 0L100 50H81z" fill="#e6ff94"/><path d="M58 100L100 50H81z" fill="#6fce0e"/></g><g transform="translate(118 30.00) scale(1.0000)" fill="#f4ffe0" fill-rule="evenodd"><path transform="translate(0 0)" d="M50-30L69-17V70H20L0 35L20 0H50zM50 17H31L21 35L31 53H50z"/><path transform="translate(79 0)" d="M0 35L20 0H58L78 35L58 70H20zM21 35L31 53H47L57 35L47 17H31z"/><path transform="translate(166 0)" d="M0 35L20 0H58L78 35L58 70H20zM21 35L31 53H47L57 35L47 17H31z"/><path transform="translate(254 0)" d="M0 0H40L52 13L64 0H88L104 19V70H85V26L78 17H71L61.500 28V70H42.500V28L33 17H19V70H0z"/></g></svg></a>
+  <button type="button" class="seek scripted" id="seek" aria-keyshortcuts="/ Control+K" aria-label="Search the documentation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 3.500a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM15.700 15.700L21 21"/></svg><span>Search</span><kbd>/</kbd></button>
+  <nav aria-label="Main"><i aria-hidden="true"></i><a href="../docs/" aria-current="true">Docs</a><a class="aside" href="../docs/cookbook">Cookbook</a><a class="aside" href="../docs/functions">Functions</a><a class="aside" href="../docs/errors">Error codes</a><a class="button" href="https://github.com/doom-lang/doom" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.530 15.590c.4.070.55-.170.55-.380l-.010-1.490c-2.010.370-2.530-.490-2.690-.940-.090-.230-.480-.940-.820-1.130-.280-.150-.680-.520-.010-.530.630-.010 1.080.580 1.230.820.720 1.210 1.870.870 2.330.660.070-.520.280-.870.510-1.070-1.780-.2-3.640-.890-3.640-3.950 0-.870.310-1.590.820-2.150-.080-.2-.360-1.020.080-2.120 0 0 .670-.210 2.200.820a7.420 7.420 0 0 1 4 0c1.530-1.040 2.200-.820 2.200-.820.440 1.100.160 1.920.080 2.120.510.560.820 1.270.820 2.150 0 3.070-1.870 3.750-3.650 3.950.290.250.540.730.540 1.480l-.010 2.200c0 .210.150.460.550.380A8 8 0 0 0 8 0"/></svg><span>GitHub</span></a></nav>
+  <span class="read" aria-hidden="true"></span>
+</header>
+
+<div class="shelf">
+  <nav class="contents" aria-label="Documentation"><details class="fold"><summary>All pages</summary><p id="menu-start">Start</p><ul aria-labelledby="menu-start"><li><a href="beginners-guide">Beginner's guide</a></li><li><a href="getting-started">Getting started</a></li></ul><p id="menu-learn">Learn</p><ul aria-labelledby="menu-learn"><li><a href="short">On one page</a></li><li><a href="language">The language</a></li><li><a href="contracts">Contracts</a></li><li><a href="cookbook">Cookbook</a></li></ul><p id="menu-make">Make</p><ul aria-labelledby="menu-make"><li><a href="web">Web programs</a></li><li><a href="ui">Pages with ui</a></li><li><a href="database">Databases</a></li><li><a href="accounts">Accounts and e-mail</a></li><li><a href="api">APIs and agents</a></li><li><a href="ai">Asking AI models</a></li></ul><p id="menu-work">Work</p><ul aria-labelledby="menu-work"><li><a href="tools">Tools</a></li><li><a href="editors">Editors</a></li><li><a href="agents">Coding agents</a></li><li><a href="packages">Packages and deployment</a></li><li><a href="running">Running a program for others</a></li></ul><p id="menu-look-up">Look up</p><ul aria-labelledby="menu-look-up"><li><a href="functions">Built-in functions</a></li><li><a href="errors">Error codes</a></li><li><a href="spec">Specification</a></li><li><a href="lexicon">Lexicon</a></li></ul><p id="menu-understand">Understand</p><ul aria-labelledby="menu-understand"><li><a href="questions">Questions</a></li><li><a href="security">Security model</a></li><li><a href="architecture" aria-current=page>Architecture</a></li><li><a href="performance">Performance</a></li><li><a href="compare">Comparison</a></li><li><a href="paper">The paper</a></li></ul><p id="menu-project">Project</p><ul aria-labelledby="menu-project"><li><a href="contributing">Contributing</a></li><li><a href="roadmap">Roadmap</a></li><li><a href="changelog">Changelog</a></li></ul></details></nav>
+  <nav class="here" aria-label="On this page"><details class="fold"><summary>On this page</summary><ul><li><a href="#the-crates">The crates</a></li><li><a href="#an-artifact">An artifact</a></li><li><a href="#the-runtime">The runtime</a></li><li><a href="#the-server">The server</a></li><li><a href="#the-folders">The folders</a></li><li><a href="#changing-something">Changing something</a></li></ul></details></nav>
+  <main id="text">
+<header class="title"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Docs</a></li><li><a href="./#understand">Understand</a></li><li aria-current="page">Architecture</li></ol></nav><h1>Architecture</h1><div class="frieze" data-runes="The crates, the sealed file and the machine" aria-hidden="true"></div></header>
+<div class="prose">
+<p>For whoever wants to read or change the code: which part does what, and which part has to be trusted.</p>
+<p><img alt="From source to effects" src="../assets/pipeline.svg" width="1080" height="392" loading="lazy" decoding="async" /></p>
+<h2 id="the-crates"><a class="anchor" href="#the-crates">The crates</a></h2>
+<p><img alt="Which crate uses which" src="../assets/crates.svg" width="1080" height="356" loading="lazy" decoding="async" /></p>
+<p><code>doom-judge</code> and <code>doom-vm</code> do not depend on the parser or the checker. The compiler hands <code>doom-code</code> a small resolved form, so a
+bug in the parser cannot reach the trusted base. The rules for templates live once, in <code>doom-code</code>: the compiler asks them before it
+accepts a program, and the runtime asks them again.</p>
+<h2 id="an-artifact"><a class="anchor" href="#an-artifact">An artifact</a></h2>
+<p><code>*.doomed</code> is JSON: a body with manifest, constants, functions and the verdict, and a seal, the SHA-256 of its canonical form.
+Signatures are Ed25519 over the same bytes. <code>doom inspect</code> shows one. The format is section <a href="spec#9-artifact-seal-and-judge">9</a> of <a href="spec">SPEC.md</a>.</p>
+<h2 id="the-runtime"><a class="anchor" href="#the-runtime">The runtime</a></h2>
+<p>A stack machine with 25 kinds of instruction. Each instruction costs one unit of fuel. Every value is data and a label of two
+bytes; operations join labels, and the built-ins look at them before an effect. All calls share one stack of variables and one of
+operands. A panic would be caught and reported as <code>DOOMED[R099]</code>, and the fuzzer looks for one.</p>
+<h2 id="the-server"><a class="anchor" href="#the-server">The server</a></h2>
+<p><img alt="Who answers what" src="../assets/server.svg" width="1080" height="372" loading="lazy" decoding="async" /></p>
+<p>Threads read requests and write answers, and hand each request in at one of three queues. What could change something goes to the machine
+that ran <code>main</code>, one after the other, together with the log-ins and the jobs. What only reads goes to up to eight more machines,
+also a call of a tool that says <code>reads</code>: the thread of the connection reads the message of an agent and looks the tool up in the artifact.
+What runs <code>aside</code> waits in the third queue, and at most half of these machines take from it (<code>Lanes</code> in <code>queue.rs</code>). Each
+machine has its own values, files and connection to the database, on a thread of its own, and the connections of the readers cannot
+change anything. What they share is small and stands in one place, <code>shared.rs</code>: the log-in, the count of memory, the output. A lock
+is held for the look at one of these and not while a program runs. The exceptions are there on purpose: a file while it is read or
+written, and the one password that a program may check at a time.</p>
+<p>Mail has a queue and a thread of its own (<code>post.rs</code>, <code>smtp.rs</code>), and gets there only when the request that wrote it has ended well. The accounts that
+Doom keeps (<code>accounts.rs</code>, <code>account_pages.rs</code>) stand in tables of the database that begin with <code>_doom_</code>. The engine asks the runtime before it touches a table,
+and <code>db.rs</code> says no to every statement of a program there.</p>
+<p>With <code>--sessions</code>, <code>sessions.rs</code> writes the state of the log-in into a file, and then only what changes (<code>login_saved.rs</code>). A visitor waits for the disk only if their request changed
+that state.</p>
+<p>What the operator sees and does (<a href="running">running a program</a>) goes around the program. <code>private.rs</code> answers at a second address on threads of its
+own. <code>operations.rs</code> knows for each machine since when it is at work, counts what is not answered yet, and leads a stop. <code>numbers.rs</code> counts,
+<code>records.rs</code> knows what a line of the log looks like, and <code>proxy.rs</code> who may say where a visitor comes from.</p>
+<h2 id="the-folders"><a class="anchor" href="#the-folders">The folders</a></h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table 1"><table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>crates/</code></td>
+<td>the implementation in Rust</td>
+</tr>
+<tr>
+<td><code>reference/</code></td>
+<td>the core language in one Python file, to compare with</td>
+</tr>
+<tr>
+<td><code>conformance/</code></td>
+<td>cases that are independent of the implementation, their runner, and the fuzzer</td>
+</tr>
+<tr>
+<td><code>examples/</code></td>
+<td>programs, and <code>attack.py</code></td>
+</tr>
+<tr>
+<td><code>library/</code></td>
+<td>modules in Doom that <code>doom add</code> takes from the command itself: <a href="ui"><code>ui</code></a> for web pages, <a href="ai"><code>ai</code> and <code>chat</code></a> for AI models</td>
+</tr>
+<tr>
+<td><code>docs/</code></td>
+<td>these guides, the <a href="compare">comparison</a>, and <code>assets/draw.py</code>, which draws the pictures and holds the colours</td>
+</tr>
+<tr>
+<td><code>site/</code></td>
+<td>the web site: <code>build.py</code> makes it from the guides, <code>pages.py</code> lists them, and <code>compiler/</code> is the compiler for the browser</td>
+</tr>
+<tr>
+<td><code>editors/</code></td>
+<td>support for editors</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="changing-something"><a class="anchor" href="#changing-something">Changing something</a></h2>
+<p>A new effect needs a capability, a label rule, a check in the runtime, an audit event and attack cases, all in one change.
+<a href="contributing">CONTRIBUTING.md</a> has the commands.</p>
+</div>
+<aside class="after" aria-label="About this page"><div><p>Goes with this</p><ul><li><a href="spec">Specification</a></li><li><a href="performance">Performance</a></li><li><a href="contributing">Contributing</a></li></ul></div><a class="edit" href="https://github.com/doom-lang/doom/edit/main/docs/architecture.md"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16 4.500 19.500 8 8.500 19zM13.500 7l3.500 3.500"/></svg>Edit this page</a></aside><nav class="way" aria-label="Before and after this page"><a class="back" href="security"><span>Before this</span><b>Security model</b></a><a class="on" href="performance"><span>Read on</span><b>Performance</b></a></nav>
+  </main>
+</div>
+<footer class="end">
+  <nav class="follow" aria-label="Follow Doom"><a href="https://github.com/doom-lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21v-3.500c-4 1-5-2-6-2.500M15 21v-4c0-1-.3-1.800-1-2.300 3.500-.4 6-1.800 6-6.200 0-1.300-.5-2.500-1.300-3.400.2-.6.2-1.700-.2-2.600-1.200 0-2.600.8-3.400 1.400a11 11 0 0 0-6.200 0C8 3.300 6.700 2.500 5.500 2.500c-.4.9-.4 2-.2 2.600A5 5 0 0 0 4 8.500c0 4.400 2.500 5.800 6 6.200-.7.500-1 1.300-1 2.300"/></svg><b>GitHub</b> <span>doom-lang</span></a><a href="https://www.youtube.com/@Doom-lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 5h19v14h-19zM10 9l5.500 3-5.500 3z"/></svg><b>YouTube</b> <span>@Doom-lang</span></a><a href="https://x.com/doom_lang" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 3.500h4l13 17h-4zM20 3.500l-7 7.500M4 20.500l7-7.500"/></svg><b>X</b> <span>@doom_lang</span></a><a href="https://www.instagram.com/doom.lang/" rel="me"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 3.500h17v17h-17zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM17 7h.01"/></svg><b>Instagram</b> <span>@doom.lang</span></a></nav>
+  <p>Doom 0.2 is an early preview and has not been audited. Open source under the <a href="https://github.com/doom-lang/doom/blob/main/LICENSE">Apache License 2.0</a>. Made by <a href="https://github.com/AnahatM">Anahat Mudgal</a>. Found a hole? <a href="https://github.com/doom-lang/doom/security/advisories/new">Report it in private</a>.</p>
+  <p>The name is the old word for a judgment. This project is not affiliated with, sponsored by or endorsed by id Software, ZeniMax Media or Microsoft. DOOM is a registered trademark of its owner for video games.</p>
+</footer>
+</body>
+</html>
